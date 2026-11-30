@@ -15,6 +15,7 @@ esphome="$local_dir/venv/bin/esphome"
 esphome_version="2026.9.1"
 dependency_cutoff="2026-11-03"
 http_port="${AUSTRAL_HTTP_PORT:-8080}"
+board_address="${AUSTRAL_BOARD_ADDRESS:-192.168.0.115}"
 device_web_port="${AUSTRAL_DEVICE_WEB_PORT:-18080}"
 
 air_rom="0x81A1000000000228"
@@ -37,6 +38,7 @@ usage: ./dev <command>
   logs               follow the device serial log
   lan prepare        fill firmware/secrets.yaml for the home network, without printing secrets
   lan serve          same as: ./dev server --lan
+  board ota          compile and OTA the real board at 192.168.0.115, without waiting on logs
 EOF
 }
 
@@ -364,6 +366,17 @@ cmd_lan_serve() {
   cmd_server_lan
 }
 
+cmd_board_ota() {
+  [ -x "$esphome" ] || { echo "run ./dev setup first" >&2; exit 1; }
+  [ -f "$root/firmware/device.yaml" ] || { echo "missing firmware/device.yaml" >&2; exit 1; }
+  echo "Compiling and sending to ${board_address} (no log wait)..."
+  (cd "$root/firmware" && "$esphome" run device.yaml --no-logs --device "$board_address") || {
+    echo "Failed to compile or upload to ${board_address}" >&2
+    exit 1
+  }
+  echo "OTA sent to ${board_address}. The board reboots on its own; this command does not wait for logs."
+}
+
 cmd_ota() {
   compile_firmware
   [ -n "$(running_pid device)" ] || { echo "the emulated device is not running; ./dev up first" >&2; exit 1; }
@@ -471,6 +484,12 @@ case "$command" in
   scenario) cmd_scenario "$@" ;;
   test) exec node "$root/test/e2e.mjs" ;;
   logs) exec tail -f "$run_dir/device.log" ;;
+  board)
+    case "${1:-}" in
+      ota) cmd_board_ota ;;
+      *) echo "usage: ./dev board ota" >&2; exit 1 ;;
+    esac
+    ;;
   lan)
     case "${1:-}" in
       prepare) cmd_lan_prepare ;;

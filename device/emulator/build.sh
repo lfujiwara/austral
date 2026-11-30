@@ -26,9 +26,12 @@ done
 
 if [ ! -f build/build.ninja ]; then
   mkdir -p build
+  # GNUTLS is only needed for QEMU's own TLS (VNC/migration). We disable those,
+  # and on macOS the detected gnutls cflags were not passed to libcrypto, so the
+  # build failed looking for gnutls.h. Keep it off.
   (cd build && ../configure --target-list=xtensa-softmmu --enable-slirp --enable-gcrypt \
     --disable-werror --disable-docs --disable-sdl --disable-cocoa --disable-gtk \
-    --disable-vnc --disable-tools --disable-guest-agent > configure.log 2>&1) || {
+    --disable-vnc --disable-gnutls --disable-tools --disable-guest-agent > configure.log 2>&1) || {
     tail -30 build/configure.log >&2
     exit 1
   }
