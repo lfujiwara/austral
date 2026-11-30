@@ -20,13 +20,15 @@ Esta branch é a variante offline. A buzina e a tela ficam fora do firmware que 
 
 ## Firmware
 
-O firmware lê duas sondas de temperatura, no mesmo intervalo (10 segundos no início, de 1 a 300 segundos, gravado na flash). A sonda principal é um NTC 10 kΩ no GPIO34, com um divisor de 10 kΩ até o GND e o outro lado no 3V3. A conversão usa B = 3950 e R25 = 10 kΩ a 25 °C, valores usuais deste tipo de sonda; o anúncio da compra não publica o Beta. A sonda secundária é o DS18B20 no barramento 1-Wire do GPIO4. Ele pega o primeiro dispositivo que a busca ROM encontra no setup (`index: 0`), sem endereço gravado, com resolução de 12 bits.
+O firmware lê duas sondas de temperatura, no mesmo intervalo (10 segundos no início, de 1 a 300 segundos, gravado na flash). As duas são opcionais: o dispositivo funciona com as duas, com só uma, ou com nenhuma. A sonda principal é um NTC 10 kΩ no GPIO34, com um divisor de 10 kΩ até o GND e o outro lado no 3V3. A conversão usa B = 3950 e R25 = 10 kΩ a 25 °C, valores usuais deste tipo de sonda; o anúncio da compra não publica o Beta. A sonda secundária é o DS18B20 no barramento 1-Wire do GPIO4. Ele pega o primeiro dispositivo que a busca ROM encontra no setup (`index: 0`), sem endereço gravado, com resolução de 12 bits.
 
 ## Sensores e ligação
 
-A sonda principal é o NTC 10 kΩ: um fio no 3V3, o outro no GPIO34, e um resistor de 10 kΩ do GPIO34 ao GND. Os fios não têm polaridade.
+A sonda principal é o NTC 10 kΩ: um fio no 3V3, o outro no GPIO34, e um resistor de 10 kΩ do GPIO34 ao GND. Os fios não têm polaridade. Os pinos são distintos: o NTC fica no GPIO34 e o DS18B20 no GPIO4.
 
-A sonda secundária é o DS18B20, no barramento 1-Wire do GPIO4.
+As duas sondas são opcionais. Se o NTC estiver desligado, ou o divisor aberto ou em curto, o firmware publica `nan` em vez de uma temperatura inventada. A janela válida é 0,16 V a 3,14 V, ou 200 kΩ a 510 Ω, cerca de −30 °C a +111 °C na curva B=3950 / 10 kΩ. A curva até −40 °C chegaria a 0,080 V (402 kΩ), mas nesta placa um divisor aberto lê cerca de 0,14 V (222 kΩ, cerca de −32 °C), então −40 °C não dá para distinguir de um NTC solto. Perto de 3,3 V o ADC também não é confiável; 3,14 V equivale a cerca de +111 °C.
+
+A sonda secundária é o DS18B20, no barramento 1-Wire do GPIO4. Se ela não estiver presente, o firmware publica `nan` e não enche o log de avisos.
 
 O HC-SR04 mede a distância até a porta. O Trig fica no GPIO26 e o Echo no GPIO27, atrás de um divisor de 1 kΩ e 2 kΩ. O sensor mede a cada 100 ms. O dispositivo publica a cada 500 ms a mediana das últimas 10 leituras, em metros. Sem eco, o valor é `nan`. "Door open" continua saindo dessa distância, depois da calibração.
 
@@ -38,7 +40,7 @@ Para calibrar a distância, feche a porta e aperte "Calibrate door" na página w
 
 As leituras saem por MQTT com TLS na porta 8883. A seção "Formato dos dados" descreve os tópicos.
 
-O alarme local observa a sonda secundária (DS18B20). O limite padrão é 5,0 °C. A entidade "Alarm threshold" guarda esse limite na flash. Dá para mudar pela página web do dispositivo ou por `number/alarm_threshold/command`, de -40 a 40 °C, em passos de 0,1. O alarme publica `ON` quando o ar fica acima do limite por 10 minutos e `OFF` 1 minuto depois de voltar ao limite ou abaixo. Funciona sem Wi-Fi e sem MQTT. Nesta variante o alarme local só publica o estado.
+O alarme local usa a sonda que estiver válida. Prefere o NTC (sonda principal). Se o NTC estiver ausente ou em `nan`, usa o DS18B20. Se as duas faltarem, o alarme não é publicado. O limite padrão é 5,0 °C. A entidade "Alarm threshold" guarda esse limite na flash. Dá para mudar pela página web do dispositivo ou por `number/alarm_threshold/command`, de -40 a 40 °C, em passos de 0,1. O alarme publica `ON` quando o ar fica acima do limite por 10 minutos e `OFF` 1 minuto depois de voltar ao limite ou abaixo. Funciona sem Wi-Fi e sem MQTT. Nesta variante o alarme local só publica o estado.
 
 Nesta variante a tela não entra no firmware. O endereço do broker pode mudar pelo servidor web do dispositivo ou por MQTT. O novo endereço fica salvo na flash.
 

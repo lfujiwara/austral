@@ -27,7 +27,7 @@ uint16_t DallasTemperatureSensor::millis_to_wait_for_conversion_() const {
 void DallasTemperatureSensor::dump_config() {
   ESP_LOGCONFIG(TAG, "Dallas Temperature Sensor:");
   if (this->address_ == 0) {
-    ESP_LOGW(TAG, "  Unable to select an address");
+    ESP_LOGCONFIG(TAG, "  No device on the bus (optional probe)");
     return;
   }
   LOG_ONE_WIRE_DEVICE(this);
@@ -36,8 +36,10 @@ void DallasTemperatureSensor::dump_config() {
 }
 
 void DallasTemperatureSensor::update() {
-  if (this->address_ == 0)
+  if (this->address_ == 0) {
+    this->publish_state(NAN);
     return;
+  }
 
   this->status_clear_warning();
 
@@ -62,7 +64,11 @@ bool DallasTemperatureSensor::read_scratch_pad_() {
       i = this->bus_->read8();
     }
   } else {
-    ESP_LOGW(TAG, "'%s' - reading scratch pad failed bus reset", this->get_name().c_str());
+    // The probe is optional. Log the first missed answer, then stay quiet until it returns.
+    if (this->was_present_) {
+      ESP_LOGW(TAG, "'%s' - no response on the one-wire bus; publishing nan", this->get_name().c_str());
+    }
+    this->was_present_ = false;
     this->status_set_warning(LOG_STR("bus reset failed"));
   }
   return success;
@@ -70,9 +76,8 @@ bool DallasTemperatureSensor::read_scratch_pad_() {
 
 void DallasTemperatureSensor::log_search_result() {
   if (this->address_ == 0) {
-    // Austral: upstream only logs this at ERROR in one_wire or at CONFIG in dump_config.
-    // WARN keeps "no device" visible at the INFO log level and in the device log (/events).
-    ESP_LOGW(TAG, "One-wire search found no device");
+    // The DS18B20 is optional. One INFO line is enough; do not warn on every search.
+    ESP_LOGI(TAG, "One-wire search found no device; DS18B20 is optional");
     return;
   }
   // Austral: upstream logs the address at CONFIG in dump_config, which is compiled out at INFO.
@@ -143,6 +148,8 @@ bool DallasTemperatureSensor::check_scratch_pad_() {
              this->scratch_pad_[1], this->scratch_pad_[2], this->scratch_pad_[3], this->scratch_pad_[4],
              this->scratch_pad_[5], this->scratch_pad_[6], this->scratch_pad_[7], this->scratch_pad_[8],
              crc8(this->scratch_pad_, 8));
+  } else {
+    this->was_present_ = true;
   }
   return chksum_validity;
 }

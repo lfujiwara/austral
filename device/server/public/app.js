@@ -100,8 +100,8 @@ function renderChart (device) {
   }))
   const leftLines = visible.filter((line) => line.axis === 'left')
   const rightLines = visible.filter((line) => line.axis === 'right')
-  const leftRange = axisRange(leftLines.flatMap((line) => line.points), Math.max(...leftLines.map((line) => line.minSpan)))
-  const rightRange = axisRange(rightLines.flatMap((line) => line.points), Math.max(...rightLines.map((line) => line.minSpan)))
+  const leftRange = axisRange(leftLines.flatMap((line) => line.points), Math.max(0, ...leftLines.map((line) => line.minSpan)))
+  const rightRange = axisRange(rightLines.flatMap((line) => line.points), Math.max(0, ...rightLines.map((line) => line.minSpan)))
   for (const line of visible) line.range = line.axis === 'left' ? leftRange : rightRange
   if (!visible.some((line) => line.range)) return
 

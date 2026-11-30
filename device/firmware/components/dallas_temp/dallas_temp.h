@@ -20,6 +20,8 @@ class DallasTemperatureSensor : public PollingComponent, public sensor::Sensor, 
  protected:
   uint8_t resolution_;
   uint8_t scratch_pad_[9] = {0};
+  // True after a successful scratch-pad read. Used to log absence only once per gap.
+  bool was_present_{false};
 
   /// Get the number of milliseconds we have to wait for the conversion phase.
   uint16_t millis_to_wait_for_conversion_() const;

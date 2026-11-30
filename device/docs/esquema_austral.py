@@ -453,9 +453,10 @@ for name in ("GPIO25", "GPIO21", "GPIO22"):
 lab((0.3, -1.15), "Notas", fontsize=10, color=NAVY, halign="left")
 notas = (
     "• Nunca ligue o USB e a bateria ao mesmo tempo.",
-    "• O NTC 10 kΩ é a sonda principal. Divisor: 3V3 — NTC — GPIO34 — 10 kΩ — GND. Sem polaridade (vermelho ou marrom em qualquer lado). Nunca no 5 V.",
+    "• O NTC 10 kΩ é a sonda principal, no GPIO34. Divisor: 3V3 — NTC — GPIO34 — 10 kΩ — GND. Sem polaridade (vermelho ou marrom em qualquer lado). Nunca no 5 V.",
     "• Beta B=3950 e R25=10 kΩ a 25 °C são os valores usuais deste tipo de sonda; o anúncio do Mercado Livre não publica o Beta.",
-    "• O DS18B20 no GPIO4 é a sonda secundária.",
+    "• O DS18B20 no GPIO4 é a sonda secundária. Os dois pinos são distintos. As duas sondas são opcionais.",
+    "• Sem a sonda, o NTC publica nan fora de 0,16–3,14 V (cerca de −30 °C a +111 °C). Um divisor aberto nesta placa lê cerca de 0,14 V e não se distingue de −40 °C.",
     "• O pull-up de 4,7 kΩ vai ao 3V3 da ESP32, nunca ao 5 V: o GPIO da ESP32 não tolera 5 V.",
     "• VDD do DS18B20 no 5 V (faixa do datasheet Maxim/Analog Rev 6: VDD 3,0–5,5 V; VIH local ≥ 2,2 V — 3,3 V no DQ está dentro).",
     "• OLED 128×32 (I2C GPIO21/22) e buzina (GPIO25) estão desligadas no firmware (display_off.yaml e buzzer_off.yaml); o código fica guardado.",

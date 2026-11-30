@@ -43,6 +43,8 @@ Sonda à prova d'água de 2 fios, comprada no Mercado Livre ("Sensor De Temperat
 
 O GPIO34 é um pino só de entrada do ADC1, adequado com o Wi-Fi ligado. No firmware a temperatura usa B = 3950 e R25 = 10 kΩ a 25 °C, que são os valores usuais deste tipo de sonda; o anúncio e a nota fiscal da compra não publicam o Beta.
 
+O NTC é opcional. Sem a sonda, ou com o divisor aberto ou em curto, o firmware publica `nan`. A leitura só vale entre 0,16 V e 3,14 V (200 kΩ a 510 Ω), cerca de −30 °C a +111 °C na curva B=3950 / 10 kΩ. Não se usa a faixa teórica de −40 °C a +125 °C porque, nesta placa, um divisor aberto lê cerca de 0,14 V (222 kΩ, cerca de −32 °C), o que se confunde com o ponto de −40 °C (0,080 V, 402 kΩ). No outro extremo, 3,14 V fica abaixo da trilha de 3,3 V, onde o ADC não é confiável.
+
 A placa v1 de 50×70 mm ainda não tem o borne nem o resistor do NTC. Até a próxima revisão da PCB, essa ligação é feita fora da placa, nos pinos da ESP32.
 
 ## DS18B20 (sonda secundária)
@@ -54,6 +56,8 @@ A placa v1 de 50×70 mm ainda não tem o borne nem o resistor do NTC. Até a pr�
 | GND | GND comum |
 
 Cores comuns da sonda (confira na sua): vermelho = VDD, amarelo = DQ, preto = GND.
+
+O DS18B20 é opcional e permanece no GPIO4, um pino distinto do NTC. Sem a sonda, o firmware publica `nan` e não repete avisos no log a cada leitura.
 
 **Datasheet Maxim/Analog DS18B20, documento 19-7487, Rev 6 (7/19), tabela *DC Electrical Characteristics*:** VDD em alimentação local 3,0–5,5 V; VPU (pull-up) em alimentação local de 3,0 V até VDD; VIH local mínimo +2,2 V (máximo: o menor entre 5,5 V e VDD + 0,3 V). Com VDD = 5 V e pull-up em 3,3 V, os níveis estão dentro da especificação (3,3 V ≥ 2,2 V e 3,0 V ≤ 3,3 V ≤ 5 V). A nota 8 avisa que, para minimizar a corrente de espera, o DQ deveria ficar perto de GND ou a menos de 0,3 V de VDD; em 3,3 V com VDD de 5 V essa corrente pode ser maior que os 750–1000 nA do datasheet, sem tirar os níveis lógicos da faixa.
 

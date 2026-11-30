@@ -13,14 +13,14 @@
       "pattern": "^(-?\\d+\\.\\d|nan)$",
       "unit": "°C",
       "every_seconds": 10,
-      "description": "Primary NTC 10k probe on GPIO34 (3V3 — NTC — GPIO34 — 10 kΩ — GND), one decimal. nan when the reading is invalid. B=3950 and R25=10 kΩ are assumed; the listing does not publish Beta."
+      "description": "Primary NTC 10k probe on GPIO34 (3V3 — NTC — GPIO34 — 10 kΩ — GND), one decimal. nan when the probe is absent, the divider is open or shorted, or the reading is outside 0.16–3.14 V (about 200 kΩ to 510 Ω, -30 to +111 °C on the B=3950 / 10 kΩ curve). B=3950 and R25=10 kΩ are assumed; the listing does not publish Beta."
     },
     {
       "topic": "sensor/air_temperature/state",
       "pattern": "^(-?\\d+\\.\\d|nan)$",
       "unit": "°C",
       "every_seconds": 10,
-      "description": "Secondary DS18B20 probe on GPIO4, one decimal. nan when the probe does not answer."
+      "description": "Secondary DS18B20 probe on GPIO4, one decimal. Optional. nan when the probe is absent or does not answer."
     },
     {
       "topic": "sensor/door_distance/state",
@@ -58,7 +58,7 @@
       "topic": "binary_sensor/local_temperature_alarm/state",
       "pattern": "^(ON|OFF)$",
       "at_boot": false,
-      "description": "ON after the air stays above number/alarm_threshold for 10 minutes. OFF 1 minute after it returns to the threshold or below. Published only when it changes. Does not drive the buzzer in this variant."
+      "description": "ON after the preferred temperature stays above number/alarm_threshold for 10 minutes. Uses the NTC when it is valid, otherwise the DS18B20. OFF 1 minute after it returns to the threshold or below. Not published while both probes are unavailable. Does not drive the buzzer in this variant."
     },
     {
       "topic": "text/mqtt_broker/state",
@@ -81,7 +81,7 @@
       "topic": "number/alarm_threshold/state",
       "pattern": "^(-?(?:[0-9](?:\\.\\d+)?|[1-3][0-9](?:\\.\\d+)?|40(?:\\.0+)?))$",
       "unit": "°C",
-      "description": "Air temperature above which the local alarm can turn on. Stored in flash. Default 5.0. Range -40 to 40 in steps of 0.1."
+      "description": "Temperature above which the local alarm can turn on, taken from the NTC when it is valid, otherwise from the DS18B20. Stored in flash. Default 5.0. Range -40 to 40 in steps of 0.1."
     },
     {
       "topic": "debug",
@@ -108,7 +108,7 @@
     {
       "topic": "number/alarm_threshold/command",
       "pattern": "^(-?(?:[0-9](?:\\.\\d+)?|[1-3][0-9](?:\\.\\d+)?|40(?:\\.0+)?))$",
-      "description": "Sets the air alarm threshold in °C, -40 to 40 in steps of 0.1. Stored in flash."
+      "description": "Sets the alarm threshold in °C, -40 to 40 in steps of 0.1. Stored in flash. The alarm compares this to the NTC when it is valid, otherwise to the DS18B20."
     },
     {
       "topic": "button/calibrate_door/command",

@@ -103,7 +103,8 @@ one_wire:
 sensor:
   - platform: dallas_temp
     one_wire_id: one_wire_bus
-    # Secondary probe. First device found by the GPIO4 One-Wire ROM search at setup. No stored ROM address.
+    # Secondary probe, optional. First device found by the GPIO4 One-Wire ROM search at setup.
+    # No stored ROM address. When none is present the sensor publishes nan, without log spam.
     index: 0
     name: "Air temperature"
     id: air_temperature
@@ -113,6 +114,11 @@ sensor:
   # Primary probe: waterproof NTC 10k (Mercado Livre, "Sensor De Temperatura Ntc 10k Sonda 3 Metros
   # Para Arduino Preto"). Divider: 3V3 — NTC — GPIO34 — 10 kΩ — GND. No polarity.
   # B=3950 and R25=10 kΩ at 25 °C are the usual values for this type of probe; the listing does not publish Beta.
+  # Both probes are optional. A disconnected divider on this board reads about 0.14 V
+  # (about 222 kΩ, -32 °C on the curve). That overlaps the theoretical -40 °C point
+  # (0.080 V, 402 kΩ), so a valid window of -40 to +125 °C cannot tell an open probe
+  # from a very cold one. The firmware keeps readings between 0.16 V and 3.14 V
+  # (200 kΩ down to 510 Ω), about -30 °C to +111 °C. Outside that it publishes nan.
   - platform: adc
     pin: GPIO34
     attenuation: 12db
@@ -124,6 +130,9 @@ sensor:
       - median:
           window_size: 5
           send_every: 1
+      - lambda: |-
+          if (std::isnan(x) || x < 0.16f || x > 3.14f) return NAN;
+          return x;
 
   - platform: resistance
     sensor: ntc_voltage
@@ -133,6 +142,10 @@ sensor:
     name: "NTC Resistance"
     id: ntc_resistance
     internal: true
+    filters:
+      - lambda: |-
+          if (std::isnan(x) || x < 510.0f || x > 200000.0f) return NAN;
+          return x;
 
   - platform: ntc
     sensor: ntc_resistance
@@ -300,10 +313,19 @@ binary_sensor:
   - platform: template
     name: "Local temperature alarm"
     id: local_alarm
+    # Prefer the NTC (primary). If it is missing or nan, use the DS18B20. If both are
+    # unavailable, the alarm stays unknown.
     lambda: |-
       float threshold = id(alarm_threshold).state;
-      if (!id(air_temperature).has_state() || std::isnan(threshold)) return {};
-      return id(air_temperature).state > threshold;
+      if (std::isnan(threshold)) return {};
+      float temp = NAN;
+      if (id(temperature_ntc).has_state() && !std::isnan(id(temperature_ntc).state)) {
+        temp = id(temperature_ntc).state;
+      } else if (id(air_temperature).has_state() && !std::isnan(id(air_temperature).state)) {
+        temp = id(air_temperature).state;
+      }
+      if (std::isnan(temp)) return {};
+      return temp > threshold;
     filters:
       - delayed_on: 10min
       - delayed_off: 1min
