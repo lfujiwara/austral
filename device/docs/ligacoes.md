@@ -22,15 +22,30 @@ Nunca ligue o USB e a bateria ao mesmo tempo.
 |---|---|
 | VIN | 5 V (OUT+ do MP1584) |
 | GND | GND comum |
-| 3V3 | Só o pull-up de 4,7 kΩ do DS18B20 (saída do regulador da placa) |
-| GPIO4 | DQ do DS18B20 (1-Wire) |
+| 3V3 | Pull-up de 4,7 kΩ do DS18B20 e um lado do NTC (saída do regulador da placa) |
+| GPIO4 | DQ do DS18B20 (1-Wire), sonda secundária |
+| GPIO34 | NTC 10 kΩ (sonda principal), no ponto médio do divisor |
 | GPIO26 | TRIG do HC-SR04 |
 | GPIO27 | ECHO do HC-SR04, depois do divisor 1 kΩ / 2 kΩ |
 | GPIO33 | Reed switch MC-38 (o outro fio no GND; pull-up interno no firmware) |
 | GPIO25 | Buzina — **desligada** no firmware (`buzzer_off.yaml`); não ligar |
 | GPIO21 / GPIO22 | SDA / SCL da OLED 128×32 — **desligada** no firmware (`display_off.yaml`); não ligar |
 
-## DS18B20
+## NTC 10 kΩ (sonda principal)
+
+Sonda à prova d'água de 2 fios, comprada no Mercado Livre ("Sensor De Temperatura Ntc 10k Sonda 3 Metros Para Arduino Preto"). Não tem polaridade: tanto faz qual fio vai em cada ponto.
+
+| Ponto | Ligação |
+|---|---|
+| Um fio (vermelho ou marrom) | 3V3 da ESP32 (**nunca no 5 V**) |
+| O outro fio | GPIO34 |
+| Resistor de **10 kΩ** | entre o GPIO34 e o GND |
+
+O GPIO34 é um pino só de entrada do ADC1, adequado com o Wi-Fi ligado. No firmware a temperatura usa B = 3950 e R25 = 10 kΩ a 25 °C, que são os valores usuais deste tipo de sonda; o anúncio e a nota fiscal da compra não publicam o Beta.
+
+A placa v1 de 50×70 mm ainda não tem o borne nem o resistor do NTC. Até a próxima revisão da PCB, essa ligação é feita fora da placa, nos pinos da ESP32.
+
+## DS18B20 (sonda secundária)
 
 | Pino da sonda | Ligação |
 |---|---|
@@ -57,12 +72,12 @@ Dois fios, sem polaridade: um no GPIO33, o outro no GND. Contato NA. O firmware 
 
 ## Divergências em relação ao `device.yaml`
 
-- O firmware não descreve a alimentação (pack, BMS, fusível, chave, MP1584) nem o VDD da sonda.
-- O pull-up de 4,7 kΩ não aparece no YAML (é peça de hardware).
-- O divisor 1 kΩ / 2 kΩ só está num comentário do `device.yaml`.
+- O firmware não descreve a alimentação (pack, BMS, fusível, chave, MP1584) nem o VDD do DS18B20.
+- O pull-up de 4,7 kΩ e o divisor de 10 kΩ do NTC não aparecem no YAML (são peças de hardware).
+- O divisor 1 kΩ / 2 kΩ do Echo só está num comentário do `device.yaml`.
 - GPIO21/22 e GPIO25 só existem nos packages da OLED e da buzina, hoje apontados para `display_off.yaml` e `buzzer_off.yaml`.
 - O `device.yaml` declara `board: esp32dev`; “DOIT DevKit V1, 30 pinos” é a placa em uso, não um texto do arquivo.
 - VDD do DS18B20 no 5 V (com pull-up no 3V3) é decisão de ligação pedida pelo Anderson, não uma linha do repositório.
 - Fusível e chave estão marcados **a instalar**.
 
-Nada foi comprado e não houve commit.
+A placa v1 (50×70 mm) não inclui o divisor do NTC.

@@ -20,11 +20,13 @@ Esta branch é a variante offline. A buzina e a tela ficam fora do firmware que 
 
 ## Firmware
 
-O firmware lê um DS18B20 no barramento 1-Wire do GPIO4, a sonda de ar. Ele pega o primeiro dispositivo que a busca ROM encontra no setup (`index: 0`), sem endereço gravado. Lê a cada 10 segundos, com resolução de 12 bits. O intervalo vai de 1 a 300 segundos e fica salvo na flash.
+O firmware lê duas sondas de temperatura, no mesmo intervalo (10 segundos no início, de 1 a 300 segundos, gravado na flash). A sonda principal é um NTC 10 kΩ no GPIO34, com um divisor de 10 kΩ até o GND e o outro lado no 3V3. A conversão usa B = 3950 e R25 = 10 kΩ a 25 °C, valores usuais deste tipo de sonda; o anúncio da compra não publica o Beta. A sonda secundária é o DS18B20 no barramento 1-Wire do GPIO4. Ele pega o primeiro dispositivo que a busca ROM encontra no setup (`index: 0`), sem endereço gravado, com resolução de 12 bits.
 
 ## Sensores e ligação
 
-O DS18B20 da sonda de ar fica no barramento 1-Wire do GPIO4.
+A sonda principal é o NTC 10 kΩ: um fio no 3V3, o outro no GPIO34, e um resistor de 10 kΩ do GPIO34 ao GND. Os fios não têm polaridade.
+
+A sonda secundária é o DS18B20, no barramento 1-Wire do GPIO4.
 
 O HC-SR04 mede a distância até a porta. O Trig fica no GPIO26 e o Echo no GPIO27, atrás de um divisor de 1 kΩ e 2 kΩ. O sensor mede a cada 100 ms. O dispositivo publica a cada 500 ms a mediana das últimas 10 leituras, em metros. Sem eco, o valor é `nan`. "Door open" continua saindo dessa distância, depois da calibração.
 
@@ -36,7 +38,7 @@ Para calibrar a distância, feche a porta e aperte "Calibrate door" na página w
 
 As leituras saem por MQTT com TLS na porta 8883. A seção "Formato dos dados" descreve os tópicos.
 
-O alarme local observa a sonda de ar. O limite padrão é 5,0 °C. A entidade "Alarm threshold" guarda esse limite na flash. Dá para mudar pela página web do dispositivo ou por `number/alarm_threshold/command`, de -40 a 40 °C, em passos de 0,1. O alarme publica `ON` quando o ar fica acima do limite por 10 minutos e `OFF` 1 minuto depois de voltar ao limite ou abaixo. Funciona sem Wi-Fi e sem MQTT. Nesta variante o alarme local só publica o estado.
+O alarme local observa a sonda secundária (DS18B20). O limite padrão é 5,0 °C. A entidade "Alarm threshold" guarda esse limite na flash. Dá para mudar pela página web do dispositivo ou por `number/alarm_threshold/command`, de -40 a 40 °C, em passos de 0,1. O alarme publica `ON` quando o ar fica acima do limite por 10 minutos e `OFF` 1 minuto depois de voltar ao limite ou abaixo. Funciona sem Wi-Fi e sem MQTT. Nesta variante o alarme local só publica o estado.
 
 Nesta variante a tela não entra no firmware. O endereço do broker pode mudar pelo servidor web do dispositivo ou por MQTT. O novo endereço fica salvo na flash.
 
@@ -77,6 +79,7 @@ Os tópicos do dispositivo começam com `austral/<dispositivo>/`. O payload é t
 | Tópico | Payload | Unidade | Frequência |
 | --- | --- | --- | --- |
 | `status` | `online` ou `offline` | | na conexão e na queda |
+| `sensor/temperature_ntc/state` | número com uma casa, ou `nan` | °C | 10 s |
 | `sensor/air_temperature/state` | número com uma casa, ou `nan` | °C | 10 s |
 | `sensor/door_distance/state` | número com três casas, ou `nan` | m | 0,5 s |
 | `sensor/wifi_signal/state` | inteiro | dBm | 60 s |
@@ -102,7 +105,7 @@ A página do servidor mostra o último payload bruto de cada tópico e se ele ba
 
 ## Histórico das leituras
 
-O servidor grava cada leitura numérica num arquivo neste Mac, em `.local/data/readings-YYYY-MM-DD.jsonl`. A data do arquivo segue o fuso America/Sao_Paulo. A pasta `.local/` fica fora do git. Entram todos os sensores numéricos, por exemplo a temperatura do ar, a distância da porta, o sinal do Wi-Fi e o tempo ligado. Cada linha é um JSON:
+O servidor grava cada leitura numérica num arquivo neste Mac, em `.local/data/readings-YYYY-MM-DD.jsonl`. A data do arquivo segue o fuso America/Sao_Paulo. A pasta `.local/` fica fora do git. Entram todos os sensores numéricos, por exemplo a temperatura do NTC, a do DS18B20, a distância da porta, o sinal do Wi-Fi e o tempo ligado. Cada linha é um JSON:
 
 ```json
 {"t":"2026-11-28T04:30:00.123-03:00","ms":1764315000123,"device":"austral-device","sensor":"air_temperature","value":22.8}

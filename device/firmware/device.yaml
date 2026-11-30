@@ -24,9 +24,13 @@ esphome:
             ESP_LOGW("read_interval", "Restored read interval %g s is invalid, using 10 s", interval);
             id(read_interval).make_call().set_value(10).perform();
           } else {
+            auto ms = (uint32_t) interval * 1000;
             id(air_temperature)->stop_poller();
-            id(air_temperature)->set_update_interval((uint32_t) interval * 1000);
+            id(air_temperature)->set_update_interval(ms);
             id(air_temperature)->start_poller();
+            id(ntc_voltage)->stop_poller();
+            id(ntc_voltage)->set_update_interval(ms);
+            id(ntc_voltage)->start_poller();
           }
           if (id(mqtt_broker).state.size() >= 3 && id(mqtt_broker).state != "${default_broker}") {
             id(mqtt_client)->set_broker_address(id(mqtt_broker).state);
@@ -97,12 +101,47 @@ one_wire:
 sensor:
   - platform: dallas_temp
     one_wire_id: one_wire_bus
-    # First device found by the GPIO4 One-Wire ROM search at setup. No stored ROM address.
+    # Secondary probe. First device found by the GPIO4 One-Wire ROM search at setup. No stored ROM address.
     index: 0
     name: "Air temperature"
     id: air_temperature
     resolution: 12
     update_interval: 10s
+
+  # Primary probe: waterproof NTC 10k (Mercado Livre, "Sensor De Temperatura Ntc 10k Sonda 3 Metros
+  # Para Arduino Preto"). Divider: 3V3 — NTC — GPIO34 — 10 kΩ — GND. No polarity.
+  # B=3950 and R25=10 kΩ at 25 °C are the usual values for this type of probe; the listing does not publish Beta.
+  - platform: adc
+    pin: GPIO34
+    attenuation: 12db
+    name: "NTC Voltage"
+    id: ntc_voltage
+    internal: true
+    update_interval: 10s
+    filters:
+      - median:
+          window_size: 5
+          send_every: 1
+
+  - platform: resistance
+    sensor: ntc_voltage
+    configuration: UPSTREAM
+    resistor: 10kOhm
+    reference_voltage: 3.3V
+    name: "NTC Resistance"
+    id: ntc_resistance
+    internal: true
+
+  - platform: ntc
+    sensor: ntc_resistance
+    name: "Temperature NTC"
+    id: temperature_ntc
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    calibration:
+      b_constant: 3950
+      reference_temperature: 25°C
+      reference_resistance: 10kOhm
 
   - platform: wifi_signal
     name: "WiFi signal"
@@ -193,9 +232,13 @@ number:
     optimistic: true
     set_action:
       - lambda: |-
+          auto ms = (uint32_t) x * 1000;
           id(air_temperature)->stop_poller();
-          id(air_temperature)->set_update_interval((uint32_t) x * 1000);
+          id(air_temperature)->set_update_interval(ms);
           id(air_temperature)->start_poller();
+          id(ntc_voltage)->stop_poller();
+          id(ntc_voltage)->set_update_interval(ms);
+          id(ntc_voltage)->start_poller();
 
   - platform: template
     name: "Door closed distance"

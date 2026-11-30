@@ -230,7 +230,7 @@ hop_vline("GND", (XG_RIGHT, outm[1]), (XG_RIGHT, YG), hop_ys=[Y5])
 dot((XG_RIGHT, YG))
 
 # ESP32
-ESP_X, ESP_Y, ESP_W, ESP_H = 5.5, 1.55, 6.3, 11.1
+ESP_X, ESP_Y, ESP_W, ESP_H = 5.5, 1.35, 6.3, 11.5
 esp = d.add(
     elm.Ic(
         size=(ESP_W, ESP_H),
@@ -238,19 +238,20 @@ esp = d.add(
             elm.IcPin(name="VIN", side="left", slot="3/3", pin="5 V"),
             elm.IcPin(name="3V3", side="left", slot="2/3"),
             elm.IcPin(name="GND", side="left", slot="1/3"),
-            elm.IcPin(name="GPIO4", side="right", slot="7/7", pin="1-Wire"),
-            elm.IcPin(name="GPIO26", side="right", slot="6/7", pin="Trig"),
-            elm.IcPin(name="GPIO27", side="right", slot="5/7", pin="Echo"),
-            elm.IcPin(name="GPIO33", side="right", slot="4/7", pin="reed"),
-            elm.IcPin(name="GPIO25", side="right", slot="3/7", color=GRAY),
-            elm.IcPin(name="GPIO21", side="right", slot="2/7", color=GRAY),
-            elm.IcPin(name="GPIO22", side="right", slot="1/7", color=GRAY),
+            elm.IcPin(name="GPIO34", side="right", slot="8/8", pin="NTC"),
+            elm.IcPin(name="GPIO4", side="right", slot="7/8", pin="1-Wire"),
+            elm.IcPin(name="GPIO26", side="right", slot="6/8", pin="Trig"),
+            elm.IcPin(name="GPIO27", side="right", slot="5/8", pin="Echo"),
+            elm.IcPin(name="GPIO33", side="right", slot="4/8", pin="reed"),
+            elm.IcPin(name="GPIO25", side="right", slot="3/8", color=GRAY),
+            elm.IcPin(name="GPIO21", side="right", slot="2/8", color=GRAY),
+            elm.IcPin(name="GPIO22", side="right", slot="1/8", color=GRAY),
         ],
     ).at((ESP_X, ESP_Y)).theta(0)
 )
 ce = esp.absanchors["center"]
-lab((ce[0], ESP_Y + ESP_H - 1.15), "ESP32 DevKit V1", fontsize=11)
-lab((ce[0], ESP_Y + ESP_H - 1.60), "DOIT · 30 pinos · ESPHome", fontsize=8, color=GRAY)
+lab((ce[0] - 0.55, ce[1] - 1.55), "ESP32 DevKit V1", fontsize=10)
+lab((ce[0] - 0.55, ce[1] - 2.05), "DOIT · 30 pinos", fontsize=8, color=GRAY)
 ic_box("ESP32 DevKit V1", esp, ESP_W, ESP_H)
 
 vin = esp.absanchors["VIN"]
@@ -270,11 +271,43 @@ line("3V3", p33, (X33, p33[1]))
 dot((X33, p33[1]))
 line("3V3", (X33, p33[1]), (X33, Y33))
 dot((X33, Y33))
-X33_END = 20.0
+XN = 20.55
+X33_END = XN
 hop_hline("3V3", (X33, Y33), (X33_END, Y33), hop_xs=[VIN5_X], color=PUR, linewidth=1.6)
 d.add(elm.Vdd().at((X33, Y33)).color(PUR).label("3V3", fontsize=10, loc="top", color=PUR))
 
-# DS18B20
+# NTC 10 kΩ (sonda principal): 3V3 — NTC — GPIO34 — 10 kΩ — GND
+g34 = esp.absanchors["GPIO34"]
+mid = (XN, g34[1])
+dot((XN, Y33)).color(PUR)
+ntc = d.add(
+    elm.Thermistor()
+    .at((XN, Y33))
+    .down()
+    .toy(g34[1])
+    .color(NAVY)
+    .linewidth(2.0)
+)
+dot(mid).color(NAVY)
+hop_hline("NTC", g34, mid, hop_xs=[17.70], color=NAVY, linewidth=1.6)
+rntc = d.add(
+    elm.ResistorIEEE()
+    .at(mid)
+    .down()
+    .toy(YG + 0.85)
+    .label("10 kΩ", loc="end", fontsize=9, ofst=(-0.15, 0))
+)
+line("GND", rntc.end, (XN, YG))
+dot((XN, YG))
+lab((XG_RIGHT + 0.85, 20.15), "NTC 10 kΩ", fontsize=11, color=NAVY, halign="left")
+lab((XG_RIGHT + 0.85, 19.65), "sonda principal", fontsize=8, color=NAVY, halign="left")
+lab(
+    (XG_RIGHT + 0.85, 18.85),
+    "sem polaridade\nvermelho ou marrom no 3V3\no outro no GPIO34\nB=3950 (valor usual;\no anúncio não publica o Beta)",
+    fontsize=7.5, color=GRAY, halign="left",
+)
+
+# DS18B20 (sonda secundária)
 DS_W, DS_H = 3.6, 2.9
 ds = d.add(
     elm.Ic(
@@ -327,7 +360,7 @@ dot((XG_RIGHT, dg[1]))  # T no descida comum de GND
 
 # Rótulos à direita da descida de GND, longe das caixas e do fio horizontal
 lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] + 0.45), "DS18B20", fontsize=11, halign="left")
-lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] - 0.05), "sonda (ar)", fontsize=8, color=GRAY, halign="left")
+lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] - 0.05), "sonda secundária", fontsize=8, color=GRAY, halign="left")
 lab(
     (XG_RIGHT + 0.85, ds.absanchors["center"][1] - 1.35),
     "cores comuns, confira\nna sua sonda:\nvermelho = VDD\namarelo = DQ\npreto = GND",
@@ -365,9 +398,9 @@ d.add(
     )
 )
 lab(
-    (XPU - 2.35, (gpio4[1] + Y33) / 2),
+    (XPU + 1.15, gpio4[1] + 0.85),
     "4,7 kΩ pull-up → 3V3\n(nunca 5 V no GPIO)",
-    fontsize=8.5, color=HL, halign="right",
+    fontsize=8, color=HL, halign="left",
 )
 
 # TRIG e divisor do ECHO
@@ -420,6 +453,9 @@ for name in ("GPIO25", "GPIO21", "GPIO22"):
 lab((0.3, -1.15), "Notas", fontsize=10, color=NAVY, halign="left")
 notas = (
     "• Nunca ligue o USB e a bateria ao mesmo tempo.",
+    "• O NTC 10 kΩ é a sonda principal. Divisor: 3V3 — NTC — GPIO34 — 10 kΩ — GND. Sem polaridade (vermelho ou marrom em qualquer lado). Nunca no 5 V.",
+    "• Beta B=3950 e R25=10 kΩ a 25 °C são os valores usuais deste tipo de sonda; o anúncio do Mercado Livre não publica o Beta.",
+    "• O DS18B20 no GPIO4 é a sonda secundária.",
     "• O pull-up de 4,7 kΩ vai ao 3V3 da ESP32, nunca ao 5 V: o GPIO da ESP32 não tolera 5 V.",
     "• VDD do DS18B20 no 5 V (faixa do datasheet Maxim/Analog Rev 6: VDD 3,0–5,5 V; VIH local ≥ 2,2 V — 3,3 V no DQ está dentro).",
     "• OLED 128×32 (I2C GPIO21/22) e buzina (GPIO25) estão desligadas no firmware (display_off.yaml e buzzer_off.yaml); o código fica guardado.",

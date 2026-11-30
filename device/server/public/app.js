@@ -1,5 +1,6 @@
 const lines = [
-  { id: 'air_temperature', label: 'Air', color: '--air', dash: [], css: 'solid', axis: 'left', unit: '°C', digits: 1, minSpan: 2 },
+  { id: 'temperature_ntc', label: 'NTC (sonda principal)', color: '--ntc', dash: [], css: 'solid', axis: 'left', unit: '°C', digits: 1, minSpan: 2 },
+  { id: 'air_temperature', label: 'DS18B20 (sonda secundária)', color: '--ds18', dash: [2, 3], css: 'dotted', axis: 'left', unit: '°C', digits: 1, minSpan: 2 },
   { id: 'door_distance', label: 'Door distance', color: '--distance', dash: [6, 4], css: 'dashed', axis: 'right', unit: 'm', digits: 2, minSpan: 0.2 }
 ]
 const maxPoints = 4320
@@ -53,7 +54,8 @@ function renderStats (device) {
   const door = device.states['binary_sensor/door_open']
   const cells = [
     ['Status', device.status ?? 'unknown', device.status === 'online' ? 'online' : 'offline'],
-    ['Air', format(latest(device.series.air_temperature), ' °C')],
+    ['NTC', format(latest(device.series.temperature_ntc), ' °C')],
+    ['DS18B20', format(latest(device.series.air_temperature), ' °C')],
     ['Door distance', format(latest(device.series.door_distance), ' m', 3)],
     ['Door', door ?? 'not reported', door === 'ON' ? 'alarm' : ''],
     ['Local alarm', alarm ?? 'not reported', alarm === 'ON' ? 'alarm' : ''],
@@ -96,7 +98,11 @@ function renderChart (device) {
     points: (device.series[line.id] ?? []).filter(([at]) => at >= start),
     range: null
   }))
-  for (const line of visible) line.range = axisRange(line.points, line.minSpan)
+  const leftLines = visible.filter((line) => line.axis === 'left')
+  const rightLines = visible.filter((line) => line.axis === 'right')
+  const leftRange = axisRange(leftLines.flatMap((line) => line.points), Math.max(...leftLines.map((line) => line.minSpan)))
+  const rightRange = axisRange(rightLines.flatMap((line) => line.points), Math.max(...rightLines.map((line) => line.minSpan)))
+  for (const line of visible) line.range = line.axis === 'left' ? leftRange : rightRange
   if (!visible.some((line) => line.range)) return
 
   const pad = { left: 52, right: 52, top: 20, bottom: 22 }
@@ -118,8 +124,10 @@ function renderChart (device) {
     ctx.lineTo(width - pad.right, y)
     ctx.stroke()
   }
+  const labeled = new Set()
   for (const line of visible) {
-    if (!line.range) continue
+    if (!line.range || labeled.has(line.axis)) continue
+    labeled.add(line.axis)
     const y = yOf(line.range)
     const left = line.axis === 'left'
     ctx.fillStyle = style.getPropertyValue(line.color)
