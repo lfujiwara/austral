@@ -27,7 +27,7 @@ export function loadStoreModel(
 
   setStatus("loading", "Carregando modelo…");
   loader.load(
-    "/models/convenience-store.glb",
+    `${import.meta.env.BASE_URL}models/convenience-store.glb`,
     (gltf) => {
       const model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);

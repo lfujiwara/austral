@@ -174,7 +174,7 @@ function clearsBody(from: THREE.Vector3, x: number, z: number, body: THREE.Vecto
 }
 
 export async function createCrowd(scene: THREE.Scene, navigation: Navigation, player: THREE.Vector3) {
-  const fbx = await new FBXLoader().loadAsync('/models/psx-characters/characters.fbx');
+  const fbx = await new FBXLoader().loadAsync(`${import.meta.env.BASE_URL}models/psx-characters/characters.fbx`);
   const models: THREE.Mesh[] = [];
   fbx.traverse((object) => {
     if (object instanceof THREE.Mesh && characterNames.has(object.name)) models.push(object);
