@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101512" />
+    <title>Loja de conveniência | Visor 3D</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Visualizador 3D de loja de conveniência">
+      <canvas id="scene" aria-label="Modelo 3D interativo"></canvas>
+      <details class="sidebar">
+        <summary>Controles da loja</summary>
+        <div class="sidebar-content">
+          <div class="npc-heading"><strong>NPCs</strong><output id="npc-count" aria-live="polite">—</output></div>
+          <div class="npc-actions">
+            <button id="remove-npc" type="button" disabled>− Remover</button>
+            <button id="add-npc" type="button" disabled>+ Adicionar</button>
+          </div>
+          <label class="npc-heading" for="camera-fov"><strong>Campo de visão</strong><output id="fov-value" for="camera-fov">42°</output></label>
+          <input id="camera-fov" type="range" min="30" max="110" step="1" value="42" />
+          <button id="reset-camera" type="button">Voltar à câmera inicial</button>
+          <small id="camera-position"></small>
+          <small>Clique na cena. WASD + mouse. Espaço sobe, Shift desce. Esc libera o cursor.</small>
+        </div>
+      </details>
+      <div id="status" class="status" role="status">Carregando modelo…</div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
