@@ -81,6 +81,8 @@ python3 tools/ingest_serial.py --port "$SERIAL_PORT"
 
 Sem `--port`, o adaptador lê pela entrada padrão. Use `INGEST_URL` para trocar o endpoint padrão `http://127.0.0.1:3000/ingest`.
 
+Veja a [montagem de bancada e o modelo de detecção de passagem](passagem-ultrassom.md).
+
 ## Configuração
 
 | Variável | Uso |
