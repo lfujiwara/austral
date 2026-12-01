@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f8f3;
+  color: #163f35;
+  font-synthesis: none;
+}
+
+.monitor-error {
+  width: min(640px, calc(100% - 40px));
+  margin: 12vh auto 0;
+}
+
+.monitor-error p {
+  color: #4f685e;
+}
+
+.monitor-error a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.monitor-error a:focus-visible {
+  outline: 2px solid #4b7135;
+  outline-offset: 4px;
+}
