@@ -124,16 +124,16 @@ def hop_vline(net, start, end, hop_ys, r=HOP_R, **kw):
 
 
 # Título
-lab((15.0, 23.15), "Austral — circuito (branch anderson)", fontsize=16, color=NAVY)
+lab((19.5, 23.15), "Austral — circuito (branch anderson)", fontsize=16, color=NAVY)
 lab(
-    (15.0, 22.45),
+    (19.5, 22.45),
     "Esquema elétrico  ·  GPIO conferidos em device/firmware/device.yaml  ·  ESP32 DevKit V1 (DOIT, 30 pinos)",
     fontsize=8.5, color=GRAY,
 )
 
 # Barramentos
 Y5, YG, Y33 = 16.35, 0.70, 14.65
-XBUS0, XBUS1 = 0.25, 31.0
+XBUS0, XBUS1 = 0.25, 40.0
 YP = 19.25
 XG_RIGHT = 28.40  # descida comum de GND, à direita das caixas
 
@@ -230,7 +230,7 @@ hop_vline("GND", (XG_RIGHT, outm[1]), (XG_RIGHT, YG), hop_ys=[Y5])
 dot((XG_RIGHT, YG))
 
 # ESP32
-ESP_X, ESP_Y, ESP_W, ESP_H = 5.5, 1.35, 6.3, 11.5
+ESP_X, ESP_Y, ESP_W, ESP_H = 5.5, 1.35, 7.2, 11.5
 esp = d.add(
     elm.Ic(
         size=(ESP_W, ESP_H),
@@ -238,20 +238,21 @@ esp = d.add(
             elm.IcPin(name="VIN", side="left", slot="3/3", pin="5 V"),
             elm.IcPin(name="3V3", side="left", slot="2/3"),
             elm.IcPin(name="GND", side="left", slot="1/3"),
-            elm.IcPin(name="GPIO34", side="right", slot="8/8", pin="NTC"),
-            elm.IcPin(name="GPIO4", side="right", slot="7/8", pin="1-Wire"),
-            elm.IcPin(name="GPIO26", side="right", slot="6/8", pin="Trig"),
-            elm.IcPin(name="GPIO27", side="right", slot="5/8", pin="Echo"),
-            elm.IcPin(name="GPIO33", side="right", slot="4/8", pin="reed"),
-            elm.IcPin(name="GPIO25", side="right", slot="3/8", color=GRAY),
-            elm.IcPin(name="GPIO21", side="right", slot="2/8", color=GRAY),
-            elm.IcPin(name="GPIO22", side="right", slot="1/8", color=GRAY),
+            elm.IcPin(name="GPIO34 (D34)", side="right", slot="8/8", pin="NTC"),
+            elm.IcPin(name="GPIO4 (D4)", side="right", slot="7/8", pin="1-Wire"),
+            elm.IcPin(name="GPIO26 (D26)", side="right", slot="6/8", pin="Trig"),
+            elm.IcPin(name="GPIO27 (D27)", side="right", slot="5/8", pin="Echo"),
+            elm.IcPin(name="GPIO33 (D33)", side="right", slot="4/8", pin="reed"),
+            elm.IcPin(name="GPIO25 (D25)", side="right", slot="3/8", color=GRAY),
+            elm.IcPin(name="GPIO21 (D21)", side="right", slot="2/8", color=GRAY),
+            elm.IcPin(name="GPIO22 (D22)", side="right", slot="1/8", color=GRAY),
         ],
     ).at((ESP_X, ESP_Y)).theta(0)
 )
 ce = esp.absanchors["center"]
-lab((ce[0] - 0.55, ce[1] - 1.55), "ESP32 DevKit V1", fontsize=10)
-lab((ce[0] - 0.55, ce[1] - 2.05), "DOIT · 30 pinos", fontsize=8, color=GRAY)
+# Títulos à esquerda, no vão entre VIN/3V3 e os nomes dos GPIO à direita.
+lab((ce[0] - 2.25, ce[1] + 1.55), "ESP32 DevKit V1", fontsize=9)
+lab((ce[0] - 2.25, ce[1] + 1.05), "DOIT · 30 pinos", fontsize=7.5, color=GRAY)
 ic_box("ESP32 DevKit V1", esp, ESP_W, ESP_H)
 
 vin = esp.absanchors["VIN"]
@@ -271,43 +272,11 @@ line("3V3", p33, (X33, p33[1]))
 dot((X33, p33[1]))
 line("3V3", (X33, p33[1]), (X33, Y33))
 dot((X33, Y33))
-XN = 20.55
-X33_END = XN
+X33_END = 19.5
 hop_hline("3V3", (X33, Y33), (X33_END, Y33), hop_xs=[VIN5_X], color=PUR, linewidth=1.6)
 d.add(elm.Vdd().at((X33, Y33)).color(PUR).label("3V3", fontsize=10, loc="top", color=PUR))
 
-# NTC 10 kΩ (sonda principal): 3V3 — NTC — GPIO34 — 10 kΩ — GND
-g34 = esp.absanchors["GPIO34"]
-mid = (XN, g34[1])
-dot((XN, Y33)).color(PUR)
-ntc = d.add(
-    elm.Thermistor()
-    .at((XN, Y33))
-    .down()
-    .toy(g34[1])
-    .color(NAVY)
-    .linewidth(2.0)
-)
-dot(mid).color(NAVY)
-hop_hline("NTC", g34, mid, hop_xs=[17.70], color=NAVY, linewidth=1.6)
-rntc = d.add(
-    elm.ResistorIEEE()
-    .at(mid)
-    .down()
-    .toy(YG + 0.85)
-    .label("10 kΩ", loc="end", fontsize=9, ofst=(-0.15, 0))
-)
-line("GND", rntc.end, (XN, YG))
-dot((XN, YG))
-lab((XG_RIGHT + 0.85, 20.15), "NTC 10 kΩ", fontsize=11, color=NAVY, halign="left")
-lab((XG_RIGHT + 0.85, 19.65), "sonda principal", fontsize=8, color=NAVY, halign="left")
-lab(
-    (XG_RIGHT + 0.85, 18.85),
-    "sem polaridade\nvermelho ou marrom no 3V3\no outro no GPIO34\nB=3950 (valor usual;\no anúncio não publica o Beta)",
-    fontsize=7.5, color=GRAY, halign="left",
-)
-
-# DS18B20 (sonda secundária)
+# DS18B20 (sonda secundária, opcional)
 DS_W, DS_H = 3.6, 2.9
 ds = d.add(
     elm.Ic(
@@ -359,18 +328,18 @@ hop_hline("GND", dg, (XG_RIGHT, dg[1]), hop_xs=[HVC_X])
 dot((XG_RIGHT, dg[1]))  # T no descida comum de GND
 
 # Rótulos à direita da descida de GND, longe das caixas e do fio horizontal
-lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] + 0.45), "DS18B20", fontsize=11, halign="left")
-lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] - 0.05), "sonda secundária", fontsize=8, color=GRAY, halign="left")
+lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] + 0.55), "DS18B20", fontsize=11, halign="left")
+lab((XG_RIGHT + 0.85, ds.absanchors["center"][1] + 0.10), "sonda secundária (opcional)", fontsize=8, color=GRAY, halign="left")
 lab(
-    (XG_RIGHT + 0.85, ds.absanchors["center"][1] - 1.35),
-    "cores comuns, confira\nna sua sonda:\nvermelho = VDD\namarelo = DQ\npreto = GND",
+    (XG_RIGHT + 0.85, ds.absanchors["center"][1] - 1.15),
+    "3 fios  ·  GPIO4 (D4)\ncores comuns, confira\nna sua sonda:\nvermelho = VDD\namarelo = DQ\npreto = GND",
     fontsize=7.5, color=GRAY, halign="left",
 )
 lab((XG_RIGHT + 0.85, hs.absanchors["center"][1] + 0.25), "HC-SR04", fontsize=11, halign="left")
 lab((XG_RIGHT + 0.85, hs.absanchors["center"][1] - 0.25), "ultrassônico (porta)", fontsize=8, color=GRAY, halign="left")
 
 # 1-Wire
-gpio4 = esp.absanchors["GPIO4"]
+gpio4 = esp.absanchors["GPIO4 (D4)"]
 dq = ds.absanchors["DQ"]
 XPU = 17.70
 line("DQ", gpio4, (XPU, gpio4[1]))
@@ -398,17 +367,60 @@ d.add(
     )
 )
 lab(
-    (XPU + 1.15, gpio4[1] + 0.85),
+    (XPU - 0.55, gpio4[1] + 0.95),
     "4,7 kΩ pull-up → 3V3\n(nunca 5 V no GPIO)",
-    fontsize=8, color=HL, halign="left",
+    fontsize=8, color=HL, halign="right",
+)
+
+# NTC 10 kΩ (sonda principal, opcional): coluna própria à direita do DS18B20 e da descida de GND.
+# Elétrica: 3V3 — NTC — GPIO34 — 10 kΩ — GND, igual à ligação anterior.
+XN = 34.00
+YNTC = 15.40  # faixa entre os barramentos 3V3 (14.65) e 5 V (16.35)
+g34 = esp.absanchors["GPIO34 (D34)"]
+XJOG = g34[0] + 0.55
+mid = (XN, 12.40)
+
+hop_hline("3V3", (X33_END, Y33), (XN, Y33), hop_xs=[dvd[0], HVC_X, XG_RIGHT], color=PUR, linewidth=1.6)
+dot((XN, Y33)).color(PUR)
+ntc = d.add(
+    elm.Thermistor()
+    .at((XN, Y33))
+    .down()
+    .toy(mid[1])
+    .color(NAVY)
+    .linewidth(2.0)
+)
+dot(mid).color(NAVY)
+
+line("NTC", g34, (XJOG, g34[1]), color=NAVY, linewidth=1.6)
+line("NTC", (XJOG, g34[1]), (XJOG, YNTC), color=NAVY, linewidth=1.6)
+hop_hline("NTC", (XJOG, YNTC), (XN, YNTC), hop_xs=[XPU, dvd[0], HVC_X, XG_RIGHT], color=NAVY, linewidth=1.6)
+hop_vline("NTC", (XN, YNTC), mid, hop_ys=[Y33], color=NAVY, linewidth=1.6)
+
+rntc = d.add(
+    elm.ResistorIEEE()
+    .at(mid)
+    .down()
+    .toy(YG + 0.85)
+    .label("10 kΩ", loc="end", fontsize=9, ofst=(-0.15, 0))
+)
+line("GND", rntc.end, (XN, YG))
+dot((XN, YG))
+
+lab((XN + 1.05, mid[1] + 2.20), "NTC 10 kΩ", fontsize=11, color=NAVY, halign="left")
+lab((XN + 1.05, mid[1] + 1.70), "sonda principal (opcional)", fontsize=8, color=NAVY, halign="left")
+lab(
+    (XN + 1.05, mid[1] + 0.45),
+    "2 fios  ·  GPIO34 (D34)\n3V3 — NTC — D34 — 10 kΩ — GND\nsem polaridade\nvermelho ou marrom no 3V3\no outro no GPIO34 (D34)\nB=3950 (valor usual;\no anúncio não publica o Beta)",
+    fontsize=7.5, color=GRAY, halign="left",
 )
 
 # TRIG e divisor do ECHO
-trig, g26 = hs.absanchors["TRIG"], esp.absanchors["GPIO26"]
+trig, g26 = hs.absanchors["TRIG"], esp.absanchors["GPIO26 (D26)"]
 line("TRIG", g26, (trig[0], g26[1]))
 line("TRIG", (trig[0], g26[1]), trig)
 
-echo, g27 = hs.absanchors["ECHO"], esp.absanchors["GPIO27"]
+echo, g27 = hs.absanchors["ECHO"], esp.absanchors["GPIO27 (D27)"]
 XJ = 16.55
 line("ECHO", echo, (echo[0] - 0.45, echo[1]))
 line("ECHO", (echo[0] - 0.45, echo[1]), (echo[0] - 0.45, g27[1]))
@@ -432,7 +444,7 @@ line("GND", r2.end, (XJ, YG))
 dot((XJ, YG))
 
 # Reed MC-38
-g33 = esp.absanchors["GPIO33"]
+g33 = esp.absanchors["GPIO33 (D33)"]
 XRD = 13.70
 line("REED", g33, (XRD, g33[1]))
 line("REED", (XRD, g33[1]), (XRD, 2.15))
@@ -446,22 +458,22 @@ reed = d.add(
 line("GND", reed.end, (reed.end[0], YG))
 dot((reed.end[0], YG))
 
-for name in ("GPIO25", "GPIO21", "GPIO22"):
+for name in ("GPIO25 (D25)", "GPIO21 (D21)", "GPIO22 (D22)"):
     d.add(elm.NoConnect().at(esp.absanchors[name]).right().color(GRAY))
 
 # Notas
 lab((0.3, -1.15), "Notas", fontsize=10, color=NAVY, halign="left")
 notas = (
     "• Nunca ligue o USB e a bateria ao mesmo tempo.",
-    "• O NTC 10 kΩ é a sonda principal, no GPIO34. Divisor: 3V3 — NTC — GPIO34 — 10 kΩ — GND. Sem polaridade (vermelho ou marrom em qualquer lado). Nunca no 5 V.",
+    "• O NTC 10 kΩ é a sonda principal, opcional, no GPIO34 (D34 na silkscreen). Divisor: 3V3 — NTC — GPIO34 — 10 kΩ — GND. Sem polaridade (vermelho ou marrom em qualquer lado). Nunca no 5 V.",
     "• Beta B=3950 e R25=10 kΩ a 25 °C são os valores usuais deste tipo de sonda; o anúncio do Mercado Livre não publica o Beta.",
-    "• O DS18B20 no GPIO4 é a sonda secundária. Os dois pinos são distintos. As duas sondas são opcionais.",
+    "• O DS18B20 no GPIO4 (D4 na silkscreen) é a sonda secundária, opcional. Os dois pinos são distintos. O dispositivo funciona com as duas, com só uma, ou com nenhuma.",
     "• Sem a sonda, o NTC publica nan fora de 0,16–3,14 V (cerca de −30 °C a +111 °C). Um divisor aberto nesta placa lê cerca de 0,14 V e não se distingue de −40 °C.",
     "• O pull-up de 4,7 kΩ vai ao 3V3 da ESP32, nunca ao 5 V: o GPIO da ESP32 não tolera 5 V.",
     "• VDD do DS18B20 no 5 V (faixa do datasheet Maxim/Analog Rev 6: VDD 3,0–5,5 V; VIH local ≥ 2,2 V — 3,3 V no DQ está dentro).",
-    "• OLED 128×32 (I2C GPIO21/22) e buzina (GPIO25) estão desligadas no firmware (display_off.yaml e buzzer_off.yaml); o código fica guardado.",
+    "• OLED 128×32 (I2C GPIO21/22, silkscreen D21/D22) e buzina (GPIO25, silkscreen D25) estão desligadas no firmware (display_off.yaml e buzzer_off.yaml); o código fica guardado.",
     "• Fusível 1 A retardado e chave SPST: a instalar, no positivo, nesta ordem (depois do BMS, antes do IN+ do MP1584).",
-    "• O Echo do HC-SR04 sai em 5 V; o divisor 1 kΩ / 2 kΩ entrega cerca de 3,3 V no GPIO27.",
+    "• O Echo do HC-SR04 sai em 5 V; o divisor 1 kΩ / 2 kΩ entrega cerca de 3,3 V no GPIO27 (D27).",
     "• Cruzamento de fios: arco semicircular (salto) — os fios não se ligam. 3V3, 5 V e GND não se encostam.",
 )
 y = -1.65
