@@ -11,3 +11,4 @@ O técnico recebe um laudo com gráficos, modelo do equipamento e histórico de 
 Projeto para a trilha Logística & automação do Hack Brasil 2026.
 
 O firmware do dispositivo e o ambiente de desenvolvimento ficam em [`device/`](device/README.md).
+O [Austral Ingest](austral-ingest/README.md) recebe leituras por HTTP e MQTT e grava no TimescaleDB.

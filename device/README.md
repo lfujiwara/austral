@@ -8,6 +8,7 @@ Firmware do dispositivo Austral e um ambiente de desenvolvimento virtual. O ambi
 - `schema/mqtt.json`: formato de cada tópico MQTT que o dispositivo publica ou aceita.
 - `emulator/`: script que compila o QEMU com Wi-Fi para ESP32 e os patches deste repositório.
 - `server/`: servidor local. É o broker MQTT com TLS e serve a página com o gráfico.
+- [Austral Ingest](../austral-ingest/README.md) recebe temperatura e estado da porta por HTTP e MQTT e grava as leituras no TimescaleDB.
 - `scenarios/`: roteiros que mudam temperaturas e Wi-Fi ao longo do tempo.
 - `test/e2e.mjs`: teste de ponta a ponta no emulador.
 - `dev`: comando que reúne tudo.

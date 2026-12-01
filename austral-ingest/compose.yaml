@@ -1,0 +1,19 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.24.0-pg17
+    environment:
+      POSTGRES_DB: austral
+      POSTGRES_USER: austral
+      POSTGRES_PASSWORD: ${AUSTRAL_DB_PASSWORD:?Set AUSTRAL_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${AUSTRAL_DB_PORT:-5433}:5432"
+    volumes:
+      - timescaledb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "austral", "-d", "austral"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  timescaledb:
