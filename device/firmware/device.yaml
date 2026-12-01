@@ -1,5 +1,9 @@
 substitutions:
+  # Hostname (mDNS, client MQTT padrão). Só letras, números e hífen.
   device_name: austral-device
+  # Id nos tópicos MQTT (austral/<device_id>/...) e no painel. Pode ter sublinhado.
+  device_id: austral-device
+  friendly_name: Austral Device
   # Meters above the closed-door baseline before the door counts as open.
   door_margin: "0.05"
   # Offline variant. Set this to packages/buzzer.yaml to enable the audible alarm.
@@ -14,7 +18,7 @@ packages:
 
 esphome:
   name: ${device_name}
-  friendly_name: Austral Device
+  friendly_name: ${friendly_name}
   on_boot:
     priority: -100
     then:
@@ -92,7 +96,7 @@ mqtt:
   certificate_authority: !secret mqtt_ca
   username: !secret mqtt_username
   password: !secret mqtt_password
-  topic_prefix: austral/${device_name}
+  topic_prefix: austral/${device_id}
   discovery: false
 
 one_wire:

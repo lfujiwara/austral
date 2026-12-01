@@ -39,6 +39,7 @@ usage: ./dev <command>
   lan prepare        fill firmware/secrets.yaml for the home network, without printing secrets
   lan serve          same as: ./dev server --lan
   board ota          compile and OTA the real board at 192.168.0.115, without waiting on logs
+  board usb [id]     compile and flash a real board over USB, without waiting on logs
 EOF
 }
 
@@ -377,6 +378,65 @@ cmd_board_ota() {
   echo "OTA sent to ${board_address}. The board reboots on its own; this command does not wait for logs."
 }
 
+# USB serial of a connected ESP32. Override with AUSTRAL_USB_PORT.
+usb_serial_port() {
+  local port="${AUSTRAL_USB_PORT:-}" ports=() p
+  if [ -n "$port" ]; then
+    [ -e "$port" ] || { echo "USB port not found: ${port}" >&2; exit 1; }
+    echo "$port"
+    return
+  fi
+  for p in /dev/cu.usbserial-* /dev/cu.wchusbserial* /dev/cu.SLAB_USBtoUART /dev/cu.usbmodem* /dev/ttyUSB* /dev/ttyACM*; do
+    [ -e "$p" ] && ports+=("$p")
+  done
+  if [ "${#ports[@]}" -eq 0 ]; then
+    echo "No USB serial port found. Plug the board in, or set AUSTRAL_USB_PORT." >&2
+    exit 1
+  fi
+  if [ "${#ports[@]}" -gt 1 ]; then
+    echo "Several USB serial ports found: ${ports[*]}. Set AUSTRAL_USB_PORT to pick one." >&2
+    exit 1
+  fi
+  echo "${ports[0]}"
+}
+
+# Hostname-safe form of a device id (underscores become hyphens).
+device_hostname() {
+  printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr '_' '-'
+}
+
+cmd_board_usb() {
+  local port device_id="${AUSTRAL_DEVICE_ID:-${1:-}}" host
+  local -a extra=()
+  [ -x "$esphome" ] || { echo "run ./dev setup first" >&2; exit 1; }
+  [ -f "$root/firmware/device.yaml" ] || { echo "missing firmware/device.yaml" >&2; exit 1; }
+  port="$(usb_serial_port)"
+  if [ -n "$device_id" ]; then
+    case "$device_id" in
+      *[!a-zA-Z0-9_-]*|'') echo "Invalid device id: ${device_id}. Use letters, numbers, hyphen or underscore, up to 64 characters." >&2; exit 1 ;;
+    esac
+    if [ "${#device_id}" -gt 64 ]; then
+      echo "Invalid device id: ${device_id}. Use letters, numbers, hyphen or underscore, up to 64 characters." >&2
+      exit 1
+    fi
+    host="$(device_hostname "$device_id")"
+    if ! printf '%s' "$host" | grep -Eq '^[a-z0-9-]{1,63}$'; then
+      echo "Invalid hostname derived from ${device_id}: ${host}" >&2
+      exit 1
+    fi
+    extra=(-s device_id "$device_id" -s device_name "$host" -s friendly_name "Austral ${device_id}")
+    echo "Device id ${device_id}; hostname ${host}."
+  else
+    echo "Using the default id in firmware/device.yaml."
+  fi
+  echo "Compiling and sending to ${port} (no log wait)..."
+  (cd "$root/firmware" && "$esphome" "${extra[@]}" run device.yaml --no-logs --device "$port") || {
+    echo "Failed to compile or upload to ${port}" >&2
+    exit 1
+  }
+  echo "Firmware sent to ${port}. The board reboots on its own; this command does not wait for logs."
+}
+
 cmd_ota() {
   compile_firmware
   [ -n "$(running_pid device)" ] || { echo "the emulated device is not running; ./dev up first" >&2; exit 1; }
@@ -487,7 +547,8 @@ case "$command" in
   board)
     case "${1:-}" in
       ota) cmd_board_ota ;;
-      *) echo "usage: ./dev board ota" >&2; exit 1 ;;
+      usb) shift; cmd_board_usb "$@" ;;
+      *) echo "usage: ./dev board ota|usb [id]" >&2; exit 1 ;;
     esac
     ;;
   lan)

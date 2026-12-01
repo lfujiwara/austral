@@ -16,7 +16,7 @@ Esta branch é a variante offline. A buzina e a tela ficam fora do firmware que 
 - `server/`: servidor local. É o broker MQTT com TLS, serve a página com o gráfico e grava o histórico das leituras em `.local/data/`.
 - `scenarios/`: roteiros que mudam a temperatura e o Wi-Fi ao longo do tempo.
 - `test/e2e.mjs`: teste de ponta a ponta no emulador.
-- `dev`: comando que reúne tudo. `./dev lan` prepara o broker TLS na rede de casa. `./dev board ota` grava a placa real pelo Wi-Fi, sem ficar no log.
+- `dev`: comando que reúne tudo. `./dev lan` prepara o broker TLS na rede de casa. `./dev board ota` grava a placa real pelo Wi-Fi, sem ficar no log. `./dev board usb [id]` grava pelo cabo USB, também sem ficar no log.
 
 ## Firmware
 
@@ -163,9 +163,13 @@ A senha de atualização OTA gravada na placa desde 28/11/2026 é `23): E86CtanN
 Se a gravação pelo Wi-Fi conectar e depois falhar com `Failed to upload`, a senha que está na placa é diferente da que está no `secrets.yaml`. Foi o que aconteceu em 28/11/2026. Nesse caso, grave pelo USB (desligue a bateria antes):
 
 ```sh
-cd device/firmware
-../.local/venv/bin/esphome run device.yaml --device /dev/cu.usbserial-5C3E0313501
+cd device
+./dev board usb
 ```
+
+O comando encontra a porta serial sozinho (`/dev/cu.usbserial-*`, `/dev/cu.wchusbserial*`, `/dev/cu.SLAB_USBtoUART` ou `/dev/cu.usbmodem*` no Mac). Se houver mais de uma, defina `AUSTRAL_USB_PORT`. Ele compila, grava e termina, sem ficar no log.
+
+Para gravar outra placa com um id próprio, passe o id no comando, por exemplo `./dev board usb a_321`. O ESPHome não recomenda sublinhado no nome de host, então o hostname e o mDNS ficam `a-321`. O id `a_321` entra nos tópicos MQTT (`austral/a_321/...`) e no painel. Sem esse argumento, vale o id padrão `austral-device`, que é o da placa que já está na rede. Dá para usar também `AUSTRAL_DEVICE_ID`.
 
 ## Ambiente virtual
 
@@ -192,7 +196,7 @@ Com o ambiente no ar, a sonda e o Wi-Fi mudam assim:
 
 Os cenários prontos são `warm-up`, `sensor-unplug` e `wifi-drop`.
 
-Para testar uma mudança no firmware no emulador, edite `firmware/device.yaml` e rode `./dev ota` com o ambiente no ar. O comando compila e envia o firmware por OTA. Na placa real, use `./dev board ota`. O dispositivo reinicia na versão nova sem perder a flash. `./dev build` grava uma flash nova e só roda com o dispositivo parado.
+Para testar uma mudança no firmware no emulador, edite `firmware/device.yaml` e rode `./dev ota` com o ambiente no ar. O comando compila e envia o firmware por OTA. Na placa real, use `./dev board ota` pelo Wi-Fi ou `./dev board usb` pelo cabo. O dispositivo reinicia na versão nova sem perder a flash. `./dev build` grava uma flash nova e só roda com o dispositivo parado.
 
 `./dev test` sobe tudo e confere a conexão, a hora por SNTP, as leituras, a sonda desconectada, a volta depois de uma queda do Wi-Fi, uma atualização por OTA, o schema de todas as mensagens, o limite padrão de 5 °C e a ausência da buzina.
 
