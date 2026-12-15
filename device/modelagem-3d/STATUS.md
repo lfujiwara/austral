@@ -14,4 +14,6 @@ A v28 reúne as réguas 4S em um quadro treliçado com acesso aos oito ajustes. 
 
 A caixa v29 usa a malha hexagonal densa de 694 furos. O corpo e as duas tampas foram fatiados sem trajetórias de suporte. A montagem foi conferida no CAD com o quadro AA v28.
 
+O estudo v30 usa quatro AA verticais em 4S e o ESP32 ao lado, dentro de 74,3 × 54 × 68,7 mm. O CAD confirmou quatro passagens para sondas de Ø3,5 mm. A bandeja de prova de 13 peças estima 52,04 g e 1 h 59 min 05 s em ABS a 0,28 mm. O teste físico dos contatos e das travas está pendente. O guia e os arquivos estão em `versoes/v30-aa-verticais/` no repositório local do case.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
