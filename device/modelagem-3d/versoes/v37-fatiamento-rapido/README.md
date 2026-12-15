@@ -50,3 +50,7 @@ O fatiamento saiu do perfil Generic ABS da Q2, com limite de 17 mm³/s, bico a 2
 Os novos 3MFs ficam no pacote `V37-Q2-ABS-Premium-3MF.zip` em `outputs/caixa-v37-materiais/entrega/`. O QIDI Studio conferiu os objetos e a integridade dos arquivos. O G-code deixa a seleção do rolo para o mapeamento da Q2. A vazão e o encaixe destes lotes aguardam teste físico.
 
 [Prévia revisada das três bandejas em ABS Premium](Bandejas-ABS-Premium-Q2.jpg).
+
+## Tempo da canaleta inferior na Compacta
+
+Na mesma bandeja e com o perfil ABS Premium a 0,32 mm, o QIDI Studio estimou 1 h 50 min 21 s e 68,11 g com a canaleta. Ao retirar apenas a canaleta da bandeja, a estimativa passou a 1 h 25 min 32 s e 51,73 g, uma diferença de 24 min 49 s e 16,38 g. É uma comparação de fatiamento. A canaleta original aloja as quatro buchas e guia os cabos das sondas.

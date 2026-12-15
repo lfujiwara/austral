@@ -9,3 +9,7 @@ A bandeja tem duas placas com as sedes para cima e o grid voltado para a mesa. O
 O G-code contém pontes no verso. O acabamento perto dos furos, o encaixe físico e a montagem dos contatos aguardam teste.
 
 [3MF fatiado](duas-placas-pla-q2.3mf) · [Bandeja](bandeja.png) · [Duas faces](dois-lados.png) · [STL das duas placas](duas-placas.stl) · [Modelo editável](placa.scad)
+
+## Comparação de velocidade
+
+Na mesma bandeja sem suportes, o QIDI Studio estimou 22 min com camada de 0,24 mm e 20 min 43 s com 0,28 mm, usando 65 mm/s na parede externa e 150 mm/s na interna no perfil. A estimativa anterior era de 23 min 59 s. A camada de 0,24 mm manteve as alturas e a contagem de segmentos das pontes. A de 0,28 mm reduziu o número de camadas de 20 para 17 e deslocou a primeira ponte do grid de Z 0,68 para Z 0,76 mm. O acabamento perto dos furos ainda precisa de teste físico.
