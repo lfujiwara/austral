@@ -1,0 +1,1 @@
+{"resolution":[1200,800],"samples":20,"parts":[{"name":"Gabarito","file":"gabarito.stl","color":"#829a9e"}],"lights":[{"position":[-20,-25,60],"target":[12,8,3],"power":18000,"size":20},{"position":[40,30,50],"target":[12,8,3],"power":11000,"size":20}],"views":[{"name":"gabarito","position":[38,-35,55],"target":[12,8,3],"scale":35}]}
