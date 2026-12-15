@@ -89,3 +89,5 @@ A bandeja atual da Compacta v81 tem 14 peças. Os dois gabaritos foram retirados
 A [vista 3D da Compacta v81](versoes/v81-fechamento-triangular/vista-explodida.html) usa a carcaça e a tampa da revisão. O navegador confirmou as posições montada e explodida e o controle de tags, ocultas por padrão.
 
 A [Compacta v82](versoes/v82-compacta-rapida/README.md) usa laterais sólidas de 1,8 mm e quatro saídas circulares de Ø10 mm ao longo dos colares. A bandeja sem gabaritos tem 14 peças. O perfil acelerado da Q2 estima 2 h 47 min 15 s e 78,08 g em PLA a 0,32 mm. CAD, 3MF e G-code verificados. Encaixe e acabamento físicos pendentes.
+
+A [Compacta v86](versoes/v86-compacta-guarda-fio/README.md) eleva a cobertura AA em 4 mm e integra o guarda-fio triangular e o reforço da portinhola. Marca V86 em alto relevo nas tampas e em recorte passante na carcaça. Na Q2 com PLA a 0,32 mm, a bandeja sem gabaritos estima 2 h 47 min 14 s e 76,00 g. Malhas, folga de referência e G-code verificados. Fechamento, conectores reais e acabamento aguardam teste físico.
