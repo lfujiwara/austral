@@ -91,3 +91,5 @@ A [vista 3D da Compacta v81](versoes/v81-fechamento-triangular/vista-explodida.h
 A [Compacta v82](versoes/v82-compacta-rapida/README.md) usa laterais sólidas de 1,8 mm e quatro saídas circulares de Ø10 mm ao longo dos colares. A bandeja sem gabaritos tem 14 peças. O perfil acelerado da Q2 estima 2 h 47 min 15 s e 78,08 g em PLA a 0,32 mm. CAD, 3MF e G-code verificados. Encaixe e acabamento físicos pendentes.
 
 A [Compacta v86](versoes/v86-compacta-guarda-fio/README.md) eleva a cobertura AA em 4 mm e integra o guarda-fio triangular e o reforço da portinhola. Marca V86 em alto relevo nas tampas e em recorte passante na carcaça. Na Q2 com PLA a 0,32 mm, a bandeja sem gabaritos estima 2 h 47 min 14 s e 76,00 g. Malhas, folga de referência e G-code verificados. Fechamento, conectores reais e acabamento aguardam teste físico.
+
+A [Compacta v87](versoes/v87-compacta-vazados/README.md) usa vazados triangulares amplos, a geometria mais rápida das opções fatiadas. Mantém o guarda-fio da v86. A Q2 estima 2 h 45 min 21 s e 73,44 g na bandeja de 14 peças em PLA a 0,32 mm. Malhas, posição das peças e G-code conferidos. Rigidez e encaixe físicos pendentes.
