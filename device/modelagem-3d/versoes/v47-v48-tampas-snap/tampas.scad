@@ -1,11 +1,16 @@
 // 0–2: Base shell, ESP cover, AA cover. 3–5: Compact shell, ESP cover, AA roof.
+// Add 10 for the versions with recessed receivers.
 // Extract v42-base.zip and v46.zip alongside this file before exporting.
 modo = 0;
+part = modo % 10;
+recessed = modo >= 10;
 stroke = 0;
 $fn = 48;
 
-base_stations = [[20, 60], [104, 150]];
+base_stations = [[20, recessed ? 53 : 60], [104, 150]];
 compact_stations = [[75, 94], [25.65, 41.35]];
+
+function pad_half_width(stations) = min(4.8, (stations[1] - stations[0]) / 2 - 4.15);
 
 module profile_along(left, right, outline, flex = 0) {
     translate([left, 0, 0]) rotate([90, 0, 90])
@@ -32,11 +37,27 @@ module pillar(station) {
     ]);
 }
 
+module recessed_receiver(station) {
+    profile_along(station - 3.8, station + 3.8, [
+        [-2.25, -12.95], [-.06, -12.95], [-.06, -.15],
+        [-.95, -.15], [-.95, -10.55]
+    ]);
+}
+
+module recessed_openings(stations) {
+    for (station = stations)
+        translate([station - 3.12, -2.52, -16.38]) cube([6.24, 2.17, 3.415]);
+
+    middle = (stations[0] + stations[1]) / 2;
+    width = 2 * (pad_half_width(stations) + .32);
+    translate([middle - width / 2, -4.6, -15.25]) cube([width, 4.75, 6.35]);
+}
+
 module release_bar(stations) {
     left = stations[0];
     right = stations[1];
     middle = (left + right) / 2;
-    pad_half_width = min(4.8, (right - left) / 2 - 4.15);
+    pad = pad_half_width(stations);
 
     for (station = stations) {
         profile_along(station - 2.85, station + 2.85, [
@@ -52,10 +73,11 @@ module release_bar(stations) {
     profile_along(left - .15, right + .15, [
         [2.5, -13.85], [3.86, -13.85], [3.86, -10.2], [2.5, -10.2]
     ], stroke);
-    profile_along(middle - pad_half_width, middle + pad_half_width, [
-        [3.65, -14.35], [4.45, -14.35], [5.85, -12.95],
-        [5.85, -11.15], [4.95, -10.25], [3.65, -10.25]
-    ], stroke);
+    translate([0, recessed ? -.24 : 0, 0])
+        profile_along(middle - pad, middle + pad, [
+            [3.65, -14.35], [4.45, -14.35], [5.85, -12.95],
+            [5.85, -11.15], [4.95, -10.25], [3.65, -10.25]
+        ], stroke);
 }
 
 module original_shell(compact) {
@@ -76,11 +98,25 @@ module original_cover(compact, battery) {
 }
 
 module shell(compact) {
-    union() {
-        original_shell(compact);
-        on_sides(compact)
-            for (stations = compact ? compact_stations : base_stations)
-                for (station = stations) pillar(station);
+    banks = compact ? compact_stations : base_stations;
+    difference() {
+        union() {
+            difference() {
+                original_shell(compact);
+                if (recessed && !compact) {
+                    // Clear the former battery-lid catches from the inward travel path.
+                    for (x = [96, 141])
+                        translate([x, 1.81, 54.64]) cube([18.7, 2.5, 5.37]);
+                    translate([119.3, 121.12, 50.15]) cube([16.2, 1.07, 4.1]);
+                }
+            }
+            on_sides(compact) for (stations = banks) for (station = stations) {
+                if (recessed) recessed_receiver(station);
+                else pillar(station);
+            }
+        }
+        if (recessed)
+            on_sides(compact) for (stations = banks) recessed_openings(stations);
     }
 }
 
@@ -98,10 +134,11 @@ module cover(compact, battery) {
             }
         }
         on_sides(compact)
-            release_bar((compact ? compact_stations : base_stations)[battery ? 1 : 0]);
+            translate([0, recessed ? -6.5 : 0, 0])
+                release_bar((compact ? compact_stations : base_stations)[battery ? 1 : 0]);
     }
 }
 
-if (modo == 0 || modo == 3) shell(modo == 3);
-if (modo == 1 || modo == 2 || modo == 4 || modo == 5)
-    cover(modo >= 3, modo == 2 || modo == 5);
+if (part == 0 || part == 3) shell(part == 3);
+if (part == 1 || part == 2 || part == 4 || part == 5)
+    cover(part >= 3, part == 2 || part == 5);
