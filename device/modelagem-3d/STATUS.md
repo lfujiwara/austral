@@ -105,3 +105,5 @@ O [guia modular G1](versoes/guia-aa-modular-g1/README.md) experimenta dois quadr
 O [guia G2](versoes/guia-aa-modular-g2/README.md) simplifica o cartucho experimental da v88. A bandeja inferior liga os dois quadros por dovetails, sem pinos, e a divisória entre fileiras fica solta. Os quadros ficaram 1,2 mm mais altos. A bandeja isolada estima 13 min 58 s e 4,74 g de PLA na Q2 a 0,32 mm, ante 26 min 06 s e 7,72 g do G1. Encaixe, calibre do canal e malhas conferidos no CAD. Teste físico pendente.
 
 A [comparação do G2](versoes/guia-aa-modular-g2/README.md) manteve a divisória solta e testou quatro orientações dos quadros unidos à bandeja. Na Q2 em PLA a 0,32 mm, a melhor opção integrada estima 26 min 27 s e 7,35 g, frente a 13 min 58 s e 4,74 g do G2 separado. O G2 separado segue como bandeja de teste.
+
+A [Compacta v89](versoes/v89-compacta-g2/README.md) integra o guia G2 de quatro peças. A bandeja tem 17 peças, sem gabaritos. PLA na Q2 a 0,32 mm estima 2 h 31 min 55 s e 64,65 g. CAD, fatiamento, G-code e leitura externa da marca foram conferidos. Encaixe e retenção físicos pendentes.
