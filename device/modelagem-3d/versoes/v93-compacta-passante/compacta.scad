@@ -116,7 +116,8 @@ module body() {
         both_sides() receiver_channel();
         both_sides() body_side_windows();
         multmatrix([[0,0,-1,2.05],[-1,0,0,61],[0,1,0,8.3],[0,0,0,1]])
-            linear_extrude(2.2) body_revision();
+            linear_extrude(2.2)
+                if ($children) children(); else body_revision();
     }
 }
 
@@ -160,7 +161,8 @@ module lid_stamp(file, center, top, scale_factor=1) {
                 cube([16.3,6.7,.85]);
         }
         translate([center[0],center[1],top-.83])
-            scale([scale_factor,scale_factor,1]) linear_extrude(.83) revision();
+            scale([scale_factor,scale_factor,1]) linear_extrude(.83)
+                if ($children) children(); else revision();
     }
 }
 
