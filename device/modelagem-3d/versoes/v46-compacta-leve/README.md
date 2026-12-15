@@ -16,11 +16,13 @@ Aperte as duas abas, retire a tampa e vire a abertura sobre a mão para a troca 
 
 [STL para imprimir](gabarito-mola.stl) · [OpenSCAD editável](gabarito-mola.scad) · [Render](gabarito-mola.jpg)
 
-Imprima com a base na mesa, sem suportes. O gabarito mede 20 × 14 × 9,7 mm. Na QIDI Q2, o fatiamento em ABS com bico de 0,4 mm e camada de 0,28 mm estima 0,84 g e 3 min 38 s.
+O gabarito cônico da revisão 2 tem um sulco helicoidal de quatro voltas, um rebaixo ligado ao furo de entrada na base e outro rebaixo que abre o sulco na ponta. O cone vai de Ø6,4 mm na base a Ø3,2 mm na ponta.
 
-1. Passe uma ponta do fio de aço para mola de Ø0,3 mm pelo furo da base e segure a ponta por baixo.
-2. Enrole quatro voltas, distribuídas pelos 6,2 mm retos do pino de Ø5,2 mm. Use o início do chanfro como referência de altura.
-3. Solte a ponta presa e retire a mola pelo chanfro. Deixe a ponta da base longa o suficiente para ligar ao contato e dobre a ponta livre para dentro da última volta.
+Imprima com a base na mesa, sem suportes. O gabarito mede 20 × 14 × 9,65 mm. Na QIDI Q2, o fatiamento em ABS com bico de 0,4 mm e camada de 0,16 mm estima 0,80 g e 5 min 05 s.
+
+1. Passe uma ponta do fio de aço para mola de Ø0,3 mm pelo furo da base. Apoie o fio no rebaixo e segure a ponta por baixo.
+2. Pressione o fio contra o sulco e siga as quatro voltas até o rebaixo da ponta.
+3. Solte a ponta presa e desenrosque a mola em direção à ponta do cone. Deixe a ponta da base longa o suficiente para ligar ao contato e dobre a ponta livre para dentro da última volta.
 4. Faça uma mola de prova. Meça o diâmetro depois de soltar o fio e confira o assentamento, a pressão com a pilha instalada e a continuidade antes de repetir para os quatro negativos.
 
 ## Arquivos e verificação
