@@ -38,4 +38,6 @@ O favo miúdo com rebaixo foi escolhido para a caixa horizontal. Os sete padrõe
 
 A revisão v37 coloca as quatro sondas numa canaleta removível abaixo das pilhas, na horizontal de favo rebaixado com quadro v28 e na compacta v34. O CAD confirmou rotas sem interferência com as pilhas e subida apenas no compartimento eletrônico. As bandejas de corpo e canaleta em ABS a 0,28 mm preveem 130,71 g e 5 h 14 min 11 s na horizontal e 49,77 g e 1 h 39 min 16 s na compacta. Renders e arquivos estão em versoes/v37-passagem-inferior/ no repositório local.
 
+A v37 tem um corte de montagem das tampas no repositório local do case. A horizontal usa quatro M3 e porcas cativas na tampa da eletrônica e fecho por encaixe na tampa das AA. A compacta usa duas tampas de encaixe. A canaleta inferior usa linguetas nos dois modelos.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
