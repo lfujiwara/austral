@@ -1,0 +1,23 @@
+# Compacta v46 com guias finas e canaletas abertas
+
+As quatro AA compartilham o mesmo compartimento. As guias nas pontas têm 3,6 mm de comprimento. A tampa tem uma face de 2,4 mm e duas nervuras que sustentam os contatos e alojam as pontes. No CAD, a guia perdeu 41% do volume e a tampa perdeu 24% frente à v45.
+
+![Guias curtas e fios nas canaletas da tampa](apoios.jpg)
+
+## Montagem dos fios
+
+1. Prepare os contatos com os fios ainda fora da caixa. Na face interna da tampa, deite cada ponte na canaleta aberta de 2,8 mm. Acomode o fio no fundo do rebaixo e assente os contatos nas sedes. Deixe o isolamento abaixo da superfície de apoio das pilhas.
+2. Na placa traseira, encaixe lateralmente os fios nas quatro fendas abertas para as bordas. Passe os dois fios de saída por uma das janelas da divisória. Deixe folga para montar a placa sem tracionar os terminais.
+3. Use a polaridade e a ligação em série da v44. Confira a polaridade, a continuidade e a pressão dos contatos com as pilhas montadas. [Esquema de ligação](../v44-tampa-aa/README.md#ligação-das-quatro-aa-em-série)
+
+Aperte as duas abas, retire a tampa e vire a abertura sobre a mão para a troca das pilhas.
+
+## Arquivos e verificação
+
+O pacote STL contém as 14 peças em posição de impressão. Para editar o SCAD, extraia as referências v43 e v45 ao lado da fonte. Os modos 0 a 3 geram corpo, cobertura, guia e tampa. O modo 5 gera a placa traseira. Os modos 4 e 6 são gabaritos dos fios. [STLs v46](v46.zip) · [OpenSCAD](compact.scad) · [Referência v43](../v42-v43-malha-ossea/v43-compacta.zip) · [Referência v45](../v45-compartimento-aa/v45.zip)
+
+O conjunto com buchas e abas mede 59,9 × 103,8 × 42,2 mm. O CAD confirmou os quatro trajetos de saída com gabaritos de Ø15 mm, o curso da tampa e a passagem de gabaritos de fio de Ø2 mm nas canaletas, nas fendas e em cada janela da divisória. A troca das pilhas, o encaixe dos fios e a continuidade elétrica aguardam ensaio físico.
+
+Na Q2, a bandeja com bico de 0,4 mm, camada de 0,28 mm e suportes estima 42,40 g de ABS Rapido e 2 h 08 min 09 s. A v45, fatiada com o mesmo perfil, estimava 45,46 g e 2 h 12 min 20 s.
+
+![Bandeja de impressão](bandeja.jpg)
