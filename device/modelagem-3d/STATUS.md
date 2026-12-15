@@ -10,4 +10,6 @@ O [estudo de perfurações v25](outputs/estudo-perfuracoes/Comparacao.jpg) compa
 
 O suporte AA 4S v27 incorpora o teste físico da v16. A nova base tem uma longarina central e uma fixação no centro de cada régua. Os calços dianteiros e a saída do rabicho foram conferidos no CAD. O lote está fatiado e ainda precisa de teste físico.
 
+A v28 reúne as réguas 4S em um quadro treliçado com acesso aos oito ajustes. O lote completo também contém gabarito e refis de régua para um ensaio posterior com molas. O CAD e o fatiamento foram concluídos. A montagem física está pendente.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
