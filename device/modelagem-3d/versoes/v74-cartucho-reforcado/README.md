@@ -9,3 +9,9 @@ O CAD gerou uma malha conectada de 33,5 × 62,5 × 34,9 mm com puxador. Na amost
 A QIDI Q2 fatiou apenas o cartucho com a placa traseira na mesa, em ABS genérico, bico 0,4 mm, camada 0,28 mm, suportes normais automáticos e velocidades configuradas das paredes de 200 mm/s. Estimativa: 10,81 g e 35 min 31 s. O G-code contém trajetórias de suporte. O fatiamento não comprova que os rasgos ou o suporte possam ser limpos sem dano. A bandeja não contém a carcaça ou outros componentes.
 
 [Cartucho com pilhas de referência](cartucho-detalhe.png) · [Linguetas](frente-linguetas.png) · [Montagem](montagem.png) · [Bandeja](bandeja.png) · [STL](cartucho-impressao.stl) · [Fonte](cartucho.scad)
+
+## Avaliação do acesso às pilhas e esquema 4S
+
+A amostragem de translação vertical dos quatro cilindros das AA contra o cartucho encontrou bloqueio no berço para todas as pilhas. As superiores encontram bloqueio em deslocamentos de 1 a 15 mm; as inferiores, de 1 a 33 mm. O estudo não permite concluir que as pilhas possam ser inseridas. A estrutura precisa ser revista antes de fixar os contatos.
+
+O [esquema elétrico proposto](ligacao-4s.svg) ordena quatro células em série, mas ainda não define as peças de contato, seu alojamento nem o conjuntor removível. Não representa uma montagem validada.
