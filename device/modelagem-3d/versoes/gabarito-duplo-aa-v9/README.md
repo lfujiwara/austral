@@ -1,0 +1,9 @@
+# Gabarito duplo AA v9
+
+A régua tem cinco rasgos de corte passantes, de 1 a 5 cm. Cada rasgo sai da borda arredondada e atravessa a canaleta do arame. A passagem mede 1,2 mm no trecho reto. O zero serve de batente, e os traços curtos de 2 mm continuam rebaixados.
+
+O CAD confirmou a malha fechada de 92,6 × 14 × 9,65 mm, os cinco rasgos e o batente. Encaixe da ferramenta e corte do arame aguardam teste físico.
+
+Em PLA na QIDI Q2, o perfil de 0,28 mm com 10% de preenchimento, bico de 0,4 mm e sem suportes estima 2,52 g e 7 min 26 s. A opção de 0,32 mm estima 2,67 g e 7 min 13 s. Render e fatiamentos em `outputs/gabarito-duplo-aa-v9/`.
+
+[STL](gabarito-duplo-v9.stl) · [OpenSCAD](gabarito-duplo-v9.scad)

@@ -16,12 +16,12 @@ entry_profile = concat(
     [for (angle = [90:-7.5:0]) curve_point(angle, -1)]
 );
 
-module rounded_entry(x, end_y) {
-    translate([x, end_y + .04, base_top - entry_radius])
-        rotate([90, 0, 0]) linear_extrude(end_y - front_edge + .15) polygon(entry_profile);
+module rounded_entry(x, end_y, top = base_top, front = front_edge) {
+    translate([x, end_y + .04, top - entry_radius])
+        rotate([90, 0, 0]) linear_extrude(end_y - front + .15) polygon(entry_profile);
 
-    translate([x, front_edge + entry_radius, -.05])
-        mirror([0, 1, 0]) linear_extrude(base_top + .09) polygon(entry_profile);
+    translate([x, front + entry_radius, -.05])
+        mirror([0, 1, 0]) linear_extrude(top + .09) polygon(entry_profile);
 }
 
 module positive_taper() {
