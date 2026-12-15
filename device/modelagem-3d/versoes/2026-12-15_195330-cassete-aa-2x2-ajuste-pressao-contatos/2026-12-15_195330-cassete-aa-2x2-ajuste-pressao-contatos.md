@@ -11,3 +11,9 @@ O CAD conferiu as quatro posições com pilhas nos extremos de comprimento, os r
 A pressão e a estabilidade elétrica aguardam teste físico. Meça a altura livre dos contatos montados e a tensão na saída com o cassete carregado. Com a tensão e a polaridade dentro da faixa de entrada do regulador, verifique se a saída se mantém estável sob a carga real ao mexer levemente nos rabichos.
 
 [3MF fatiado](2026-12-15_195330-cassete-aa-2x2-ajuste-pressao-contatos-abs-028mm.3mf) · [Prévia da bandeja](2026-12-15_195330-cassete-aa-2x2-ajuste-pressao-contatos-bandeja.png) · [Modelo editável](2026-12-15_195330-cassete-aa-2x2-ajuste-pressao-contatos.scad)
+
+## Bandeja em PLA na QIDI Q2
+
+A bandeja mantém a base, a placa superior e os dois postes. O fatiamento em PLA branco no slot físico 4 estima 11,82 g e 26 min 32 s. Bico de 0,4 mm a 220 °C, mesa a 60 °C, câmara desligada, camada de 0,28 mm, suportes automáticos e brim externo de 3 mm. Paredes externa e interna configuradas a 65 e 150 mm/s. O 3MF tem mapeamento para o slot físico 4 (`slot3`).
+
+[3MF fatiado em PLA](2026-12-15_195330-cassete-aa-2x2-ajuste-pressao-contatos-pla-branco-s4-028mm.gcode.3mf) · [Prévia da bandeja PLA](2026-12-15_195330-cassete-aa-2x2-ajuste-pressao-contatos-bandeja-pla.png)
