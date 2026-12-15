@@ -47,23 +47,23 @@ module lattice(x0,x1,y0,y1,keepouts=[],step=pitch) {
     }
 }
 
-module tray_floor_windows() {
+module tray_floor_windows(step=pitch) {
     translate([0,0,-height-.1])
-        linear_extrude(tray_floor+.2) lattice(3.2,width-3.2,3.2,length-3.2);
+        linear_extrude(tray_floor+.2) lattice(3.2,width-3.2,3.2,length-3.2,step=step);
 }
 
-module body_side_windows() {
+module body_side_windows(step=9.5) {
     multmatrix([[0,0,1,-.1],[1,0,0,0],[0,1,0,0],[0,0,0,1]])
-        linear_extrude(2.2) lattice(4.5,96.5,3.1,37.7,side_keepouts,9.5);
+        linear_extrude(2.2) lattice(4.5,96.5,3.1,37.7,side_keepouts,step);
 }
 
-module tray_side_windows() {
+module tray_side_windows(step=pitch) {
     both_sides()
         multmatrix([[0,0,1,-.1],[1,0,0,0],[0,1,0,-height],[0,0,0,1]])
-            linear_extrude(2.2) lattice(4.5,96.5,2.8,13.9,tray_keepouts);
+            linear_extrude(2.2) lattice(4.5,96.5,2.8,13.9,tray_keepouts,step);
     for (y=[-.1,length+.1])
         multmatrix([[1,0,0,0],[0,0,y<0 ? 1 : -1,y],[0,1,0,-height],[0,0,0,1]])
-            linear_extrude(2.2) lattice(4.5,width-4.5,2.8,13.9);
+            linear_extrude(2.2) lattice(4.5,width-4.5,2.8,13.9,step=step);
 }
 
 module both_sides() {
@@ -107,14 +107,14 @@ module body_revision() {
     }
 }
 
-module body() {
+module body(step=9.5) {
     difference() {
         union() {
             import("../v82-compacta-rapida/carcaca.stl", convexity=10);
             both_sides() receiver_block();
         }
         both_sides() receiver_channel();
-        both_sides() body_side_windows();
+        both_sides() body_side_windows(step);
         multmatrix([[0,0,-1,2.05],[-1,0,0,61],[0,1,0,8.3],[0,0,0,1]])
             linear_extrude(2.2)
                 if ($children) children(); else body_revision();
@@ -139,15 +139,15 @@ module button() {
                 [0,1,0,0],[0,0,1,0],[0,0,0,1]]) relaxed_button();
 }
 
-module tray() {
+module tray(step=pitch) {
     union() {
         difference() {
             translate([0,0,-height]) linear_extrude(height) outline(3.2);
             translate([0,0,-height+tray_floor])
                 linear_extrude(height+1) outline(3.2-wall);
             both_sides() button_opening();
-            tray_floor_windows();
-            tray_side_windows();
+            tray_floor_windows(step);
+            tray_side_windows(step);
         }
         both_sides() button();
     }
