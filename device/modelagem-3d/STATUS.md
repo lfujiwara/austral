@@ -22,4 +22,6 @@ A caixa v32 preserva os 694 furos da v29 e usa hexágonos regulares de aresta 3,
 
 A caixa v33 distribui 1.241 hexágonos regulares nas paredes, no fundo e nas tampas. As faixas diagonais deixam zonas trianguladas no corpo. O CAD confirmou as interfaces e a contagem. A bandeja em ABS a 0,28 mm prevê 104,14 g e 5 h 16 min 28 s, sem trajetórias de suporte. O registro está em `versoes/v33-malha-miuda/` no repositório local do case. A rigidez e o acabamento físico estão pendentes.
 
+A bandeja completa da caixa v33 reúne 24 peças em uma única bandeja da Q2 com quadro v28, oito cursores, oito meias buchas, quatro clipes, corpo e duas tampas. O fatiador prevê 123,75 g e 6 h 17 min 59 s em ABS a 0,28 mm. O render e o 3MF estão em `versoes/v33-malha-miuda/` no repositório local do case.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
