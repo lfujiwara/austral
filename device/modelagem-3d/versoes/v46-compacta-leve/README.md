@@ -12,6 +12,17 @@ As quatro AA compartilham o mesmo compartimento. As guias nas pontas têm 3,6 mm
 
 Aperte as duas abas, retire a tampa e vire a abertura sobre a mão para a troca das pilhas.
 
+## Gabarito para as molas dos contatos negativos
+
+[STL para imprimir](gabarito-mola.stl) · [OpenSCAD editável](gabarito-mola.scad) · [Render](gabarito-mola.jpg)
+
+Imprima com a base na mesa, sem suportes. O gabarito mede 20 × 14 × 9,7 mm. Na QIDI Q2, o fatiamento em ABS com bico de 0,4 mm e camada de 0,28 mm estima 0,84 g e 3 min 38 s.
+
+1. Passe uma ponta do fio de aço para mola de Ø0,3 mm pelo furo da base e segure a ponta por baixo.
+2. Enrole quatro voltas, distribuídas pelos 6,2 mm retos do pino de Ø5,2 mm. Use o início do chanfro como referência de altura.
+3. Solte a ponta presa e retire a mola pelo chanfro. Deixe a ponta da base longa o suficiente para ligar ao contato e dobre a ponta livre para dentro da última volta.
+4. Faça uma mola de prova. Meça o diâmetro depois de soltar o fio e confira o assentamento, a pressão com a pilha instalada e a continuidade antes de repetir para os quatro negativos.
+
 ## Arquivos e verificação
 
 O pacote STL contém as 14 peças em posição de impressão. Para editar o SCAD, extraia as referências v43 e v45 ao lado da fonte. Os modos 0 a 3 geram corpo, cobertura, guia e tampa. O modo 5 gera a placa traseira. Os modos 4 e 6 são gabaritos dos fios. [STLs v46](v46.zip) · [OpenSCAD](compact.scad) · [Referência v43](../v42-v43-malha-ossea/v43-compacta.zip) · [Referência v45](../v45-compartimento-aa/v45.zip)
