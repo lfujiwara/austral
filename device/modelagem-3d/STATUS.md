@@ -36,4 +36,6 @@ As quatro saídas da v34 estão marcadas em uma nova vista lateral no repositór
 
 O favo miúdo com rebaixo foi escolhido para a caixa horizontal. Os sete padrões nas duas geometrias estão arquivados em 14 projetos 3MF no estudo v35 do repositório local. As sete horizontais encaixam o quadro AA 4S v28. O quadro alargado v31 interfere na divisória, na parede oposta e nos berços. As compactas usam o berço 2×2 v34.
 
+A revisão v37 coloca as quatro sondas numa canaleta removível abaixo das pilhas, na horizontal de favo rebaixado com quadro v28 e na compacta v34. O CAD confirmou rotas sem interferência com as pilhas e subida apenas no compartimento eletrônico. As bandejas de corpo e canaleta em ABS a 0,28 mm preveem 130,71 g e 5 h 14 min 11 s na horizontal e 49,77 g e 1 h 39 min 16 s na compacta. Renders e arquivos estão em versoes/v37-passagem-inferior/ no repositório local.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
