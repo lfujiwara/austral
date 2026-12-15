@@ -1,0 +1,1 @@
+{"resolution":[1000,750],"samples":16,"parts":[{"name":"Quadro","file":"quadro.stl","color":"#536575"}],"lights":[{"position":[-80,-90,140],"target":[0,0,5],"power":500000,"size":100},{"position":[100,80,120],"target":[0,0,5],"power":350000,"size":100}],"views":[{"name":"quadro","position":[105,-125,105],"target":[0,0,6],"scale":115}]}
