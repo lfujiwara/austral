@@ -95,3 +95,5 @@ A [Compacta v86](versoes/v86-compacta-guarda-fio/README.md) eleva a cobertura AA
 A [Compacta v87](versoes/v87-compacta-vazados/README.md) usa vazados triangulares amplos, a geometria mais rápida das opções fatiadas. Mantém o guarda-fio da v86. A Q2 estima 2 h 45 min 21 s e 73,44 g na bandeja de 14 peças em PLA a 0,32 mm. Malhas, posição das peças e G-code conferidos. Rigidez e encaixe físicos pendentes.
 
 Na v87, a leitura de V87 foi conferida em renders externos da carcaça e das duas tampas. A [vista montada](versoes/v87-compacta-vazados/v87-exterior-montada.jpg) complementa a prévia da impressão. Geometria e 3MF verificados nos arquivos existentes.
+
+A [Compacta v88](versoes/v88-compacta-tempo/README.md) combina a topologia lateral selecionada pelo tempo e a tampa ESP invertida na bandeja. São 14 peças, sem gabaritos. QIDI Q2 em PLA a 0,32 mm estima 2 h 36 min 15 s e 66,29 g. Interfaces protegidas no CAD, G-code verificado e V88 legível pelo lado externo. Rigidez, acabamento e encaixe aguardam ensaio físico.
