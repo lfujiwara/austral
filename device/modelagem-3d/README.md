@@ -11,7 +11,11 @@ cd device/modelagem-3d
 
 O comando exporta o corpo, a tampa das pilhas, a tampa da eletrônica e as buchas em STL binário. O Blender gera as vistas fechada, aberta e dos encaixes em `outputs/case-v23/`. O [arquivo da cena](case-v23.json) define as peças, os materiais, as luzes e as câmeras.
 
-O projeto mecânico fica em `case-termometro/`. Nesse checkout local estão o histórico Git, `INSTRUCOES.md`, `STATUS.md` e as revisões de `versoes/`. Faça os commits das revisões mecânicas nesse repositório. Os comandos e a cena ficam no Git do Austral. Para preparar outra máquina, clone uma cópia do repositório mecânico dentro de `device/modelagem-3d/case-termometro`.
+O projeto mecânico fica em `case-termometro/`. Nesse checkout local estão o histórico Git, `INSTRUCOES.md`, `STATUS.md` e as revisões de `versoes/`. O Git do Austral guarda os comandos, as cenas e as novas revisões numeradas em `versoes/`. Para preparar outra máquina, clone uma cópia do repositório mecânico dentro de `device/modelagem-3d/case-termometro`.
+
+## Revisões no Austral
+
+- [v42 base e v43 compacta com malha orgânica](versoes/v42-v43-malha-ossea/README.md)
 
 ## Ferramentas
 

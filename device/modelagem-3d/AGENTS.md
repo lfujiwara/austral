@@ -1,6 +1,7 @@
 # Modelagem 3D
 
 - Leia o `STATUS.md` daqui e o do repositório local `case-termometro/`. Aplique a skill `modelagem-3d` quando disponível.
-- Use `./dev cad`, `./dev render` e `./dev slice` para exportar, renderizar e fatiar. Use os logs limitados. Mantenha o histórico das revisões mecânicas no repositório local `case-termometro/`.
+- Use `./dev cad`, `./dev render` e `./dev slice` para exportar, renderizar e fatiar. Use os logs limitados. Use `case-termometro/` como referência para as revisões históricas.
+- A cada mudança de geometria, use um novo número de versão por variante, preserve as versões anteriores e faça commit da revisão no Git do Austral, em `device/modelagem-3d/versoes/`. Inclua a alteração editável e um arquivo geométrico da revisão.
 - Quando encontrar um defeito, procure a mesma causa nas demais peças e variantes ativas. Corrija as ocorrências confirmadas.
 - Registre dimensões, consumo, tempo estimado, render e vista da bandeja. Diferencie validação em CAD, fatiamento e teste físico.
