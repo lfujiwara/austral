@@ -8,4 +8,4 @@
 
 - Identifique a revisão em alto relevo nas tampas dos conjuntos e com recorte passante na carcaça. Confira a leitura pelo lado externo e use pontes de estêncil para prender as ilhas dos caracteres.
 
-- Na Compacta, use triângulos arredondados e rebaixados nas laterais, na traseira e nos fundos. Preserve o padrão de ventilação das tampas quando corrigir essas faces. Otimize pela razão entre tempo e requisitos de encaixe e resistência. Confirme o tempo com o mesmo perfil de fatiamento.
+- Na Compacta, use uma malha de triângulos pequenos, alternados e passantes nas laterais, na traseira e nos fundos. Use a malha das tampas como referência e preserve as interfaces. Compare massa e tempo com o mesmo perfil de fatiamento.
