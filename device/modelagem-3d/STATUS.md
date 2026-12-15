@@ -97,3 +97,5 @@ A [Compacta v87](versoes/v87-compacta-vazados/README.md) usa vazados triangulare
 Na v87, a leitura de V87 foi conferida em renders externos da carcaça e das duas tampas. A [vista montada](versoes/v87-compacta-vazados/v87-exterior-montada.jpg) complementa a prévia da impressão. Geometria e 3MF verificados nos arquivos existentes.
 
 A [Compacta v88](versoes/v88-compacta-tempo/README.md) combina a topologia lateral selecionada pelo tempo e a tampa ESP invertida na bandeja. São 14 peças, sem gabaritos. QIDI Q2 em PLA a 0,32 mm estima 2 h 36 min 15 s e 66,29 g. Interfaces protegidas no CAD, G-code verificado e V88 legível pelo lado externo. Rigidez, acabamento e encaixe aguardam ensaio físico.
+
+A bandeja da v88 tem [render com labels](versoes/v88-compacta-tempo/bandeja-v88-com-labels.jpg) para as sete famílias de peças e indicação da revisão. A imagem foi renderizada com as posições do 3MF já fatiado. O projeto e a skill adotam labels nos renders estáticos.

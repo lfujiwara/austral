@@ -7,3 +7,5 @@
 - Registre dimensões, consumo, tempo estimado, render e vista da bandeja. Diferencie validação em CAD, fatiamento e teste físico.
 
 - Identifique a revisão em alto relevo nas tampas dos conjuntos e com recorte passante na carcaça. Confira a leitura pelo lado externo e use pontes de estêncil para prender as ilhas dos caracteres.
+
+- Inclua labels de identificação e a revisão em renders estáticos. Em cenas do Blender deste projeto, use `views[].labels`. Posicione as linhas-guia e os nomes sem cobrir as peças. Na vista interativa, deixe as tags ocultas inicialmente, com controle para exibi-las.

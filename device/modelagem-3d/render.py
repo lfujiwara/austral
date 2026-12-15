@@ -35,6 +35,83 @@ def material(color, roughness):
     return mat
 
 
+def render_labels(camera, resolution, labels):
+    """Place annotation geometry in the camera plane, using image pixels."""
+    if not labels:
+        return []
+
+    width, height = resolution
+    corners = camera.data.view_frame(scene=bpy.context.scene)
+    unit = (max(corner.x for corner in corners) - min(corner.x for corner in corners)) / width
+    frame = camera.matrix_world.copy()
+    created = []
+    ink = bpy.data.materials.new("Label ink")
+    card = bpy.data.materials.new("Label background")
+    for item, color in ((ink, (1, 1, 1)), (card, (.016, .031, .052))):
+        item.use_nodes = True
+        nodes = item.node_tree.nodes
+        emission = nodes.new("ShaderNodeEmission")
+        emission.inputs["Color"].default_value = (*color, 1)
+        item.node_tree.links.new(emission.outputs[0], nodes.get("Material Output").inputs[0])
+
+    def pixel(x, y, depth):
+        return Vector(((x - width / 2) * unit, (height / 2 - y) * unit, -depth))
+
+    def place(obj, mat):
+        bpy.context.scene.collection.objects.link(obj)
+        obj.data.materials.append(mat)
+        obj.visible_shadow = False
+        obj.visible_diffuse = False
+        obj.visible_glossy = False
+        created.append(obj)
+
+    def surface(name, points, depth, mat):
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata([pixel(x, y, depth) for x, y in points], [], [list(range(len(points)))])
+        mesh.update()
+        obj = bpy.data.objects.new(name, mesh)
+        obj.matrix_world = frame
+        place(obj, mat)
+
+    def leader(points, radius, depth, mat):
+        curve = bpy.data.curves.new("Label leader", "CURVE")
+        curve.dimensions = "3D"
+        curve.bevel_depth = radius * unit
+        curve.bevel_resolution = 2
+        poly = curve.splines.new("POLY")
+        poly.points.add(len(points) - 1)
+        for point, (x, y) in zip(poly.points, points):
+            point.co = (*pixel(x, y, depth), 1)
+        obj = bpy.data.objects.new("Label leader", curve)
+        obj.matrix_world = frame
+        place(obj, mat)
+
+    for label in labels:
+        x, y = label["at"]
+        size = label.get("size", 25)
+        w, h = label["width"], size + 21
+        r = 7
+        if "leader" in label:
+            points = label["leader"]
+            leader(points, 2.5, 6, ink)
+            leader(points, 1.1, 5.35, card)
+            ax, ay = points[-1]
+            dot = [(ax + 4 * math.cos(i * math.tau / 24),
+                    ay + 4 * math.sin(i * math.tau / 24)) for i in range(24)]
+            surface("Label anchor", dot, 5.25, card)
+        surface("Label card", [(x + r, y), (x + w - r, y), (x + w, y + r), (x + w, y + h - r),
+                               (x + w - r, y + h), (x + r, y + h), (x, y + h - r), (x, y + r)], 5, card)
+        font = bpy.data.curves.new("Label text", "FONT")
+        font.body = label["text"]
+        font.size = size * unit
+        font.align_y = "CENTER"
+        obj = bpy.data.objects.new("Label text", font)
+        obj.matrix_world = frame @ Matrix.Translation(pixel(x + 12, y + h / 2, 4.8))
+        place(obj, ink)
+
+    return created
+
+
 def main(config_path, output):
     config = json.loads(config_path.read_text(encoding="utf-8"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -88,8 +165,12 @@ def main(config_path, output):
         camera.location = view["position"]
         camera.data.ortho_scale = view["scale"]
         aim(camera, view["target"])
+        bpy.context.view_layer.update()
+        annotations = render_labels(camera, config.get("resolution", [1080, 720]), view.get("labels", []))
         scene.render.filepath = str(output / (view["name"] + ".png"))
         bpy.ops.render.render(write_still=True)
+        for obj in annotations:
+            bpy.data.objects.remove(obj, do_unlink=True)
 
 
 if __name__ == "__main__":

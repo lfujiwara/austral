@@ -15,4 +15,4 @@ A caixa montada mede cerca de 66 × 103,8 × 47 mm. A bandeja tem 14 peças, sem
 
 A verificação cobre geometria e trajetórias. Rigidez das laterais, acabamento nas tampas e encaixe ainda dependem de ensaio físico.
 
-[3MF fatiado](compacta-v88-PLA-Q2-sem-gabaritos.3mf) · [Bandeja](bandeja-v88.jpg) · [Caixa montada](v88-exterior-montada.jpg) · [Número externo](v88-leitura-externa-carcaca.jpg) · [Tampas vistas de fora](v88-leitura-externa-tampas.jpg) · [Vista 3D](vista-explodida.html)
+[3MF fatiado](compacta-v88-PLA-Q2-sem-gabaritos.3mf) · [Bandeja com labels](bandeja-v88-com-labels.jpg) · [Bandeja sem labels](bandeja-v88.jpg) · [Caixa montada](v88-exterior-montada.jpg) · [Número externo](v88-leitura-externa-carcaca.jpg) · [Tampas vistas de fora](v88-leitura-externa-tampas.jpg) · [Vista 3D](vista-explodida.html)
