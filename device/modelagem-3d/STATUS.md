@@ -87,3 +87,5 @@ A Compacta v81 substitui a região maciça do USB-C por dois vazados triangulare
 A bandeja atual da Compacta v81 tem 14 peças. Os dois gabaritos foram retirados para impressão à parte. O QIDI Studio estima 2 h 59 min 13 s e 72,85 g em PLA a 0,32 mm na Q2. As 14 posições e malhas foram conferidas no resultado do fatiador. [3MF e render](versoes/v81-fechamento-triangular/README.md).
 
 A [vista 3D da Compacta v81](versoes/v81-fechamento-triangular/vista-explodida.html) usa a carcaça e a tampa da revisão. O navegador confirmou as posições montada e explodida e o controle de tags, ocultas por padrão.
+
+A [Compacta v82](versoes/v82-compacta-rapida/README.md) usa laterais sólidas de 1,8 mm e quatro saídas circulares de Ø10 mm ao longo dos colares. A bandeja sem gabaritos tem 14 peças. O perfil acelerado da Q2 estima 2 h 47 min 15 s e 78,08 g em PLA a 0,32 mm. CAD, 3MF e G-code verificados. Encaixe e acabamento físicos pendentes.
