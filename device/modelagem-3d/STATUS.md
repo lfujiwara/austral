@@ -8,4 +8,6 @@ O [estudo de vazamento v24](outputs/estudo-vazados/Comparacao.jpg) foi executado
 
 O [estudo de perfurações v25](outputs/estudo-perfuracoes/Comparacao.jpg) compara hexágonos e furos redondos. Os fatiamentos estimam 134,05 g em 4 h 47 min 51 s e 133,78 g em 4 h 48 min 52 s, respectivamente. Ambas as alternativas passaram na conferência das interfaces no CAD.
 
+O suporte AA 4S v27 incorpora o teste físico da v16. A nova base tem uma longarina central e uma fixação no centro de cada régua. Os calços dianteiros e a saída do rabicho foram conferidos no CAD. O lote está fatiado e ainda precisa de teste físico.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
