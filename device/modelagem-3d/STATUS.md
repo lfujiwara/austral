@@ -26,4 +26,6 @@ A bandeja completa da caixa v33 reúne 24 peças em uma única bandeja da Q2 com
 
 Os dois modelos AA 4S estão fatiados para aprovação. A v33 horizontal tem 24 peças, 123,75 g e 6 h 17 min 59 s. A v34 empilha duas AA deitadas sobre outras duas, com contatos elásticos, e mede 75,3 × 67 × 42,2 mm. A bandeja v34 tem 14 peças, 50,49 g e 1 h 47 min 30 s. Q2, ABS azul, camada de 0,28 mm. Os arquivos da v34 estão em `versoes/v34-aa-empilhadas-4s/` no repositório local do case. A pressão física e os contatos ainda precisam de teste.
 
+A Q2 confirmou v33 horizontal e v34 empilhada na fila pausada. Depois foi concluído o estudo v35 de sete padrões, com CAD, simulação de rigidez no plano de um painel padronizado e fatiamento das carcaças. O favo com rebaixo removeu até 34,6% do volume na horizontal e 21,4% na compacta. As pranchas e os dados estão em `versoes/v35-estudo-vazados/` no repositório local. Nenhuma variante do estudo entrou na fila.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
