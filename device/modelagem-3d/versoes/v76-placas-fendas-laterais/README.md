@@ -7,3 +7,5 @@ A placa deriva da placa dianteira da Compacta v37 e mede 34,4 × 33,45 × 4,73 m
 O CAD gerou duas malhas fechadas. Na QIDI Q2, o fatiamento das duas placas em PLA com bico de 0,4 mm, camada de 0,16 mm e suportes automáticos estima 7,42 g e 28 min 21 s. Paredes externa e interna configuradas a 45 e 100 mm/s. Montagem dos conectores prontos, retenção do fio, definição dos sulcos, encaixe na caixa e continuidade aguardam teste físico.
 
 [As duas faces](dois-lados.png) · [3MF fatiado](duas-placas-pla-q2.3mf) · [STL das duas placas](duas-placas.stl) · [Modelo editável](placa.scad)
+
+A alternativa a 0,24 mm mantém sulcos de 0,5 mm. O fatiamento estima 7,84 g e 23 min 42 s. O G-code para PLA no slot físico 4 foi enviado após confirmação e a Q2 confirmou a inicialização.
