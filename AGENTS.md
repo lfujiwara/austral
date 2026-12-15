@@ -10,6 +10,7 @@
 8. Cada worktree é responsável por commitar e enviar ao GitHub as alterações que entrega. Antes de concluir, confirme que o commit está no remoto.
 9. Antes de criar uma revisão, confira o estado do remoto e identifique a revisão anterior e o commit usados como base. Preserve os arquivos versionados das revisões anteriores. Se houver trabalho complementar em outra branch, compare as mudanças e integre as que a nova revisão precisa preservar.
 10. Documente o que mudou na nova revisão e confira os encaixes e as funcionalidades herdadas que a mudança possa afetar.
+11. Antes de enviar uma impressão 3D à fila, mostre os parâmetros preparados: peças e quantidades, material e slot, bico, altura de camada, temperaturas, velocidades, suportes, brim, massa e tempo estimados. Peça apenas a confirmação em um balão nativo e aguarde a resposta antes de enviar.
 
 # Decisões de escopo
 
