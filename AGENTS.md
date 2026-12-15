@@ -7,6 +7,9 @@
 5. Documentação descreve só o que existe no repositório. Nada planejado aparece como pronto.
 6. Textos em português do Brasil, frases curtas, voz ativa, sem adjetivos de marketing e sem travessões. Código, identificadores e comentários em inglês.
 7. Commits pequenos, um assunto por commit.
+8. Cada worktree é responsável por commitar e enviar ao GitHub as alterações que entrega. Antes de concluir, confirme que o commit está no remoto.
+9. Antes de criar uma revisão, confira o estado do remoto e identifique a revisão anterior e o commit usados como base. Preserve os arquivos versionados das revisões anteriores. Se houver trabalho complementar em outra branch, compare as mudanças e integre as que a nova revisão precisa preservar.
+10. Documente o que mudou na nova revisão e confira os encaixes e as funcionalidades herdadas que a mudança possa afetar.
 
 # Decisões de escopo
 
