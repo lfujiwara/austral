@@ -32,4 +32,6 @@ A correção v36 aumenta o raio dos canais dos anexos para 4,20 mm e reduz o gir
 
 A v34 empilhada tem uma prancha com vistas fechada, em corte e explodida e um GLB da montagem. As vistas usam a mesma geometria da caixa 2×2 fatiada. Os arquivos estão em `versoes/v34-aa-empilhadas-4s/` no repositório local do case.
 
+As quatro saídas da v34 estão marcadas em uma nova vista lateral no repositório do case. A esquerda recebe as sondas 1 e 2 e a direita recebe 3 e 4. As saídas 1 e 4 ficam na metade próxima à traseira, no lado do USB-C.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
