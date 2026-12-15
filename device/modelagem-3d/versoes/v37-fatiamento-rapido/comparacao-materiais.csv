@@ -17,6 +17,15 @@ horizontal-2,PETG,larga032,7212,48.82
 compacta,PETG,normal028,9343,82.27
 compacta,PETG,normal032,8949,82.43
 compacta,PETG,larga032,8796,83.18
-compacta,ABS Rapido,larga032,6286,68.77
-horizontal-1,ABS Rapido,larga032,13328,129.68
-horizontal-2,ABS Rapido,larga032,6145,40.36
+horizontal-1,ABS-Premium,normal028,16466,131.40
+horizontal-1,ABS-Premium,normal032,15488,127.11
+horizontal-1,ABS-Premium,larga032,15147,128.45
+horizontal-2,ABS-Premium,normal028,6722,37.15
+horizontal-2,ABS-Premium,normal032,6613,39.22
+horizontal-2,ABS-Premium,larga032,6456,39.98
+compacta,ABS-Premium,normal028,7789,67.37
+compacta,ABS-Premium,normal032,7399,67.50
+compacta,ABS-Premium,larga032,7221,68.11
+compacta,Perfil ABS Rapido (referência),larga032,6286,68.77
+horizontal-1,Perfil ABS Rapido (referência),larga032,13328,129.68
+horizontal-2,Perfil ABS Rapido (referência),larga032,6145,40.36
