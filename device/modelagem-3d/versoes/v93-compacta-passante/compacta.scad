@@ -32,16 +32,20 @@ function overlap(a,b) = a[0]<b[1] && a[1]>b[0] && a[2]<b[3] && a[3]>b[2];
 
 module lattice(x0,x1,y0,y1,keepouts=[],step=pitch) {
     rise = step*sqrt(3)/2;
+    scale_factor = is_undef($triangle_scale) ? 1 : $triangle_scale;
+    inset = web*scale_factor;
+    corner = .42*scale_factor;
+    cadence = is_undef($window_rows) ? 0 : $window_rows;
     for (row=[0:floor((y1-y0)/rise)-1],
          column=[-1:ceil((x1-x0)/step)], direction=[0,1]) {
         x = x0 + step*(column + (row%2+direction)/2);
         z = y0 + row*rise;
-        bounds = [x+web*sqrt(3),x+step-web*sqrt(3),
-                  z+web*(1+direction),z+rise-web*(2-direction)];
+        bounds = [x+inset*sqrt(3),x+step-inset*sqrt(3),
+                  z+inset*(1+direction),z+rise-inset*(2-direction)];
         blocked = [for (zone=keepouts) if (overlap(bounds,zone)) 1];
-        if (x>=x0 && x+step<=x1 && len(blocked)==0)
+        if (x>=x0 && x+step<=x1 && len(blocked)==0 && (cadence==0 || row%cadence!=1))
             translate([x,z])
-                offset(r=.42,$fn=12) offset(delta=-web-.42)
+                offset(r=corner,$fn=12) offset(delta=-inset-corner)
                     polygon(direction==0 ? [[0,0],[step,0],[step/2,rise]]
                             : [[0,rise],[step/2,0],[step,rise]]);
     }

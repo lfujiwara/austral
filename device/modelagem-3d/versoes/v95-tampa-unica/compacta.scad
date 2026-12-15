@@ -47,7 +47,7 @@ module original_fittings() {
     }
 }
 
-module roof() {
+module roof(pitch=step) {
     difference() {
         translate([0,0,roof_base]) linear_extrude(lid_top-roof_base) footprint();
         translate([0,0,19.44]) linear_extrude(3.25)
@@ -55,15 +55,16 @@ module roof() {
                 [14.8,42.8,47.5,66.7], [20,38,0,8.4],
                 [17.9,22.5,24.5,28.6], [33.8,38.4,24.5,28.6],
                 [17.9,22.5,40.5,44.6], [33.8,38.4,40.5,44.6]
-            ],step);
+            ],pitch);
     }
     translate([0,0,19.43]) linear_extrude(roof_base-19.40)
         difference() { footprint(.10); footprint(1.84); }
     // The marking faces the inside so the outside can print flat on the bed.
-    translate([29,5,roof_base-.67]) linear_extrude(.72) mark();
+    translate([29,5,roof_base-.67]) linear_extrude(.72)
+        if ($children) children(); else mark();
 }
 
-module cover() {
+module cover(pitch=step) {
     union() {
         intersection() {
             original_fittings();
@@ -77,7 +78,7 @@ module cover() {
         translate([0,0,19.32]) linear_extrude(roof_base-19.28)
             offset(delta=-.06) projection(cut=true)
                 translate([0,0,-19.36]) original_fittings();
-        roof();
+        if ($children) roof(pitch) children(); else roof(pitch);
     }
 }
 
