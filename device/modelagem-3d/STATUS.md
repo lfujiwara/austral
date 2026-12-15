@@ -20,4 +20,6 @@ O quadro horizontal v31 alarga a base de 76,2 para 84,2 mm e coloca as duas trel
 
 A caixa v32 preserva os 694 furos da v29 e usa hexágonos regulares de aresta 3,464 mm. O CAD confirmou o perfil nas sete faces perfuradas. A bandeja prevê 109,83 g e 4 h 42 min 48 s em ABS a 0,28 mm, sem trajetórias de suporte. A revisão está em `versoes/v32-hexagonos-regulares/` no repositório local do case. O acabamento da malha vertical ainda precisa de teste físico.
 
+A caixa v33 distribui 1.241 hexágonos regulares nas paredes, no fundo e nas tampas. As faixas diagonais deixam zonas trianguladas no corpo. O CAD confirmou as interfaces e a contagem. A bandeja em ABS a 0,28 mm prevê 104,14 g e 5 h 16 min 28 s, sem trajetórias de suporte. O registro está em `versoes/v33-malha-miuda/` no repositório local do case. A rigidez e o acabamento físico estão pendentes.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
