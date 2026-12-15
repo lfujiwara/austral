@@ -34,4 +34,6 @@ A v34 empilhada tem uma prancha com vistas fechada, em corte e explodida e um GL
 
 As quatro saídas da v34 estão marcadas em uma nova vista lateral no repositório do case. A esquerda recebe as sondas 1 e 2 e a direita recebe 3 e 4. As saídas 1 e 4 ficam na metade próxima à traseira, no lado do USB-C.
 
+O favo miúdo com rebaixo foi escolhido para a caixa horizontal. Os sete padrões nas duas geometrias estão arquivados em 14 projetos 3MF no estudo v35 do repositório local. As sete horizontais encaixam o quadro AA 4S v28. O quadro alargado v31 interfere na divisória, na parede oposta e nos berços. As compactas usam o berço 2×2 v34.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
