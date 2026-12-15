@@ -28,4 +28,6 @@ Os dois modelos AA 4S estão fatiados para aprovação. A v33 horizontal tem 24 
 
 A Q2 confirmou v33 horizontal e v34 empilhada na fila pausada. Depois foi concluído o estudo v35 de sete padrões, com CAD, simulação de rigidez no plano de um painel padronizado e fatiamento das carcaças. O favo com rebaixo removeu até 34,6% do volume na horizontal e 21,4% na compacta. As pranchas e os dados estão em `versoes/v35-estudo-vazados/` no repositório local. Nenhuma variante do estudo entrou na fila.
 
+A correção v36 aumenta o raio dos canais dos anexos para 4,20 mm e reduz o giro para 65°, com retas tangentes. Réguas AA ativas e guias abertas da v30 também usam arcos circulares nos pontos afetados. CAD confirmou a passagem do gabarito de Ø1,10 mm e os ajustes das réguas v28 e v31. A bandeja com oito anexos em ABS a 0,28 mm prevê 2,32 g e 19 min 27 s sem suporte. A passagem do arame real está pendente. Os arquivos estão em `versoes/v36-canais-raio-constante/` no repositório local do case.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
