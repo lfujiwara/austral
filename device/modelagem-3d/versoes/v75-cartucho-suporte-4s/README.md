@@ -1,0 +1,11 @@
+# Estudo v75 com suporte 4S comercial
+
+Esta revisão propõe usar o suporte BH-343-1A-R de quatro AA em série, informado como 57 × 30 × 27 mm pelo [fornecedor](https://www.jameco.com/z/BH-343-1A-R-4x-AA-Battery-Holder-2x2-with-6-Wires_216179.html). O suporte no render é uma representação simplificada, não uma malha do produto. O modelo de envelope não inclui detalhes de saída dos fios, molas ou saliências.
+
+A armação tem duas linguetas laterais com ganchos. Na posição encaixada não houve interseção com a carcaça. Ao deslocar a armação rígida para fora, os ganchos cruzam a parede. Uma simulação geométrica simplificada, com translação independente de 0,3 mm nos trechos das linguetas, liberou o percurso nas posições examinadas. Isso não simula deformação elástica, força, tensão nem resistência. O envelope do suporte pode ser inserido verticalmente na armação no modelo, mas sua retenção não foi projetada e o suporte real ainda não foi conferido.
+
+A posição ilustrativa dos contatos considera dois pinos Harwin P70-5100045 e placas de contato, com 4 mm entre a face dos pads e a face da placa fixa. A [ficha do fabricante](https://cdn.harwin.com/pdfs/Harwin_Product_Catalog_page_288.pdf) informa 4,8 mm de altura livre e altura de trabalho de 4 mm. O CAD abriu uma cavidade para um envelope de placa de 19 × 12 × 1,6 mm e não encontrou colisão com esse envelope ou os dois cilindros de referência dos pinos. Não existem PCB elétrica, pads instaláveis, montagem, roteamento ou conexão entre os fios do suporte e os pads. O render dos contatos é conceitual.
+
+A armação mede 35,05 × 67,5 × 34,5 mm, com puxador e ganchos. A carcaça sem tampas mede 57,6 × 101 × 40 mm. Em ABS genérico, QIDI Q2, bico 0,4 mm, camada 0,28 mm e suporte automático, o fatiamento individual da armação estima 11,55 g e 29 min 29 s. A carcaça estima 23,21 g e 1 h 30 min 41 s. Somados, 34,76 g e 2 h 00 min 10 s, excluindo tampas, buchas, suporte comercial, células, contatos e outros componentes.
+
+Faltam a fixação do suporte na armação, a fixação e o circuito da placa, o caminho dos fios, o contato do pack e a verificação de polaridade e montagem completa. As imagens de contatos, suporte e pilhas são referências. Não houve teste físico da trava, continuidade elétrica ou impressão. Não é uma revisão funcional pronta.
