@@ -2,7 +2,9 @@
 
 A lateral onde ficava a abertura USB-C recebe dois vazados triangulares de 5,4 × 6,5 mm. A nervura central interrompe o antigo acesso do conector. A parede de 1,85 mm segue o plano externo da carcaça. A tampa recebe a marca V81 em alto relevo.
 
-A caixa montada mede aproximadamente 66 × 103,8 × 43 mm. A bandeja mantém as posições e dimensões das 16 peças da v79, incluindo os dois gabaritos duplos v2. O 3MF está fatiado para QIDI Q2 em PLA, com bico de 0,4 mm e camada de 0,32 mm. O QIDI Studio estima **3 h 05 min 27 s e 76,20 g** com suportes. Os picos programados de parede externa e interna são 178,6 e 148,0 mm/s.
+A bandeja atual tem 14 peças, sem os dois gabaritos. Em PLA a 0,32 mm na QIDI Q2, o fatiador estima **2 h 59 min 13 s e 72,85 g**. [3MF sem gabaritos](compacta-v81-PLA-Q2-sem-gabaritos.3mf) e [render atualizado](bandeja-v81-sem-gabaritos.jpg).
+
+A caixa montada mede aproximadamente 66 × 103,8 × 43 mm. A bandeja anterior mantém as posições e dimensões das 16 peças da v79, incluindo os dois gabaritos duplos v2. O 3MF está fatiado para QIDI Q2 em PLA, com bico de 0,4 mm e camada de 0,32 mm. O QIDI Studio estima **3 h 05 min 27 s e 76,20 g** com suportes. Os picos programados de parede externa e interna são 178,6 e 148,0 mm/s.
 
 | Comparação | Camada | Tempo estimado | PLA estimado |
 | --- | ---: | ---: | ---: |
