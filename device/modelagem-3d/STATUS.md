@@ -93,3 +93,5 @@ A [Compacta v82](versoes/v82-compacta-rapida/README.md) usa laterais sólidas de
 A [Compacta v86](versoes/v86-compacta-guarda-fio/README.md) eleva a cobertura AA em 4 mm e integra o guarda-fio triangular e o reforço da portinhola. Marca V86 em alto relevo nas tampas e em recorte passante na carcaça. Na Q2 com PLA a 0,32 mm, a bandeja sem gabaritos estima 2 h 47 min 14 s e 76,00 g. Malhas, folga de referência e G-code verificados. Fechamento, conectores reais e acabamento aguardam teste físico.
 
 A [Compacta v87](versoes/v87-compacta-vazados/README.md) usa vazados triangulares amplos, a geometria mais rápida das opções fatiadas. Mantém o guarda-fio da v86. A Q2 estima 2 h 45 min 21 s e 73,44 g na bandeja de 14 peças em PLA a 0,32 mm. Malhas, posição das peças e G-code conferidos. Rigidez e encaixe físicos pendentes.
+
+Na v87, a leitura de V87 foi conferida em renders externos da carcaça e das duas tampas. A [vista montada](versoes/v87-compacta-vazados/v87-exterior-montada.jpg) complementa a prévia da impressão. Geometria e 3MF verificados nos arquivos existentes.
