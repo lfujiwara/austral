@@ -89,3 +89,5 @@ A bandeja atual da Compacta v81 tem 14 peças. Os dois gabaritos foram retirados
 A [vista 3D da Compacta v81](versoes/v81-fechamento-triangular/vista-explodida.html) usa a carcaça e a tampa da revisão. O navegador confirmou as posições montada e explodida e o controle de tags, ocultas por padrão.
 
 A [Compacta v82](versoes/v82-compacta-rapida/README.md) usa laterais sólidas de 1,8 mm e quatro saídas circulares de Ø10 mm ao longo dos colares. A bandeja sem gabaritos tem 14 peças. O perfil acelerado da Q2 estima 2 h 47 min 15 s e 78,08 g em PLA a 0,32 mm. CAD, 3MF e G-code verificados. Encaixe e acabamento físicos pendentes.
+
+A [placa v84 da Compacta v37](versoes/v84-grid-v37-folga-furos/README.md) alisa o grid triangular da v80 até 5 mm da borda dos quatro furos no verso. Cada placa mede 34,4 × 33,45 × 4,73 mm. Cortes no CAD confirmaram a folga e a preservação das fendas, sedes e geometria fora das áreas alisadas. A bandeja de duas placas passou no QIDI Studio e estima 7,98 g e 22 min 41 s em PLA na Q2 com bico de 0,4 mm, camada de 0,24 mm e suportes. Acabamento e encaixe físicos pendentes.
