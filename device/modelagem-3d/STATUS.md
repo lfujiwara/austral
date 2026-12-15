@@ -4,4 +4,6 @@ O checkout do Austral em `~/github/austral` está na branch `anderson`. O reposi
 
 A referência é o case v23 de quatro sondas, com buchas Ø15/10/4 mm e tampa AA de encaixe. O comando `./dev case-v23` foi executado neste checkout. O corpo e a tampa AA regenerados são malhas fechadas com dimensões e volumes iguais aos dos STL da v23. O Blender gerou as vistas fechada, aberta e dos encaixes. O QIDI Studio fatiou localmente a bandeja geométrica de 21 peças com os perfis de ABS azul, slot 2, e camada de 0,28 mm. Os arquivos gerados estão em `outputs/`. Os testes físicos do encaixe das buchas e da durabilidade da trava seguem pendentes.
 
+O [estudo de vazamento v24](outputs/estudo-vazados/Comparacao.jpg) foi executado no Austral. A armação aberta fatiada ficou em 111,50 g e 3 h 58 min 21 s. A referência v23 ficou em 159,50 g e 4 h 25 min 20 s na mesma bandeja de 21 peças. A validação física está pendente.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
