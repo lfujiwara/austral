@@ -1,3 +1,5 @@
 # Estado da modelagem 3D
 
 Em 15/12/2026, a QIDI Q2 iniciou a [bandeja V40 e V41 em PETG](versoes/v40-v41-petg/README.md) pelo slot físico 2. O projeto geométrico contém 38 objetos. O G-code tem 24 peças da V40 e 14 da V41. A verificação de integridade do 3MF e do MD5 do G-code passou. O sensor detectou filamento e a impressora iniciou a primeira camada. A conclusão do lote e os encaixes físicos ainda precisam de verificação.
+
+As [v53 a v57](versoes/v53-v57-trava-lateral/README.md) revisam as tampas superiores das v40, v41, v42, v43 e v46. As guias entram 10 mm nos alojamentos fêmea com 0,15 mm de folga por face. Para abrir cada tampa, aperte as duas abas laterais e levante. O CAD confirmou retenção, assentamento e retirada vertical de 16 mm com as abas pressionadas. As cinco bandejas de carcaça e tampas foram fatiadas na QIDI Q2 em PETG Basic, bico de 0,4 mm e camada de 0,28 mm. A v53 horizontal mede 171 × 124 × 62 mm e estima 118,04 g e 4 h 27 min 27 s. A [amostra de uma lateral incluída no ZIP](versoes/v53-v57-trava-lateral/v53-v57-stl.zip) estima 2,69 g e 14 min 55 s. Firmeza, força da aba e desgaste aguardam teste físico.
