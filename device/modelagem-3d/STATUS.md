@@ -12,4 +12,6 @@ O suporte AA 4S v27 incorpora o teste físico da v16. A nova base tem uma longar
 
 A v28 reúne as réguas 4S em um quadro treliçado com acesso aos oito ajustes. O lote completo também contém gabarito e refis de régua para um ensaio posterior com molas. O CAD e o fatiamento foram concluídos. A montagem física está pendente.
 
+A caixa v29 usa a malha hexagonal densa de 694 furos. O corpo e as duas tampas foram fatiados sem trajetórias de suporte. A montagem foi conferida no CAD com o quadro AA v28.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
