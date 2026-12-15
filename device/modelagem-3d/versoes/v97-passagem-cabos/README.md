@@ -9,3 +9,9 @@ O CAD confirmou folga para dois gabaritos de cabo de Ø2,4 mm nos trajetos ilust
 Em um fatiamento avulso na QIDI Q2, em PLA, bico de 0,4 mm e camada de 0,32 mm, a tampa v97 estima 16,31 g e 35 min 46 s, sem suportes. A v96 no mesmo perfil estima 16,40 g e 35 min 52 s. Os picos programados na tampa v97 são 150,4 mm/s na parede externa e 136,7 mm/s na interna.
 
 [Prévia da passagem](passagem.jpg) · [OpenSCAD](compacta.scad) · [Tampa única](tampa-unica.stl) · [Carcaça](carcaca.stl)
+
+## Animação da passagem dos cabos
+
+Abra a [animação v97](montagem.html) e escolha **Passar cabos e fechar**. Ela posiciona um cabo em cada rasgo, destaca os guias triangulares e mostra a descida vertical da tampa com as abas pressionadas. **Montar** e **Desmontar** percorrem as 37 etapas do conjunto. A validação amostrou 2.379 posições dos movimentos, incluindo os cabos. A única interferência nominal mantida é a das nervuras das buchas de pressão.
+
+**Ver espaço do regulador** mostra a referência do LM2596 do estudo v73, de 43 × 21 × 12,6 mm, em um segundo nível acima da referência do ESP32, de 53,1 × 28,4 × 9,8 mm. O corpo de referência e os dois gabaritos de cabo de Ø2,4 mm ficaram livres no CAD nessa posição, inclusive no curso amostrado de fechamento da tampa. A posição é um estudo de volume. O suporte do regulador, os bornes e a folga necessárias ao módulo físico dependem das suas medidas.
