@@ -79,3 +79,5 @@ As [v53 a v57](versoes/v53-v57-trava-lateral/README.md) revisam as tampas superi
 A [vista explodida da Compacta V71](versoes/v71-compacta-integrada/vista-explodida.html) mostra dez grupos de montagem. A visualização foi aberta no navegador e o controle de separação respondeu de 0% a 100%. Pilhas e ESP32 usam volumes de referência.
 
 A [Compacta V72](versoes/v72-compacta-auditada/README.md) atualiza a identificação da cobertura e acrescenta polaridade ao berço. A comparação dos 3MFs confirmou duas malhas alteradas e 16 posições preservadas. O fatiamento em PLA a 0,28 mm estima 76,60 g e 3 h 16 min 03 s. A vista explodida com rótulos foi conferida no navegador. Resistência, encaixe e funcionamento aguardam ensaio físico.
+
+A [portinhola reforçada V74](versoes/v74-portinhola-reforcada/README.md) substitui a peça 3 da V72 com raízes arredondadas e reforço interno nos dois braços. O CAD confirmou o envelope original, montagem sem interseção e curso geométrico de retirada de 10 mm com abas pressionadas. O fatiamento em PETG a 0,28 mm estima 8,28 g e 18 min 10 s. Resistência, força de acionamento e retenção aguardam ensaio físico.
