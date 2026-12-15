@@ -18,4 +18,6 @@ O estudo v30 usa quatro AA verticais em 4S e o ESP32 ao lado, dentro de 74,3 × 
 
 O quadro horizontal v31 alarga a base de 76,2 para 84,2 mm e coloca as duas treliças entre as pilhas. A bancada mantém os centros das duas AA internas. O CAD confirmou entrada das AA e curso dos oito ajustes. A bandeja principal em ABS a 0,28 mm prevê 29,82 g e 1 h 35 min 08 s. A caixa anterior usa o quadro estreito. O material está em `versoes/v31-aa-trelica-baixa/` no repositório local do case.
 
+A caixa v32 preserva os 694 furos da v29 e usa hexágonos regulares de aresta 3,464 mm. O CAD confirmou o perfil nas sete faces perfuradas. A bandeja prevê 109,83 g e 4 h 42 min 48 s em ABS a 0,28 mm, sem trajetórias de suporte. A revisão está em `versoes/v32-hexagonos-regulares/` no repositório local do case. O acabamento da malha vertical ainda precisa de teste físico.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
