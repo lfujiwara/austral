@@ -6,4 +6,6 @@ A referência é o case v23 de quatro sondas, com buchas Ø15/10/4 mm e tampa AA
 
 O [estudo de vazamento v24](outputs/estudo-vazados/Comparacao.jpg) foi executado no Austral. A armação aberta fatiada ficou em 111,50 g e 3 h 58 min 21 s. A referência v23 ficou em 159,50 g e 4 h 25 min 20 s na mesma bandeja de 21 peças. A validação física está pendente.
 
+O [estudo de perfurações v25](outputs/estudo-perfuracoes/Comparacao.jpg) compara hexágonos e furos redondos. Os fatiamentos estimam 134,05 g em 4 h 47 min 51 s e 133,78 g em 4 h 48 min 52 s, respectivamente. Ambas as alternativas passaram na conferência das interfaces no CAD.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
