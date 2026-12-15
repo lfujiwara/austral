@@ -16,6 +16,7 @@ A caixa montada mede aproximadamente 66 × 103,8 × 43 mm. A bandeja anterior ma
 Os 15 sulcos dianteiros tiveram trajetórias de parede nas duas camadas amostradas. Acabamento, encaixe e resistência aguardam impressão de teste.
 
 - [Bandeja fatiada e editável](compacta-v81-PLA-Q2.3mf)
+- [Vista 3D interativa](vista-explodida.html) com separação das peças e controle de tags.
 - [Render da bandeja](bandeja-v81.jpg) e [detalhe da lateral](lateral-usb-v81.jpg)
 - `carcaca.scad` usa a malha de entrada da v72. O modo 0 gera a revisão entregue. O modo 1 gera o comparativo de 1,25 mm.
 - `tampa.scad` usa `tampa-aa-v64.stl` da pasta da v79 como entrada.
