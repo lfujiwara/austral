@@ -2,6 +2,8 @@
 
 A bandeja parte da v69, preserva a carcaça com fundo original e o berço com canaleta da v67. A cobertura AA combina os números de sondas da v66 com os batentes da placa deslizante da v64. A marca de versão no topo é V71. A bandeja usa dois gabaritos duplos AA v2, que permitem contatos separados ou uma ponte com arame contínuo.
 
+[Vista explodida interativa](vista-explodida.html). Baixe o HTML e abra no navegador com internet para carregar o Three.js. Use o controle de separação, gire a caixa ou selecione um componente. As pilhas e o ESP32 são referências de volume.
+
 [Render da bandeja](bandeja-v71.jpg) · [Detalhe da tampa](tampa-v71.jpg) · [STL da tampa](tampa-aa.stl) · [OpenSCAD](tampa.scad) · [Gabarito duplo v2](../gabarito-duplo-aa-v2/README.md)
 
 Para gerar a tampa, extraia `cobertura-aa.stl` do [pacote v64](../v64-compacta-guia-fios/v64-pecas-revisadas.zip) e coloque-o ao lado do SCAD com o nome `tampa-aa-v64.stl`. O modo 0 gera a tampa com o topo para cima; o modo 1 posiciona o topo para baixo.
