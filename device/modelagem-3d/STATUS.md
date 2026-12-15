@@ -99,3 +99,5 @@ Na v87, a leitura de V87 foi conferida em renders externos da carcaça e das dua
 A [Compacta v88](versoes/v88-compacta-tempo/README.md) combina a topologia lateral selecionada pelo tempo e a tampa ESP invertida na bandeja. São 14 peças, sem gabaritos. QIDI Q2 em PLA a 0,32 mm estima 2 h 36 min 15 s e 66,29 g. Interfaces protegidas no CAD, G-code verificado e V88 legível pelo lado externo. Rigidez, acabamento e encaixe aguardam ensaio físico.
 
 A bandeja da v88 tem [render com labels](versoes/v88-compacta-tempo/bandeja-v88-com-labels.jpg) para as sete famílias de peças e indicação da revisão. A imagem foi renderizada com as posições do 3MF já fatiado. O projeto e a skill adotam labels nos renders estáticos.
+
+O [guia modular G1](versoes/guia-aa-modular-g1/README.md) experimenta dois quadros e uma divisória com quatro encaixes dovetail e dois pinos de filamento. O CAD conferiu malhas, montagem amostrada e captura virtual pelos pinos. Na bandeja de teste em PLA na Q2, a 0,32 mm, estima 26 min 06 s e 7,72 g, ante 34 min 35 s e 10,78 g do guia inteiro no mesmo perfil. Montagem física, retenção e rigidez seguem pendentes.
