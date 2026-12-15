@@ -12,6 +12,8 @@ Monte a carcaça e as duas tampas da mesma revisão. A bandeja de cada revisão 
 - [Vista explodida da horizontal v53](v53-encaixe.jpg) e [bandeja da v53](v53-bandeja.jpg)
 - [Vista explodida da compacta v54](v54-encaixe.jpg)
 - [Detalhe da amostra de encaixe v53](prova-v53.jpg)
+- [Bandeja da amostra em PETG preto](bandeja-petg-preto.jpg)
+- [Amostra fatiada para QIDI Q2, slot físico 2](Austral-V53-Amostra-Trava-PETG-Preto-S2.gcode.3mf)
 
 ## Validação
 
