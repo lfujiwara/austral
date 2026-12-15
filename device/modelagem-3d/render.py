@@ -1,0 +1,97 @@
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+
+
+def aim(obj, target):
+    obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def transform(values):
+    if "matrix" in values:
+        return Matrix(values["matrix"])
+    location = Matrix.Translation(Vector(values.get("position", (0, 0, 0))))
+    rotation = Matrix.Identity(4)
+    for angle, axis in zip(values.get("rotation", (0, 0, 0)), "XYZ"):
+        rotation = Matrix.Rotation(math.radians(angle), 4, axis) @ rotation
+    return location @ rotation
+
+
+def material(color, roughness):
+    def linear(channel):
+        return channel / 12.92 if channel < 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
+
+    color = color.removeprefix("#")
+    rgb = tuple(linear(int(color[i:i + 2], 16) / 255) for i in (0, 2, 4))
+    mat = bpy.data.materials.new(color)
+    mat.use_nodes = True
+    shader = mat.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Base Color"].default_value = (*rgb, 1)
+    shader.inputs["Roughness"].default_value = roughness
+    return mat
+
+
+def main(config_path, output):
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = config.get("samples", 16)
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x, scene.render.resolution_y = config.get("resolution", [1080, 720])
+    scene.render.image_settings.file_format = "PNG"
+    scene.view_settings.view_transform = "AgX"
+    scene.world = bpy.data.worlds.new("Studio")
+    scene.world.use_nodes = True
+    scene.world.node_tree.nodes.get("Background").inputs["Strength"].default_value = 0.4
+
+    bpy.ops.mesh.primitive_plane_add(size=config.get("floor_size", 1500), location=(0, 0, -0.16))
+    bpy.context.object.data.materials.append(material(config.get("floor_color", "#d3dbe5"), 0.7))
+
+    objects = {}
+    for part in config["parts"]:
+        bpy.ops.wm.stl_import(filepath=str(config_path.parent / part["file"]))
+        obj = bpy.context.object
+        obj.name = part["name"]
+        base = transform(part)
+        obj.matrix_world = base
+        obj.data.materials.append(material(part.get("color", "#5275a2"), part.get("roughness", 0.38)))
+        objects[obj.name] = (obj, base)
+        if "engraving" in part:
+            groove = part["engraving"]
+            obj.data.materials.append(material(groove.get("color", "#1a2635"), 0.6))
+            for face in obj.data.polygons:
+                if groove["x"][0] < face.center.x < groove["x"][1] and groove["z"][0] < face.center.z < groove["z"][1]:
+                    face.material_index = 1
+
+    for lamp in config["lights"]:
+        bpy.ops.object.light_add(type="AREA", location=lamp["position"])
+        light = bpy.context.object
+        light.data.energy = lamp["power"]
+        light.data.size = lamp["size"]
+        aim(light, lamp.get("target", (0, 0, 0)))
+
+    bpy.ops.object.camera_add()
+    camera = bpy.context.object
+    camera.data.type = "ORTHO"
+    camera.data.clip_end = 5000
+    scene.camera = camera
+    for view in config["views"]:
+        overrides = view.get("poses", {})
+        for name, (obj, base) in objects.items():
+            obj.hide_render = name in view.get("hidden", [])
+            obj.matrix_world = transform(overrides[name]) @ base if name in overrides else base
+        camera.location = view["position"]
+        camera.data.ortho_scale = view["scale"]
+        aim(camera, view["target"])
+        scene.render.filepath = str(output / (view["name"] + ".png"))
+        bpy.ops.render.render(write_still=True)
+
+
+if __name__ == "__main__":
+    setting, destination = map(lambda path: Path(path).resolve(), sys.argv[sys.argv.index("--") + 1:])
+    main(setting, destination)

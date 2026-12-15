@@ -1,0 +1,43 @@
+{
+  "resolution": [1080, 720],
+  "samples": 16,
+  "parts": [
+    {"name": "Body", "file": ".work/case-v23/corpo.stl", "color": "#426cb3"},
+    {"name": "Battery lid", "file": ".work/case-v23/tampa-aa.stl", "color": "#789ac4",
+     "engraving": {"x": [149.9, 157.9], "z": [61.38, 61.88]}},
+    {"name": "Electronics lid", "file": ".work/case-v23/tampa-esp.stl", "color": "#789ac4",
+     "engraving": {"x": [5.1, 12.9], "z": [61.38, 61.88]}},
+    {"name": "Grommets", "file": ".work/case-v23/buchas.stl", "color": "#454f5d"},
+    {"name": "Front rail", "file": "case-termometro/versoes/v19-regua-dianteira-curva/Regua_Dianteira_AA_V19.stl",
+     "color": "#576274", "matrix": [[1,0,0,87.8],[0,0,-1,30],[0,-1,0,17.3],[0,0,0,1]]},
+    {"name": "Rear rail", "file": "case-termometro/versoes/v18-regua-porca-cativa/Regua_Traseira_AA_Porca_Cativa.stl",
+     "color": "#576274", "position": [87.8,93.8,1.85], "rotation": [90,0,0]},
+    {"name": "Cable clip 1", "file": "case-termometro/versoes/v13-reguas-4s/STL/Tampao_Chicote.stl",
+     "color": "#d28a42", "position": [18.1,58.2,11.9], "rotation": [-90,0,0]},
+    {"name": "Cable clip 2", "file": "case-termometro/versoes/v13-reguas-4s/STL/Tampao_Chicote.stl",
+     "color": "#d28a42", "position": [18.1,78.2,11.9], "rotation": [-90,0,0]},
+    {"name": "Cable clip 3", "file": "case-termometro/versoes/v13-reguas-4s/STL/Tampao_Chicote.stl",
+     "color": "#d28a42", "position": [18.1,100.2,11.9], "rotation": [-90,0,0]},
+    {"name": "Cable clip 4", "file": "case-termometro/versoes/v13-reguas-4s/STL/Tampao_Chicote.stl",
+     "color": "#d28a42", "position": [24.2,44.4,11.9], "rotation": [-90,0,-90]},
+    {"name": "Battery cursor 1","file": "case-termometro/versoes/v17-cursor-aa-canal-curvo/Cursor_Curvo_AA.stl","color": "#d28a42","matrix": [[0,0,1,93.35],[-1,0,0,87.4],[0,-1,0,14.2],[0,0,0,1]]},
+    {"name": "Battery cursor 2","file": "case-termometro/versoes/v17-cursor-aa-canal-curvo/Cursor_Curvo_AA.stl","color": "#d28a42","matrix": [[0,0,1,111.35],[-1,0,0,87.4],[0,-1,0,14.2],[0,0,0,1]]},
+    {"name": "Battery cursor 3","file": "case-termometro/versoes/v17-cursor-aa-canal-curvo/Cursor_Curvo_AA.stl","color": "#d28a42","matrix": [[0,0,1,129.35],[-1,0,0,87.4],[0,-1,0,14.2],[0,0,0,1]]},
+    {"name": "Battery cursor 4","file": "case-termometro/versoes/v17-cursor-aa-canal-curvo/Cursor_Curvo_AA.stl","color": "#d28a42","matrix": [[0,0,1,147.35],[-1,0,0,87.4],[0,-1,0,14.2],[0,0,0,1]]}
+  ],
+  "lights": [
+    {"position": [-140,-90,220], "target": [75,62,25], "power": 950000, "size": 155},
+    {"position": [110,180,190], "target": [80,62,20], "power": 650000, "size": 145},
+    {"position": [280,112,108], "target": [120,65,28], "power": 380000, "size": 110}
+  ],
+  "views": [
+    {"name": "fechada", "position": [223,260,155], "target": [91,67,34], "scale": 250},
+    {"name": "aberta", "position": [201,227,217], "target": [77,68,65], "scale": 322,
+     "poses": {"Battery lid": {"position": [2,24,45], "rotation": [12,0,0]},
+               "Electronics lid": {"position": [-33,4,61], "rotation": [0,-12,0]},
+               "Cable clip 2": {"position": [0,0,13]}}},
+    {"name": "encaixes", "position": [199,-89,149], "target": [123,62,27], "scale": 178,
+     "poses": {"Battery lid": {"position": [0,124,89], "rotation": [180,0,0]}},
+     "hidden": ["Body", "Electronics lid", "Grommets", "Front rail", "Rear rail", "Cable clip 1", "Cable clip 2", "Cable clip 3", "Cable clip 4", "Battery cursor 1", "Battery cursor 2", "Battery cursor 3", "Battery cursor 4"]}
+  ]
+}

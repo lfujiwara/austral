@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")" && pwd)
+work="$root/.work"
+case_dir="$root/case-termometro"
+bosl="${BOSL2_DIR:-$work/BOSL2}"
+blender="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
+qidi="${QIDI_STUDIO:-/Applications/QIDIStudio.app/Contents/MacOS/QIDIStudio}"
+
+usage() {
+    cat <<'HELP'
+./dev setup
+./dev case-v23
+./dev cad ARQUIVO.scad MODO SAÍDA.stl
+./dev render CENA.json [PASTA_DE_SAÍDA]
+./dev slice [MALHA.stl|MESA.3mf] [PASTA_DE_SAÍDA]
+HELP
+}
+
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+
+capture() {
+    local log status=0
+    mkdir -p "$work/logs"
+    log=$(mktemp "$work/logs/exec.XXXXXXXX")
+    printf 'Log: %s\n' "$log"
+    "$@" >"$log" 2>&1 || status=$?
+    tail -n 16 "$log" | cut -c 1-360
+    return "$status"
+}
+
+run_cad() {
+    local input=$1
+    local source_root="${CAD_ROOT:-$(dirname "$input")}"
+    [[ -f "$bosl/std.scad" ]] || fail 'Execute ./dev setup ou defina BOSL2_DIR.'
+    [[ -d "$root/node_modules/openscad-wasm" ]] || fail 'Execute ./dev setup.'
+    case "$input" in "$case_dir/"*) source_root="${CAD_ROOT:-$case_dir}";; esac
+    capture node "$root/cad.mjs" "$source_root" "$bosl" "$input" "$2" "$3"
+}
+
+run_render() {
+    [[ -x "$blender" ]] || fail 'Instale o Blender ou defina BLENDER com o caminho do executável.'
+    mkdir -p "$2"
+    capture "$blender" -b -t "${RENDER_THREADS:-4}" --python-exit-code 1 -P "$root/render.py" -- "$1" "$2"
+}
+
+case "${1:-}" in
+    setup)
+        mkdir -p "$work"
+        npm --prefix "$root" ci --ignore-scripts --no-audit --no-fund
+        if [[ ! -f "$bosl/std.scad" ]]; then
+            [[ "$bosl" == "$work/BOSL2" ]] || fail 'BOSL2_DIR precisa apontar para uma instalação do BOSL2.'
+            dependency=$(mktemp -d "$work/bosl.XXXXXXXX")
+            git -C "$dependency" init --quiet
+            capture git -C "$dependency" fetch --depth=1 https://github.com/BelfrySCAD/BOSL2.git 556023bf7e540aae9f44b29bf00dd2ce3b8af02e
+            git -C "$dependency" checkout --quiet --detach FETCH_HEAD
+            mv "$dependency" "$bosl"
+        fi
+        [[ ! -x "$blender" ]] || "$blender" --version | sed -n '1p'
+        [[ -x "$qidi" ]] && printf '%s\n' 'QIDI Studio disponível.' || true
+        ;;
+    cad)
+        [[ $# == 4 ]] || { usage; exit 2; }
+        run_cad "$(cd "$(dirname "$2")" && pwd)/$(basename "$2")" "$3" "$4"
+        ;;
+    render)
+        [[ $# == 2 || $# == 3 ]] || { usage; exit 2; }
+        run_render "$2" "${3:-$root/outputs}"
+        ;;
+    case-v23)
+        [[ -d "$case_dir/versoes" ]] || fail 'Falta o checkout local case-termometro. Consulte o README.'
+        mkdir -p "$work/case-v23"
+        model="$case_dir/versoes/v23-tampa-pilhas-com-trava/case_v23.scad"
+        probes="$case_dir/versoes/v22-bucha-15-10-4/case_v22.scad"
+        run_cad "$model" 0 "$work/case-v23/corpo.stl"
+        run_cad "$model" 1 "$work/case-v23/tampa-aa-impressao.stl"
+        run_cad "$model" 2 "$work/case-v23/tampa-aa.stl"
+        run_cad "$probes" 3 "$work/case-v23/tampa-esp.stl"
+        run_cad "$probes" 5 "$work/case-v23/buchas.stl"
+        run_render "$root/case-v23.json" "$root/outputs/case-v23"
+        ;;
+    slice)
+        [[ $# -le 3 ]] || { usage; exit 2; }
+        [[ -x "$qidi" ]] || fail 'Instale o QIDI Studio ou defina QIDI_STUDIO com o caminho do executável.'
+        profiles="${QIDI_PROFILES_DIR:-$work/qidi}"
+        profiles=$(cd "$profiles" && pwd) || fail 'Defina QIDI_PROFILES_DIR com os perfis da impressora.'
+        for profile in machine process filament; do
+            [[ -r "$profiles/$profile.json" ]] || fail "Falta o perfil $profile.json."
+        done
+        source="${2:-$work/qidi/mesa-v23.3mf}"
+        [[ -f "$source" ]] || fail "Arquivo de entrada ausente: $source"
+        input="$(cd "$(dirname "$source")" && pwd)/$(basename "$source")"
+        case "$input" in
+            *.stl) arrange=1;;
+            *.3mf) arrange=0;;
+            *) fail 'Informe um STL binário ou uma mesa 3MF geométrica.';;
+        esac
+        destination="${3:-$root/outputs/fatiamento}"
+        mkdir -p "$destination"
+        destination=$(cd "$destination" && pwd)
+        (
+            cd "$destination"
+            capture "$qidi" --debug 1 --load-settings "$profiles/machine.json;$profiles/process.json" \
+                --load-filaments "$profiles/filament.json" --orient 0 --arrange "$arrange" \
+                --ensure-on-bed --slice 1 --outputdir "$destination" \
+                --export-3mf "fatiado-$(basename "${input%.*}").3mf" "$input"
+        )
+        ;;
+    -h|--help|'') usage;;
+    *) usage >&2; exit 2;;
+esac

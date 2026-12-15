@@ -1,0 +1,7 @@
+{
+  "name": "austral-modelagem-3d",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": { "openscad-wasm": "0.0.4" }
+}

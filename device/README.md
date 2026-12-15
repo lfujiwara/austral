@@ -6,6 +6,7 @@ Esta branch é a variante offline. A buzina e a tela ficam fora do firmware que 
 
 ## O que tem aqui
 
+- [Modelagem 3D](modelagem-3d/README.md): exportação CAD, cenas de render e fatiamento do case.
 - `firmware/device.yaml`: firmware em ESPHome para ESP32.
 - `firmware/packages/buzzer.yaml`: buzina no GPIO25 e as ações que a ligam no alarme local. A variante offline inclui `packages/buzzer_off.yaml` no lugar dele.
 - `firmware/packages/buzzer_off.yaml`: pacote vazio incluído no lugar da buzina.
