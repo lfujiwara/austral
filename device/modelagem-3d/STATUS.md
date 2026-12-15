@@ -30,4 +30,6 @@ A Q2 confirmou v33 horizontal e v34 empilhada na fila pausada. Depois foi conclu
 
 A correção v36 aumenta o raio dos canais dos anexos para 4,20 mm e reduz o giro para 65°, com retas tangentes. Réguas AA ativas e guias abertas da v30 também usam arcos circulares nos pontos afetados. CAD confirmou a passagem do gabarito de Ø1,10 mm e os ajustes das réguas v28 e v31. A bandeja com oito anexos em ABS a 0,28 mm prevê 2,32 g e 19 min 27 s sem suporte. A passagem do arame real está pendente. Os arquivos estão em `versoes/v36-canais-raio-constante/` no repositório local do case.
 
+A v34 empilhada tem uma prancha com vistas fechada, em corte e explodida e um GLB da montagem. As vistas usam a mesma geometria da caixa 2×2 fatiada. Os arquivos estão em `versoes/v34-aa-empilhadas-4s/` no repositório local do case.
+
 O guia de modelagem fica no [README](README.md). As decisões mecânicas e as revisões ficam no `STATUS.md` e em `versoes/` do repositório local do case.
