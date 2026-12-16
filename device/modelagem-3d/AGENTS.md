@@ -9,3 +9,5 @@
 - Mantenha a revisão física na tampa, na carcaça e na peça inferior ou bandeja de cada conjunto. Use alto relevo na tampa, recorte passante com pontes de estêncil na carcaça e uma marca legível na peça inferior. A identificação nas peças menores é opcional. Confira as três peças maiores no CAD e nas prévias, inclusive quando o conjunto reutilizar uma peça ou incluir uma variante de TopOpt.
 
 - Na Compacta, use uma malha de triângulos pequenos, alternados e passantes nas laterais, na traseira e nos fundos. Use a malha das tampas como referência e preserve as interfaces. Compare massa e tempo com o mesmo perfil de fatiamento.
+
+- Nos conjuntos Austral com termômetros, preveja quatro sondas em dois pares. Identifique cada termômetro com seu número de 1 a 4 na tampa, alinhado à respectiva saída. Modele e confira os quatro percursos dos cabos e sua folga em relação às pilhas e aos demais componentes.
