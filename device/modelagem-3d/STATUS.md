@@ -1,5 +1,7 @@
 # Estado da modelagem 3D
 
+A variante do case antes chamada Cartucho se chama Bulky. Cartucho também designa o componente de pilhas.
+
 Prioridade atual da caixa Austral. Desenvolver e testar o design Compacta.
 
 O checkout do Austral em `~/github/austral` está na branch `anderson`. O repositório mecânico local `case-termometro/` preserva 27 commits da pasta pessoal até `ea5bceb`, incluindo as revisões v07 a v23. Ele tem histórico próprio e fica fora do Git público do Austral.
