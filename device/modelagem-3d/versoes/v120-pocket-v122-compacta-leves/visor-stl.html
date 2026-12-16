@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Austral · STLs das bandejas</title>
+<title>Austral · STLs da montagem vertical</title>
 <style>
 :root{color-scheme:light;--bg:#eef3f3;--ink:#1a3338;--line:#ccd9da;--accent:#155b57}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:clamp(14px,3vw,34px)}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}h1{font-size:clamp(26px,3.7vw,41px);letter-spacing:-.052em;margin:4px 0 0;line-height:1.08}p{margin:0}small{display:block;color:var(--accent);font-size:12px;font-weight:720;letter-spacing:.06em;text-transform:uppercase}label{display:flex;align-items:center;gap:9px}select,button{min-height:38px;color:inherit;font:inherit;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 10px}button{cursor:pointer;font-weight:600}button[aria-pressed=true]{color:var(--accent);background:#deeeea}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px}.buttons{display:flex;gap:6px}a{color:var(--accent);font-weight:650;white-space:nowrap}#viewport{height:clamp(365px,67vh,780px);position:relative;border-block:1px solid var(--line)}canvas{display:block;width:100%;height:100%;touch-action:none}#message{position:absolute;inset:0;display:grid;place-content:center;background:#e7eeee}#message[hidden]{display:none}footer{font-size:13px;color:#4d666a}#metrics{font-family:ui-monospace,monospace;font-size:13px}@media(max-width:700px){header,.bar,footer{align-items:start;flex-direction:column}#viewport{height:55vh;min-height:345px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:clamp(14px,3vw,34px)}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}h1{font-size:clamp(26px,3.7vw,41px);letter-spacing:-.052em;margin:4px 0 0;line-height:1.08}p{margin:0}small{display:block;color:var(--accent);font-size:12px;font-weight:720;letter-spacing:.06em;text-transform:uppercase}label{display:flex;align-items:center;gap:9px}select,button{min-height:38px;color:inherit;font:inherit;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 10px}button{cursor:pointer;font-weight:600}button[aria-pressed=true]{color:var(--accent);background:#deeeea}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px}.buttons{display:flex;gap:6px}a{color:var(--accent);font-weight:650;white-space:nowrap}#viewport{height:clamp(365px,67vh,780px);position:relative;border-block:1px solid var(--line)}canvas{display:block;width:100%;height:100%;touch-action:none}#message{position:absolute;inset:0;display:grid;place-content:center;background:#e7eeee}#message[hidden]{display:none}footer{font-size:13px;color:#4d666a}.options{display:flex;flex-wrap:wrap;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line);align-items:center}.options[hidden]{display:none}.options label{font-size:13px}.options input{accent-color:var(--accent)}.tag{pointer-events:none;position:absolute;padding:4px 7px;border-radius:5px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px;transform:translate(-50%,-100%);white-space:nowrap}#metrics{font-family:ui-monospace,monospace;font-size:13px}@media(max-width:700px){header,.bar,footer{align-items:start;flex-direction:column}#viewport{height:55vh;min-height:345px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><small>Austral</small><h1>STLs das bandejas</h1></div><label for="plate">Bandeja <select id="plate">
-<option value="compacta-em-cima-unica">Compacta v122 · Eletrônica acima</option>
-<option value="compacta-ao-lado-pack">Compacta v122 · Lateral · Pack</option>
-<option value="compacta-ao-lado-eletronica">Compacta v122 · Lateral · Eletrônica</option>
-<option value="pocket-em-cima-unica">Pocket v120 · Eletrônica acima</option>
-<option value="pocket-ao-lado-pack">Pocket v120 · Lateral · Pack</option>
-<option value="pocket-ao-lado-eletronica">Pocket v120 · Lateral · Eletrônica</option>
+<header><div><small>Austral</small><h1>Pilhas embaixo, eletrônica em cima</h1></div><label for="variant">Versão <select id="variant">
+<option value="compacta">Compacta v122</option>
+<option value="pocket">Pocket v120</option>
 </select></label></header>
-<section class="card" aria-label="Peças reais de impressão">
-<div class="bar"><div class="buttons" aria-label="Ângulo"><button type="button" data-view="orbit" aria-pressed="true">Perspectiva</button><button type="button" data-view="top" aria-pressed="false">Topo</button></div><a id="download" download>Baixar STL desta bandeja</a></div>
-<div id="viewport"><p id="message" role="status">Carregando as malhas…</p></div>
-<footer><span id="metrics"></span><span>Arraste para girar. Role para ampliar.</span></footer>
+<section class="card" aria-label="STLs da configuração vertical">
+<div class="bar"><div class="buttons" aria-label="Organização"><button type="button" data-mode="assembly" aria-pressed="true">Montagem</button><button type="button" data-mode="plate" aria-pressed="false">Mesa de impressão</button></div>
+<div class="buttons" aria-label="Ângulo"><button type="button" data-view="orbit" aria-pressed="true">Perspectiva</button><button type="button" data-view="top" aria-pressed="false">Topo</button></div></div>
+<div class="options" id="assembly-options">
+<label for="spread">Separar camadas <input id="spread" type="range" min="0" max="70" value="26"><output id="spread-value">26 mm</output></label>
+<label><input id="clear" type="checkbox" checked> Carcaça translúcida</label>
+<label><input id="lid" type="checkbox"> Tampa superior</label>
+<label><input id="refs" type="checkbox" checked> Referências do CAD</label>
+<label><input id="tags" type="checkbox"> Identificar camadas</label>
+</div>
+<div id="viewport"><p id="message" role="status">Carregando as malhas…</p><span class="tag" id="tag-cells" hidden>6 AA no vão inferior</span><span class="tag" id="tag-board" hidden>Suporte da eletrônica</span></div>
+<footer><span id="metrics"></span><a id="download" download>Baixar STL da mesa</a></footer>
 </section>
 </main>
 <!-- austral-mesh-runtime -->
