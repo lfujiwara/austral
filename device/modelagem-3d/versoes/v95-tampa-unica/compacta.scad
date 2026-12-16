@@ -64,7 +64,7 @@ module roof(pitch=step) {
         if ($children) children(); else mark();
 }
 
-module cover(pitch=step) {
+module cover_fittings() {
     union() {
         intersection() {
             original_fittings();
@@ -78,6 +78,12 @@ module cover(pitch=step) {
         translate([0,0,19.32]) linear_extrude(roof_base-19.28)
             offset(delta=-.06) projection(cut=true)
                 translate([0,0,-19.36]) original_fittings();
+    }
+}
+
+module cover(pitch=step) {
+    union() {
+        cover_fittings();
         if ($children) roof(pitch) children(); else roof(pitch);
     }
 }
