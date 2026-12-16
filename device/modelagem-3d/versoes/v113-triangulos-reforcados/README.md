@@ -10,23 +10,19 @@ A distância mínima amostrada entre recortes no centro da bandeja a 0,001 mm da
 
 ![Disposição das dez peças](mesas.jpg)
 
-A primeira etapa inclui a carcaça, o guia AA, a portinhola, a placa traseira e quatro meias-buchas duplas. A segunda inclui a tampa que cobre as pilhas e o ESP32 e a bandeja inferior. O QIDI Studio estimou os totais em PLA com bico de 0,4 mm. A soma inclui a preparação estimada de cada arquivo. Exclui a troca manual de mesa.
+A primeira etapa inclui a carcaça, o guia AA, a portinhola e a placa traseira. A segunda inclui a tampa que cobre as pilhas e o ESP32, a bandeja inferior e as quatro meias-buchas duplas da V109. O QIDI Studio estimou os totais em PLA com bico de 0,4 mm. A soma inclui a preparação estimada de cada arquivo. Exclui a troca manual de mesa.
 
 | Perfil | Corpo e pilhas | Tampa e bandeja | Total | PLA |
 | --- | ---: | ---: | ---: | ---: |
-| V109 de referência, 0,28 mm e 14 mm³/s | 2h16min07s | 1h18min57s | 3h35min04s | 85,39 g |
-| V113 de referência, 0,28 mm e 14 mm³/s | 2h06min02s | 1h07min11s | 3h13min13s | 85,16 g |
-| V113 rápida, 0,28 mm e 20 mm³/s | 1h36min57s | 50min36s | 2h27min33s | 85,90 g |
-| V113 rápida, 0,28 mm e 22 mm³/s | 1h34min58s | 49min38s | 2h24min36s | 85,90 g |
-| V113 rápida, 0,28 mm e 24 mm³/s | 1h33min28s | 48min55s | 2h22min23s | 85,90 g |
-| V113 experimental, 0,32 mm e 22 mm³/s | 1h36min42s | 53min02s | 2h29min44s | 83,11 g |
+| Referência, 0,28 mm e 14 mm³/s | 1h58min57s | 1h14min17s | 3h13min14s | 85,17 g |
+| Rápida, 0,28 mm e 20 mm³/s | 1h31min27s | 56min11s | 2h27min38s | 85,89 g |
+| Rápida, 0,28 mm e 22 mm³/s | 1h29min36s | 55min04s | 2h24min40s | 85,89 g |
+| Rápida, 0,28 mm e 24 mm³/s | 1h28min10s | 54min13s | 2h22min23s | 85,89 g |
 
 Os perfis rápidos de 0,28 mm usam primeira camada de 0,16 mm com linha de 0,60 mm, duas paredes, quatro camadas superiores, três inferiores e 15% de preenchimento. As linhas externa e interna medem 0,54 e 0,60 mm. Os limites são 280 e 320 mm/s, sujeitos à vazão. A aceleração das paredes é de 19.000 mm/s². O salto do bico é de 0,12 mm e a retração começa em deslocamentos de 12 mm. O suporte manual em árvore continua ativo na primeira mesa.
 
-O ensaio de 0,32 mm excede o máximo de 0,28 mm declarado no perfil da máquina. Usa linhas de 0,48 e 0,54 mm e aceleração externa de 12.000 mm/s². A comparação com os perfis rápidos inclui essas diferenças.
+## Montagem de referência
 
-## Verificações
+O CAD verificou a entrada das quatro AA de Ø14,5 × 50,5 mm pela frente, com a portinhola removida. O berço e a placa de contatos entram juntos pelo topo. A placa do ESP32 mede 53,1 × 28,4 × 9,8 mm no modelo. O regulador de referência ocupa um envelope de 43 × 21 × 12,6 mm. Dois gabaritos de Ø2,4 mm atravessam a divisória sem tocar na tampa. A passagem de Ø0,3 mm nas quatro posições de cada placa de contatos ficou livre. A simulação não testa pressão de contato, continuidade, retenção do regulador ou funcionamento elétrico.
 
-As três peças novas são sólidos fechados. O CAD não encontrou sobreposição entre a carcaça e a tampa, a portinhola ou a bandeja nas posições montadas. As nervuras de pressão das buchas mantêm cerca de 0,219 mm³ de interferência por metade, como na V111.
-
-Nos perfis rápidos de 20 e 24 mm³/s, a projeção do G-code deixou livres os 494 centros horizontais. A distância dos 642 pontos médios amostrados entre furos ao percurso da primeira camada ficou dentro da metade da largura de extrusão local. Os 3MF passaram na verificação do conteúdo, do MD5 do G-code e das posições das dez peças. As vazões, a adesão entre camadas, os encaixes e a resistência aguardam teste físico.
+A versão anterior das mesas colocava as buchas na primeira etapa. A 20 mm³/s, a soma era de 2h27min33s. A nova distribuição acrescenta 5 s. O QIDI Studio gerou os dois arquivos sem avisos. As posições, a quantidade de objetos e o MD5 do G-code foram conferidos.
