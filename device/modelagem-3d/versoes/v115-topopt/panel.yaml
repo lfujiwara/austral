@@ -1,0 +1,19 @@
+name: compacta_v115
+regions:
+  design: panel.stl
+  fixed: [supports.stl]
+  load: {center: center.stl}
+load_cases:
+  - {name: closure, weight: 1.0, forces: [{region: center, force: [0,0,-10]}]}
+material: {E: 3500, nu: 0.35, density: 1.24}
+print: {bed_mm: 270, printer_type: fdm}
+assumptions:
+  - "V98 closure proxy, 10 N on central pad and four clamped edge patches. Generic PLA."
+  - "Flat reference panel only. Interface rims, ports and attachments restored in CAD. No drop, fatigue or preload model."
+settings:
+  voxel_size: 0.8
+  volume_fraction: 0.18
+  filter_radius: 3.2
+  iterations: 32
+  beta_schedule: [[0,1],[10,2],[19,4],[26,8]]
+buckling: {check: true}
