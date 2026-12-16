@@ -257,3 +257,5 @@ A [Pocket V126](versoes/v126-pocket-lado-a-lado/README.md) coloca a bandeja 6S e
 A [Pocket V127](versoes/v127-pocket-saidas-circulares/README.md) une a bandeja e a carcaça em um corpo único, com passagem lateral dos fios e duas saídas circulares de Ø10 mm para as sondas. Envelope nominal de 174 × 106,4 × 22,2 mm. CAD, passagem dos fios e assentamento da tampa conferidos. Fatiamento e montagem física pendentes.
 
 A [Pocket V128](versoes/v128-pocket-encaixe/README.md) integra bandeja e carcaça, engrossa as paredes para 2,8 e 3,1 mm e usa tampa com oito linguetas e triângulos passantes. CAD confirmou sólidos fechados, tampa montada e passagem dos fios sem interseção. QIDI Q2 em PLA a 0,28 mm estima 155,28 g e 3 h 32 min 08 s. Força de encaixe, remoção e resistência física pendentes.
+
+A [Pocket V129](versoes/v129-pocket-trama-densa/README.md) preserva a V128 e acrescenta trama contínua de triângulos pequenos, alternados e passantes na tampa, nas paredes e no fundo. Corpo e tampa são sólidos fechados e os fios de referência passam sem interseção. QIDI Q2, PLA 0,28 mm, estima 141,21 g e 4 h 11 min 29 s. Resistência, retenção e montagem físicas pendentes.
