@@ -12,6 +12,10 @@ Revisão da Pocket V132, com as quatro saídas de sondas da V135 e altura, guias
 
 [Conjunto editável](conjunto.scad), [corpo](corpo.stl), [tampa](tampa.stl), [insert de saída](insert-saida.stl), [insert de ponte](insert-ponte.stl) e [bandeja fatiada para QIDI Q2](bandeja-q2-petg.3mf). As prévias mostram o [conjunto](explodida.jpg), as [chaves](chaves.jpg), a [retirada da tampa](retirada.jpg) e a [bandeja](mesa-q2.jpg). As cores dos inserts nas prévias servem apenas para identificá-los.
 
+## Irregularidades na lateral
+
+A foto da peça impressa mostra acúmulos e deformações locais na trama. A correção da película de material descrita acima trata de outro defeito e não comprova a solução dessas marcas. A causa das irregularidades fotografadas ainda não foi isolada; não há correção física validada para elas nesta revisão.
+
 ## Verificação
 
 O CAD verificou interferências nominais entre corpo, tampa, inserts, pilhas e referências de cabos e eletrônica. A entrada dos inserts foi amostrada em passos de 1 mm; os encaixes trocados, inclusive girados 180 graus, apresentaram interferência. A retirada da tampa foi amostrada com flexão de 0,55 mm nas linguetas. Essas verificações não medem força nem garantem montagem física.
