@@ -1,5 +1,7 @@
 # Estado da modelagem 3D
 
+A variante do case antes chamada Cartucho se chama Bulky. Cartucho também designa o componente removível de pilhas.
+
 Entregue um único 3MF com todas as peças essenciais de cada revisão. Anderson escolhe quais objetos imprimir.
 
 Prioridade atual da caixa Austral. Desenvolver e testar o design Compacta.
