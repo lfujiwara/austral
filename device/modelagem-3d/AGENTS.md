@@ -9,3 +9,5 @@
 - Mantenha a revisão física na tampa, na carcaça e na peça inferior ou bandeja de cada conjunto. Use alto relevo na tampa, recorte passante com pontes de estêncil na carcaça e uma marca legível na peça inferior. A identificação nas peças menores é opcional. Confira as três peças maiores no CAD e nas prévias, inclusive quando o conjunto reutilizar uma peça ou incluir uma variante de TopOpt.
 
 - Na Compacta, use uma malha de triângulos pequenos, alternados e passantes nas laterais, na traseira e nos fundos. Use a malha das tampas como referência e preserve as interfaces. Compare massa e tempo com o mesmo perfil de fatiamento.
+
+- Antes de criar uma revisão numerada, execute `python3 device/modelagem-3d/reservar-revisao.py` a partir da raiz do repositório. O script verifica as revisões nas referências e worktrees e reserva o número no remoto com criação atômica. Use o número retornado nos artefatos e mantenha a tag de reserva.
