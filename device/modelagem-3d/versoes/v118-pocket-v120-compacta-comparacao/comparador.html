@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Austral · Comparação 3D</title>
+<style>
+:root{color-scheme:light;--page:#f3f6f6;--panel:#fff;--line:#d9e2e2;--ink:#172b30;--muted:#4e646a;--accent:#145e5a;--soft:#e5efed}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:28px clamp(16px,3vw,46px)}
+header{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}h1{font-size:clamp(26px,3.4vw,43px);line-height:1.05;letter-spacing:-.05em;margin:5px 0 0}h2{font-size:16px;margin:0 0 12px}p{margin:0}small{color:var(--muted)}.brand{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.viewer,.settings{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;box-shadow:0 1px 3px #28494a12}
+.toolbar,.viewport-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px}.toolbar{border-bottom:1px solid var(--line)}.viewport-footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.group{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--page);width:max-content}
+button{background:transparent;border:1px solid transparent;color:var(--ink);font:inherit;font-weight:600;padding:8px 11px;min-height:38px;border-radius:6px;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:var(--soft);border-color:#b9d5cb;color:#114c48}button:hover{background:#eaf1f1}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #137873;outline-offset:2px}button.secondary{border-color:var(--line);font-size:13px}.settings{padding:17px;align-self:start}.settings section+section{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+#stage{height:clamp(420px,64vh,780px);position:relative;background:#e8eeee;overflow:hidden}canvas{display:block;touch-action:none;width:100%;height:100%}#labels{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;background:#fff;color:#173338;border:1px solid #83a09e;padding:4px 7px;border-radius:4px;box-shadow:0 2px 4px #112e2e18}
+#message{position:absolute;inset:0;display:grid;place-content:center;background:#e8eeee;color:var(--muted);padding:24px;text-align:center}#message[hidden]{display:none}.line{display:flex;justify-content:space-between;gap:10px;align-items:center}.metric{font:600 15px ui-monospace,monospace}.compare{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.5}.field{display:flex;align-items:center;gap:9px;min-height:36px}input[type=checkbox],input[type=range]{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 1px}select{font:inherit;color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}a{color:var(--accent);font-weight:600}#download{font-size:13px}output{font:13px ui-monospace,monospace;color:var(--muted)}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.settings{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}.settings section+section{margin:0;padding:0;border:0}}@media(max-width:620px){main{padding:15px}header{align-items:start;flex-direction:column;gap:12px}.toolbar{flex-wrap:wrap}.settings{grid-template-columns:1fr 1fr;gap:16px}#stage{height: min(58vh,530px);min-height:370px}.viewport-footer{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">Austral</div><h1>Eletrônica e pack de seis AA</h1></div>
+<label for="variant">Carcaça <select id="variant"><option value="compacta">Compacta</option><option value="pocket">Pocket</option></select></label></header>
+<div class="layout">
+  <section class="viewer" aria-label="Comparação 3D">
+    <div class="toolbar">
+      <div class="group" aria-label="Posição da eletrônica"><button type="button" data-layout="em-cima" aria-pressed="true">Em cima</button><button type="button" data-layout="ao-lado" aria-pressed="false">Ao lado</button></div>
+      <div class="group" aria-label="Vista"><button type="button" data-view="orbit" aria-pressed="true">Perspectiva</button><button type="button" data-view="top" aria-pressed="false">Topo</button><button type="button" data-view="front" aria-pressed="false">Frente</button></div>
+    </div>
+    <div id="stage"><div id="labels" aria-hidden="true"></div><p id="message" role="status">Carregando o modelo…</p></div>
+    <div class="viewport-footer"><span>Arraste para girar. Role para ampliar.</span><a id="download" download>Baixar GLB em corte</a></div>
+  </section>
+  <aside class="settings" aria-label="Controles do modelo">
+    <section><h2>Envelope da caixa</h2><div class="metric" id="dimensions"></div><p class="compare">Comprimento × largura × altura em mm</p><p class="compare" id="delta"></p></section>
+    <section><h2>Inspeção</h2><label class="line" for="explode">Separar eletrônica <output id="spread" for="explode"></output></label><input id="explode" type="range" min="0" max="65" value="32"><label class="field"><input type="checkbox" id="shell" checked> Mostrar carcaça em corte</label><label class="field"><input type="checkbox" id="tags"> Identificar componentes</label></section>
+    <section><h2>Configuração</h2><p id="description" class="compare"></p></section>
+  </aside>
+</div>
+</main>
+<!-- austral-runtime -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="./visor.js"></script>
+</body>
+</html>
