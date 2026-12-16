@@ -306,6 +306,9 @@ module combined_body() {
             wire_guides();
         }
 
+        for (y=[-8.3,8.3])
+            translate([5.98,battery_y+y,0.5]) cylinder(d=1.55,h=17.2,$fn=32);
+
         // Mesh thickness is 1.2 mm normal to each exposed outer surface.
         translate([0,0,1.2007]) thin_screen(7,167,-20,66.1,1.2,concat(
             [for (x=[8,46], y=[-13.5,13.5]) [x-3.3,x+3.3,y-1.8,y+1.8]],
