@@ -6,6 +6,6 @@
 - Quando encontrar um defeito, procure a mesma causa nas demais peças e variantes ativas. Corrija as ocorrências confirmadas.
 - Registre dimensões, consumo, tempo estimado, render e vista da bandeja. Diferencie validação em CAD, fatiamento e teste físico.
 
-- Identifique a revisão em alto relevo nas tampas dos conjuntos e com recorte passante na carcaça. Confira a leitura pelo lado externo e use pontes de estêncil para prender as ilhas dos caracteres.
+- Mantenha a revisão física na tampa, na carcaça e na peça inferior ou bandeja de cada conjunto. Use alto relevo na tampa, recorte passante com pontes de estêncil na carcaça e uma marca legível na peça inferior. A identificação nas peças menores é opcional. Confira as três peças maiores no CAD e nas prévias, inclusive quando o conjunto reutilizar uma peça ou incluir uma variante de TopOpt.
 
 - Na Compacta, use uma malha de triângulos pequenos, alternados e passantes nas laterais, na traseira e nos fundos. Use a malha das tampas como referência e preserve as interfaces. Compare massa e tempo com o mesmo perfil de fatiamento.

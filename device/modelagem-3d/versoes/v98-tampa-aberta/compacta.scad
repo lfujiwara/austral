@@ -84,7 +84,8 @@ module lid_base_98() {
             translate([0,0,20.94]) linear_extrude(roof_base-20.90)
                 offset(delta=-.08) projection(cut=true)
                     translate([0,0,-20.955]) cover_fittings();
-        translate([28.8,56.5,roof_base-.66]) linear_extrude(.72) number_98();
+        translate([29,3.6,roof_base-.66]) linear_extrude(.72)
+            mirror([0,1,0]) scale([.82,.53]) number_98();
     }
 }
 
@@ -98,7 +99,17 @@ module lid_98() {
     }
 }
 
+module marked_tray_98() {
+    difference() {
+        import("../v96-malha-fina/bandeja.stl",convexity=10);
+        // The mark sits in a solid band and reads from the underside.
+        translate([28.8,10.11,-.02]) linear_extrude(.66)
+            mirror([0,1,0]) scale([.66,.66]) number_98();
+    }
+}
+
 if (modo==0) patterned() body(5.32) stencil_98();
+if (modo==1) marked_tray_98();
 if (modo==2) lid_98();
 if (modo==3) translate([0,101,22.55]) rotate([180,0,0]) lid_98();
 if (modo==4) linear_extrude(1.6) footprint();
