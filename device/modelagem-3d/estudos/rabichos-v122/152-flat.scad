@@ -201,8 +201,6 @@ module lid() {
                             box(-3.3,3.3,0.45,1.0,24.0,25.35);
                         }
                     }
-            for (x = [6.1,167.4], y = [-12.55,12.55])
-                box(x-1.2,x+1.2,battery_y+y-1.0,battery_y+y+1.0,12.87,rim_z+0.15);
         }
         translate([87,case_center_y,lid_z-0.9])
             linear_extrude(1.0) version_stamp(10);
