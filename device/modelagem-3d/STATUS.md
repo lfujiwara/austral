@@ -7,3 +7,5 @@ As referências Pocket V151 e Flat V152 e o conjunto Compacta V122 foram integra
 Um rascunho em `estudos/rabichos-v122/` remove o recorte dos inserts e recoloca as tampinhas da família V122. A geometria final da sede, a passagem elétrica e o encaixe ainda não foram verificados. O STL isolado de uma tampinha foi gerado; a renderização do corpo foi interrompida antes da conclusão. Não usar o rascunho para impressão.
 
 A variante antes chamada Cartucho se chama Bulky. Cartucho de pilhas continua sendo o nome do componente.
+
+A comparação das sedes identificou que a saída elétrica da família V122 fica na extremidade oposta à saída modelada nas V151 e V152. O rascunho ainda não conecta as saídas aos fios existentes. A adaptação da sede, o trajeto completo dos condutores e a verificação de interferências seguem pendentes.
