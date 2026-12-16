@@ -2,16 +2,16 @@
 
 Base: [V115](../v115-topopt/README.md), commit `3d066ba`. A bandeja inferior usa as duas abas laterais herdadas da [V92](../v92-trava-inferior/README.md). Aperte as duas abas para soltar a bandeja. A carcaça recebe dois apoios transversais e quatro linguetas para uma placa de regulador de referência de 43 × 21 × 1,6 mm. O desenho conserva as linguetas de contato da [V73](../v73-compacta-cabos/README.md), deslocadas para os polos negativos traseiros. As aberturas inferiores e o padrão V115 permanecem. A marca V116 aparece na tampa e na parede externa.
 
-As peças externas medem 57,6 × 103,8 × 62 mm sem buchas. A carcaça, a placa traseira e a portinhola receberam alívios para os fios de referência. Os dois fios de entrada usam diâmetro externo de 1,8 mm, os fios de saída usam 1,2 mm e as pontes de referência usam 0,9 mm. Os trajetos ilustram os centros dos condutores e a posição aproximada dos terminais; não representam conectores nem terminais reais. A placa do ESP32, o regulador e as pilhas são gabaritos genéricos.
+As peças externas medem 57,6 × 103,8 × 62,8 mm sem buchas, incluindo o relevo superior. A carcaça, a placa traseira e a portinhola receberam alívios para os fios de referência. Os dois fios de entrada usam diâmetro externo de 1,8 mm, os fios de saída usam 1,2 mm e as pontes de referência usam 0,9 mm. Os trajetos ilustram os centros dos condutores e a posição aproximada dos terminais; não representam conectores nem terminais reais. A placa do ESP32, o regulador e as pilhas são gabaritos genéricos.
 
 ## Ligação de bancada
 
-As quatro AA ficam em série. Na placa traseira, as pontes unem 1+ a 2− e 3+ a 4−. Na dianteira, a ponte une 2+ a 3−. As duas saídas são 1− e 4+.
+As quatro AA ficam em série. Na portinhola dianteira há uma ponte em cada fileira. Na placa traseira, uma ponte une os dois contatos da coluna direita. As duas saídas ficam na placa traseira, à esquerda: o positivo na pilha inferior e o negativo na superior. Assim a portinhola não leva fios para fora dela. As posições são vistas da frente, pelo lado oposto ao USB.
 
 | Origem | Destino |
 | --- | --- |
-| 4+ do pack | IN+ do LM2596 |
-| 1− do pack | IN− do LM2596 |
+| Positivo do pack | IN+ do LM2596 |
+| Negativo do pack | IN− do LM2596 |
 | OUT+ do LM2596 | VIN ou 5V do ESP32 |
 | OUT− do LM2596 | GND do ESP32 |
 

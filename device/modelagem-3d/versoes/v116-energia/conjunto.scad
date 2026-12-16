@@ -25,12 +25,14 @@ module cell(x,z){translate([x,8.2,z])rotate([-90,0,0])cylinder(d=14.5,h=50.2);}
 module cells(){for(x=[20.2,36.1],z=[10.15,28.75])cell(x,z);}
 module line(a,b,d=1.2){v=b-a;translate(a)rotate([0,acos(v.z/norm(v)),atan2(v.y,v.x)])cylinder(d=d,h=norm(v));}
 module path(p,d=1.2){for(i=[0:len(p)-2])line(p[i],p[i+1],d);for(a=p)translate(a)sphere(d=d);}
+// Battery outputs are both on the rear plate; the front door carries only bridges.
+module lead_minus(f=1){path([[20.2,59.5,28.75],[17,64.8,28.75],[17,64.8,20],[17,64.8,-6],[27,83,-6],[27,83,4],[14,68.78,4],[14,68.78,20.2],[5,68.78,20.2],[5,94,20.2],[8,94,21]],1.8*f);}
+module lead_plus(f=1){path([[20.2,59.5,10.15],[23,62.5,10.15],[23,62.5,4],[23,62.5,-8],[30,84,-8],[30,84,4],[40,68.78,4],[40,68.78,20],[8,76,21]],1.8*f);}
 module pack_circuit(factor=1){
- path([[20.2,60,10.15],[20.2,62.7,10.15],[36.1,62.7,10.15],[36.1,60,10.15]],.9*factor);
- path([[20.2,60,28.75],[20.2,62.7,28.75],[36.1,62.7,28.75],[36.1,60,28.75]],.9*factor);
- path([[36.1,5.5,10.15],[43.5,5.5,10.15],[43.5,5.5,28.75],[36.1,5.5,28.75]],.9*factor);
- path([[20.2,5.5,10.15],[13,4,10.15],[5,4,10.15],[5,10,10.15],[4.8,30,4],[4.8,30,-6],[27,83,-6],[27,83,4],[14,68.78,4],[14,68.78,20.2],[5,68.78,20.2],[5,94,20.2],[8,94,21]],1.8*factor);
- path([[20.2,5.5,28.75],[12,4,28.75],[5,4,28.75],[5,10,25],[8,27.5,4],[8,27.5,-8],[30,84,-8],[30,84,4],[40,68.78,4],[40,68.78,20],[8,76,21]],1.8*factor);
+ path([[20.2,5.5,10.15],[36.1,5.5,10.15]],.9*factor);
+ path([[20.2,5.5,28.75],[36.1,5.5,28.75]],.9*factor);
+ path([[36.1,60,10.15],[43.5,62.7,10.15],[43.5,62.7,28.75],[36.1,60,28.75]],.9*factor);
+ lead_minus(factor);lead_plus(factor);
 }
 if(modo==0)shell();
 if(modo==1)holder();
@@ -67,8 +69,6 @@ module door_routed(){difference(){door_ref();pack_circuit(1.5);}}
 if(modo==26)door_routed();
 if(modo==27)intersection(){door_routed();pack_circuit();}
 if(modo==28)intersection(){door_routed();shell();}
-module lead_minus(){path([[20.2,5.5,10.15],[13,4,10.15],[5,4,10.15],[5,10,10.15],[4.8,30,4],[4.8,30,-6],[27,83,-6],[27,83,4],[14,68.78,4],[14,68.78,20.2],[5,68.78,20.2],[5,94,20.2],[8,94,21]],1.8);}
-module lead_plus(){path([[20.2,5.5,28.75],[12,4,28.75],[5,4,28.75],[5,10,25],[8,27.5,4],[8,27.5,-8],[30,84,-8],[30,84,4],[40,68.78,4],[40,68.78,20],[8,76,21]],1.8);}
 if(modo==29)intersection(){lead_minus();lead_plus();}
 
 module output_plus(){path([[49.5,76,24.5],[49.5,76,26.5],[44.66,69.2,26.5],[44.66,69.2,20],[44.66,70.9,19.1]],1.2);}
@@ -84,3 +84,4 @@ if(modo==37)intersection(){union(){output_plus();output_ground();}translate([2.2
 if(modo==38)intersection(){union(){output_plus();output_ground();}buck();}
 if(modo==39)intersection(){union(){output_plus();output_ground();}lid_ref();}
 if(modo==40)intersection(){union(){output_plus();output_ground();}for(y=[70.9,96.3],i=[0:14])translate([9.1+i*2.54,y,8])cube([.65,.65,11]);}
+if(modo==41)intersection(){plate_routed();cells();}
