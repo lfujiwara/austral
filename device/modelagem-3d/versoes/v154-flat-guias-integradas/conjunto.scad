@@ -78,6 +78,7 @@ module pilot_holes() {
 module side_tray() {
     translate([0, battery_y, 0]) difference() {
         union() {
+            outline(0, case_length, case_width, 0, 1.2);
             difference() {
                 outline(0, case_length, case_width, 0, 2.15);
                 box(9.2, 162.84, -19, 19, -0.1, 2.2);
@@ -306,7 +307,8 @@ module combined_body() {
     difference() {
         union() {
             main_body();
-            for (x=[35,140]) box(x-2.5,x+2.5,20.7,25.0,0,1.75);
+            box(2.8,171.2,-24.8,-20.8,0,1.75);
+            for (x=[1.8,170.8]) box(x,x+1.4,-21.2,21.2,0,1.75);
             separator();
             esp_posts();
             wire_guides();
@@ -326,7 +328,6 @@ module combined_body() {
             [[8,166,battery_y-1.2,battery_y+1.2]],
             [[3,171,15.5,24]],
             [for (x=[59.5,64.5]) [x-2.4,x+2.4,8.9,13.1]],
-            [for (x=[35,140]) [x-2.8,x+2.8,20.4,25.3]],
             [for (x=[24.55,48.55,75.25,99.25,125.95,149.95]) [x-3.2,x+3.2,25,66]],
             [[74,100,27,35],[93,105,27,64]]));
         translate([0,-26.6,0]) rotate([90,0,0]) translate([0,0,-2.11])
@@ -378,7 +379,6 @@ module main_body() {
             [[8,166,battery_y-1.2,battery_y+1.2]],
             [[3,171,15.5,24]],
             [for (x=[59.5,64.5]) [x-2.4,x+2.4,8.9,13.1]],
-            [for (x=[35,140]) [x-2.8,x+2.8,20.4,25.3]],
             [for (x=[24.55,48.55,75.25,99.25,125.95,149.95]) [x-3.2,x+3.2,25,66]],
             [[74,100,27,35],[93,105,27,64]]));
         // Keep the snap pockets and the sensor openings surrounded by material.
