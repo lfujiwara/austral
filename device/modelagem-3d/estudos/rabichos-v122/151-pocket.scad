@@ -88,6 +88,8 @@ module adapted_cartridge() {
             }
         }
         translate([171.8,0,0]) mirror([1,0,0]) contact_cuts(18.5);
+        for (y=[-8.3,8.3])
+            translate([5.98,y,9.5]) cylinder(d=1.55,h=9.1,$fn=32);
     }
 }
 
@@ -237,7 +239,8 @@ module contact_modules() {
 module lateral_wires() {
     for (lane = [-1,1])
         let(crossing_x = 13 + lane*2.1, inside_y = 15.8 + lane*2.4)
-            tube([[5.98,battery_y+lane*8.3,10],
+            tube([[5.98,battery_y+lane*8.3,1.28],
+                  [5.98,battery_y+lane*8.3,10],
                   [5.98,battery_y+lane*8.3,17.6],
                   [crossing_x,battery_y+lane*8.3-1.9,17.6],
                   [crossing_x,inside_y,17.6],
