@@ -102,7 +102,7 @@ function aim(resetZoom = true) {
 
   if (resetZoom) camera.zoom = 1;
   const direction = {
-    orbit: current.info.detail ? new THREE.Vector3(.26, -.82, 1.32) : new THREE.Vector3(1.01, .95, 1.27),
+    orbit: current.info.detail ? new THREE.Vector3(1.32, -.82, .49) : new THREE.Vector3(1.01, .95, 1.27),
     top: new THREE.Vector3(0, 1, .0001),
     front: new THREE.Vector3(1, .0001, 0)
   }[view];
