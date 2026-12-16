@@ -33,3 +33,22 @@ O fatiamento de 14 peças usa PLA, QIDI Q2, bico de 0,4 mm, suporte manual em á
 ![Mesa com as 14 peças](mesa.jpg)
 
 O acabamento, a limpeza e o encaixe físico aguardam teste.
+
+## Perfis com menor tempo
+
+A comparação repete o fatiamento das mesmas 14 peças. Os perfis uniformes mantêm o suporte orgânico manual e a primeira camada de 0,16 mm.
+
+| Camada | PLA estimado | Tempo total |
+| --- | ---: | ---: |
+| 0,16 mm | 86,68 g | 5 h 05 min 17 s |
+| 0,20 mm | 86,04 g | 4 h 24 min 33 s |
+| 0,24 mm | 86,65 g | 3 h 57 min 15 s |
+| 0,28 mm | 85,72 g | 3 h 43 min 35 s |
+| 0,32 mm | 83,92 g | 3 h 24 min 35 s |
+| Altura variável | 86,24 g | 4 h 15 min 21 s |
+
+A altura variável mantém 0,16 mm na faixa horizontal e sobe a 0,28 mm no restante das três peças. O QIDI Studio exigiu trocar os suportes orgânicos por normais manuais para aceitar a altura variável.
+
+Nos perfis de 0,24 e 0,28 mm, os centros dos 2.273 furos horizontais ficaram livres na projeção do G-code. O perfil de 0,24 mm é o ponto de partida para testar o acabamento. O de 0,28 mm economiza mais 13 min 40 s e tem menor resolução vertical. A suavidade impressa ainda precisa de teste físico.
+
+[Prévia da mesa a 0,24 mm](mesa-024.jpg) · [Prévia da mesa a 0,28 mm](mesa-028.jpg)
