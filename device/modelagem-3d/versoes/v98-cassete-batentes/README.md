@@ -9,3 +9,5 @@ O CAD conferiu as três malhas fechadas e o espaço para quatro corpos AA de Ø1
 A bandeja reúne base, tampa, duas pernas e os [dois gabaritos v12](../gabarito-duplo-aa-v12/README.md). O perfil da QIDI Q2 usa PLA, bico de 0,4 mm, camada de 0,24 mm, quatro paredes e 12% de preenchimento. Paredes externa e interna a 65 e 100 mm/s, sem suportes e sem brim. O G-code estima 23,91 g e 52 min 40 s. A mesma bandeja a 0,20 mm estima 23,25 g e 58 min 16 s. As seis peças e a integridade do G-code foram conferidas.
 
 [Conjunto montado](montado.jpg) · [Prévia da bandeja](bandeja.jpg) · [Bandeja editável](bandeja-editavel.3mf) · [Bandeja fatiada](cassete-v98-e-gabaritos-v12-pla-q2.gcode.3mf) · [OpenSCAD](cassete.scad) · [Base](base.stl) · [Tampa](tampa.stl) · [Perna](perna.stl)
+
+O [arquivo enviado à QIDI Q2](Cassete-v98-Gabaritos-v12-PLA-Branco-S4.gcode.3mf) seleciona o PLA branco no slot físico 4. A cópia lida da impressora corresponde ao SHA-256 do arquivo enviado. O G-code mantém bico a 220 °C, mesa a 60 °C e câmara desligada durante a impressão.
