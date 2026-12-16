@@ -1,0 +1,169 @@
+use <../v119-pocket-v121-compacta-contatos/conjunto.scad>
+use <../v122-pocket-triangulos/cartucho.scad>
+use <../v124-pocket-bandeja-6s/conjunto.scad>
+
+modo = 28; // Keep the imported parts in their Pocket modes.
+piece = modo % 20;
+$fn = 42;
+
+case_length = 174;
+case_width = 53;
+seam_gap = 0.4;
+battery_y = case_width + seam_gap;
+rim_z = 19.6;
+lid_z = 22.2;
+electronics_z = -21.6;
+wire_diameter = 1.35;
+wire_slot_x = [154, 165.5];
+
+module version_stamp(size = 5) {
+    scale(size / 5) {
+        translate([-6, 0]) stamp_stroke([[-1.38, 2.12], [0, -2.12], [1.38, 2.12]]);
+        translate([-2, 0]) {
+            stamp_stroke([[-0.92, 1.27], [0.05, 2.12], [0.05, -2.12]]);
+            stamp_stroke([[-0.78, -2.12], [0.91, -2.12]]);
+        }
+        translate([2, 0])
+            stamp_stroke([[-1.32, 1.67], [-0.8, 2.12], [0.8, 2.12], [1.32, 1.65],
+                          [1.32, 0.72], [-1.32, -1.53], [-1.32, -2.12], [1.32, -2.12]]);
+        translate([6, 0])
+            stamp_stroke([[-0.8, 0], [-1.2, 0.7], [-1.0, 1.9], [0, 2.12], [1.0, 1.9], [1.2, 0.7], [-0.8, 0], [-1.2, -0.7], [-1.0, -1.9], [0, -2.12], [1.0, -1.9], [1.2, -0.7], [-0.8, 0]]);
+    }
+}
+
+module rim(wall, bottom) {
+    difference() {
+        outline(0, case_length, case_width, bottom, rim_z);
+        outline(wall, case_length-wall, case_width-2*wall, bottom-0.1, rim_z+0.1, 1);
+    }
+}
+
+module seam_slot() {
+    box(wire_slot_x[0], wire_slot_x[1], 23.2, battery_y-23.2, 11.4, rim_z+0.1);
+}
+
+module pilot_holes() {
+    attachment_points([5.1, 168.9], 1.78, rim_z-6.3, rim_z+0.1);
+}
+
+module side_tray() {
+    translate([0, battery_y, 0]) difference() {
+        union() {
+            difference() {
+                outline(0, case_length, case_width, 0, 2.15);
+                box(9.2, 162.84, -19, 19, -0.1, 2.2);
+            }
+            tray_transform() lightened_cartridge();
+            rim(2.8, 1.85);
+            attachment_points([5.1, 168.9], 5.6, 1.85, rim_z);
+        }
+        module_socket(2.88, 8.68);
+        module_socket(163.12, 168.90);
+        translate([0, -battery_y, 0]) seam_slot();
+        for (x = [25, 65, 105, 145])
+            box(x-3.7, x+3.7, 23.5, 25.4, 14.9, 16.45);
+        for (window = [[17, 7], [61.9, 14], [112.6, 14], [156.5, 6]])
+            translate([window[0], 26.6, 4.55]) rotate([90, 0, 0])
+                linear_extrude(2.15) triangular_opening(window[1], 7.6);
+        for (x = [30, 56, 116, 144], side = [-1, 1]) scale([1, side, 1])
+            translate([x, 21, -0.12]) linear_extrude(2.42)
+                polygon([[-5.6, 0], [5.6, 0], [0, 3.7]]);
+        translate([87, -22.6, 0.48]) rotate([180, 0, 0])
+            linear_extrude(0.6) version_stamp(3.65);
+    }
+}
+
+module side_housing() {
+    difference() {
+        union() {
+            rim(3.1, 0);
+            translate([0, 0, electronics_z]) board_tray(false);
+            // Connect the shelf to the wall along both long edges.
+            for (side = [-1, 1]) scale([1, side, 1])
+                box(3.4, case_length-3.4, 23.0, 24.25, 0, 1.75);
+            attachment_points([5.1, 168.9], 6, 0, rim_z);
+        }
+        seam_slot();
+        for (x = [25, 65, 105, 145])
+            box(x-3.7, x+3.7, -25.4, -23.3, 14.9, 16.45);
+        intersection() {
+            for (x = [126, 148]) translate([x, 0, 32.2 + electronics_z])
+                rotate([90, 0, 0]) cylinder(d=10, h=54, center=true);
+            box(115, 159, -26.6, -23.8, 0, rim_z);
+        }
+        box(-0.1, 2.65, -5.8, 5.8, 28.1+electronics_z, 34.7+electronics_z);
+        translate([87, -23.75, 10.7]) rotate([90, 0, 0])
+            linear_extrude(3.1) version_stamp(5.3);
+    }
+}
+
+module lid() {
+    difference() {
+        union() {
+            difference() {
+                translate([0, battery_y/2, 0])
+                    outline(0, case_length, case_width+battery_y, rim_z, lid_z);
+                translate([87, battery_y/2, lid_z-0.55])
+                    linear_extrude(0.65) offset(r=1.4) square([20.2, 5.8], center=true);
+            }
+            translate([87, battery_y/2, lid_z-0.59])
+                linear_extrude(0.53) version_stamp(6.6);
+            for (x = [25, 65, 105, 145], side = [-1, 1])
+                translate([x, battery_y/2 + side*(side > 0 ? 49.5 : 49.28), 0]) scale([1,side,1]) {
+                    box(-6, 6, -0.7, 0.7, 14.4, rim_z+0.2);
+                    box(-3.5, 3.5, 0.5, 1.15, 15.1, 16.2);
+                }
+            // The four fingers keep the V123 contact modules in their sockets.
+            for (x = [6.1, 167.4], y = [-12.55, 12.55])
+                box(x-0.85, x+0.85, battery_y+y-0.72, battery_y+y+0.72, 12.87, rim_z+0.15);
+        }
+        for (x = [29:8:141], y = [-15:8:67])
+            if (!(x > 73 && x < 101 && y > 16 && y < 37))
+                translate([x, y, rim_z-0.1]) linear_extrude(lid_z-rim_z+0.2)
+                    polygon([[-2.3,-1.5],[2.3,-1.5],[0,2.3]]);
+    }
+}
+
+module lateral_wires() {
+    for (lane = [-1, 1])
+        let(crossing_x = 161 - lane*2.1, inside_y = 15.8 + lane*2.4)
+            tube([[165.82, battery_y+lane*8.3, 10.0],
+                  [165.82, battery_y+lane*8.3, 17.6],
+                  [crossing_x, battery_y+lane*8.3-1.9, 17.6],
+                  [crossing_x, 24, 17.6],
+                  [crossing_x-1, inside_y, 17.6],
+                  [116+lane*3, inside_y, 13.8],
+                  [108, 8.0+lane*2.5, 6.2]], wire_diameter);
+}
+
+module electronics() {
+    translate([0, 0, electronics_z]) {
+        esp();
+        regulator();
+        intersection() {
+            sensor_space();
+            box(115, 158, -27.4, 10, 24, 40);
+        }
+    }
+}
+
+module combined_body() {
+    union() {
+        side_tray();
+        side_housing();
+        box(3, 171, 26.3, 27.1, 0, 2.15);
+    }
+}
+
+if (piece == 0) combined_body();
+if (piece == 1) side_housing();
+if (piece == 2) lid();
+if (piece == 3) translate([0, battery_y, 0]) contact_modules();
+if (piece == 4) translate([0, battery_y, 0]) tray_transform() batteries();
+if (piece == 5) lateral_wires();
+if (piece == 6) electronics();
+if (piece == 7) translate([0, battery_y, lid_z]) rotate([180, 0, 0]) lid();
+if (piece == 8) {
+    combined_body();
+    lid();
+}
