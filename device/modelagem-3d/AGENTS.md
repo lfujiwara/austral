@@ -3,6 +3,7 @@
 - Leia o `STATUS.md` daqui e o do repositório local `case-termometro/`. Aplique a skill `modelagem-3d` quando disponível.
 - Use `./dev cad`, `./dev render` e `./dev slice` para exportar, renderizar e fatiar. Use os logs limitados. Use `case-termometro/` como referência para as revisões históricas.
 - A cada mudança de geometria, use um novo número de versão por variante, preserve as versões anteriores e faça commit da revisão no Git do Austral, em `device/modelagem-3d/versoes/`. Inclua a alteração editável e um arquivo geométrico da revisão.
+- Em cada revisão, registre no README a data e a hora em UTC da primeira publicação dos artefatos no remoto, com referência à branch e ao commit publicado. A reserva do número e a data do commit não comprovam a hora da publicação. Registre primeiro como publicação pendente; após o push, atualize o README com o horário observado da confirmação, identificado como tal, e publique essa atualização. Se o horário exato não for verificável, não apresente o horário de confirmação como exato. Não ordene revisões por número como se fossem ordem de publicação.
 - Quando encontrar um defeito, procure a mesma causa nas demais peças e variantes ativas. Corrija as ocorrências confirmadas.
 - Registre dimensões, consumo, tempo estimado, render e vista da bandeja. Diferencie validação em CAD, fatiamento e teste físico.
 
