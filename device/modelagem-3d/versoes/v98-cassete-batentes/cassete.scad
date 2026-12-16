@@ -64,14 +64,14 @@ module reinforced_ends(upper=false) {
     }
 }
 
-module shaft_profile(length) {
+module shaft_profile(length, head, neck) {
     polygon([
-        [-head_half,0], [head_half,0],
-        [neck_half,head_height], [shaft_half,head_height+2.5],
-        [shaft_half,length-head_height-2.5], [neck_half,length-head_height],
-        [head_half,length], [-head_half,length],
-        [-neck_half,length-head_height], [-shaft_half,length-head_height-2.5],
-        [-shaft_half,head_height+2.5], [-neck_half,head_height]
+        [-head,0], [head,0],
+        [neck,head_height], [shaft_half,head_height+2.5],
+        [shaft_half,length-head_height-2.5], [neck,length-head_height],
+        [head,length], [-head,length],
+        [-neck,length-head_height], [-shaft_half,length-head_height-2.5],
+        [-shaft_half,head_height+2.5], [-neck,head_height]
     ]);
 }
 
@@ -87,29 +87,31 @@ module rounded_relief() {
     }
 }
 
-module lead_in() {
-    slope = (neck_half-head_half)/head_height;
+module lead_in(head, neck) {
+    slope = (neck-head)/head_height;
     for (side=[-1,1])
         scale([side,1,1])
             multmatrix([[1,slope,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]])
                 translate([0,head_height+.4,0])
                     rotate([90,0,0]) linear_extrude(head_height+.5)
-                        polygon([[head_half-.60,-.1],[head_half+.4,-.1],
-                                 [head_half+.4,leg_depth+.1],[head_half-.60,leg_depth+.1],
-                                 [head_half+.04,leg_depth-.8],[head_half+.04,.8]]);
+                        polygon([[head-.60,-.1],[head+.4,-.1],
+                                 [head+.4,leg_depth+.1],[head-.60,leg_depth+.1],
+                                 [head+.04,leg_depth-.8],[head+.04,.8]]);
 }
 
-module leg(length=leg_length) {
+module leg(length=leg_length, fit_offset=0) {
+    head = head_half + fit_offset;
+    neck = neck_half + fit_offset;
     difference() {
-        linear_extrude(leg_depth) shaft_profile(length);
+        linear_extrude(leg_depth) shaft_profile(length, head, neck);
         both_tips(length) {
             rounded_relief();
-            lead_in();
+            lead_in(head, neck);
         }
     }
     both_tips(length)
         for (side=[-1,1])
-            translate([side*detent_x,detent_height,leg_depth/2])
+            translate([side*(detent_x+fit_offset),detent_height,leg_depth/2])
                 sphere(r=detent_radius,$fn=24);
 }
 
