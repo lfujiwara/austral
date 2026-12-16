@@ -1,6 +1,6 @@
 # Estado da modelagem 3D
 
-Estudo polygon maxxing da Flat: V157 reservada para círculos, V158 para triângulos e V159 para hexágonos. A referência de comparação é a V152, com fatiamento PETG de 97,56 g e 2 h 58 min 10 s. As três geometrias, a comparação na mesma bandeja, os visores interativos e o teste físico ainda estão pendentes. A V154 está em trabalho paralelo e não foi usada como referência concluída.
+Estudo polygon maxxing da Flat: V157 círculos, V158 triângulos e V159 hexágonos, derivados da V152. CAD exportado; corpos e tampas verificados como sólidos fechados e conectados. Visor interativo preliminar disponível em `versoes/polygon-visor/`; comparação PETG na mesma bandeja, montagem e teste físico pendentes. A V154 está em trabalho paralelo e não foi usada como referência concluída. A V152 foi estimada anteriormente em 97,56 g e 2 h 58 min 10 s, mas requer novo fatiamento sob as mesmas condições para comparação.
 
 Prioridade atual da caixa Austral. Desenvolver e testar o design Compacta.
 
