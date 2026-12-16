@@ -3,7 +3,7 @@ modo=0;
 $fn=32;
 w=57.6; l=168; wall=1.8;
 module tri2(){polygon([[0,1.9],[-1.65,-.95],[1.65,-.95]]);}
-module floor_grid(z,h){for(y=[9:7:160],x=[6:6:51])translate([x,y,z])rotate([0,0,(round(x/6)+round(y/7))%2*180])linear_extrude(h)tri2();}
+module floor_grid(z,h){for(y=[9:7:160],x=[6:6:51])if(!(y<20 && x>17 && x<40))translate([x,y,z])rotate([0,0,(round(x/6)+round(y/7))%2*180])linear_extrude(h)tri2();}
 module side_grid(x,h){for(y=[9:7:160],z=[5:6:45])if(!(y>53 && y<76 && z>20 && z<34))translate([x,y,z])rotate([0,90,0])rotate([0,0,(round(y/7)+round(z/6))%2*180])linear_extrude(h)tri2();}
 module lines(p){for(i=[0:len(p)-2])hull()for(j=[i,i+1])translate(p[j])circle(d=.65,$fn=12);}
 module stencil119(){lines([[-7,2],[-5,-2],[-3,2]]);for(x=[-1,2])translate([x,0])lines([[-.6,1],[0,2],[0,-2]]);translate([5,0]){lines([[1,0],[0,-2]]);lines([[-1,1.3],[-1,2],[1,2],[1,0],[-1,0]]);}}
@@ -25,7 +25,7 @@ module shell(){difference(){union(){
  for(x=[0,w],y=[38,100])translate([x,y,37])rotate([0,90,0])cylinder(d=4.4,h=6,center=true);
  translate([5,l-2.2,24])cube([10,3,5]);
  // Through stencil V119 on external wall.
- translate([-.1,64,27])rotate([90,0,90])linear_extrude(2.1)stencil119();
+ translate([-.1,64,27])rotate([90,0,90])linear_extrude(2.1)mirror([1,0,0])stencil119();
  }
  // Labels in relief adjacent to each cable exit.
  for(i=[0:3])let(x=i<2?0.1:w,y=i%2==0?38:100)translate([x,y,44])rotate([90,0,i<2?-90:90])linear_extrude(.7)digit(i+1);
