@@ -1,5 +1,7 @@
 # Estado da modelagem 3D
 
+Estudo polygon maxxing da Flat: V157 reservada para círculos, V158 para triângulos e V159 para hexágonos. A referência de comparação é a V152, com fatiamento PETG de 97,56 g e 2 h 58 min 10 s. As três geometrias, a comparação na mesma bandeja, os visores interativos e o teste físico ainda estão pendentes. A V154 está em trabalho paralelo e não foi usada como referência concluída.
+
 Prioridade atual da caixa Austral. Desenvolver e testar o design Compacta.
 
 O checkout do Austral em `~/github/austral` está na branch `anderson`. O repositório mecânico local `case-termometro/` preserva 27 commits da pasta pessoal até `ea5bceb`, incluindo as revisões v07 a v23. Ele tem histórico próprio e fica fora do Git público do Austral.
