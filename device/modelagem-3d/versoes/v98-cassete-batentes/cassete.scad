@@ -64,20 +64,20 @@ module reinforced_ends(upper=false) {
     }
 }
 
-module shaft_profile() {
+module shaft_profile(length) {
     polygon([
         [-head_half,0], [head_half,0],
         [neck_half,head_height], [shaft_half,head_height+2.5],
-        [shaft_half,leg_length-head_height-2.5], [neck_half,leg_length-head_height],
-        [head_half,leg_length], [-head_half,leg_length],
-        [-neck_half,leg_length-head_height], [-shaft_half,leg_length-head_height-2.5],
+        [shaft_half,length-head_height-2.5], [neck_half,length-head_height],
+        [head_half,length], [-head_half,length],
+        [-neck_half,length-head_height], [-shaft_half,length-head_height-2.5],
         [-shaft_half,head_height+2.5], [-neck_half,head_height]
     ]);
 }
 
-module both_tips() {
+module both_tips(length) {
     children();
-    translate([0,leg_length,0]) mirror([0,1,0]) children();
+    translate([0,length,0]) mirror([0,1,0]) children();
 }
 
 module rounded_relief() {
@@ -99,15 +99,15 @@ module lead_in() {
                                  [head_half+.04,leg_depth-.8],[head_half+.04,.8]]);
 }
 
-module leg() {
+module leg(length=leg_length) {
     difference() {
-        linear_extrude(leg_depth) shaft_profile();
-        both_tips() {
+        linear_extrude(leg_depth) shaft_profile(length);
+        both_tips(length) {
             rounded_relief();
             lead_in();
         }
     }
-    both_tips()
+    both_tips(length)
         for (side=[-1,1])
             translate([side*detent_x,detent_height,leg_depth/2])
                 sphere(r=detent_radius,$fn=24);
