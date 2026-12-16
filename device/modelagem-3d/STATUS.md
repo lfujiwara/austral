@@ -131,3 +131,5 @@ A [v107](versoes/v107-polaridade/reposicao.3mf) marca os dois polos de cada AA n
 A [v108](versoes/v108-rapida/README.md) mantém a geometria v107 e altera a bandeja e o perfil da Q2. Duas camas e duas presilhas em ABS, 0,28 mm, sem suporte. Estimativa de 19 min 44 s e 7,98 g ante 26 min 59 s e 7,68 g. G-code conferido nas oito marcas e nas oito garras. Verificar fios entre peças, acabamento, retenção e tempo na impressão real.
 
 [Orientação das presilhas v108](versoes/v108-rapida/README.md#orientação-das-presilhas). De costas, o par cai de 5 min 09 s para 3 min 24 s e o cartucho de 19 min 44 s para 18 min 56 s no QIDI Studio. De lado há regiões sem apoio. A principal continua em pé para favorecer a flexão. Resistência comparativa sem teste físico.
+
+A [v109](versoes/v109-camada/README.md) reduz o fundo nos painéis dos sinais e afina as divisórias. Com um perímetro, topo e fundo de duas camadas e presilhas em pé, a Q2 estima 18 min 21 s e 6,79 g de ABS a 0,28 mm. A simulação a 0,32 mm excede o máximo do perfil original e chega a 17 min 36 s. Oito marcas e passadas das garras conferidas no G-code. Legibilidade, resistência e retenção pendentes de teste físico.
