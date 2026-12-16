@@ -271,3 +271,7 @@ A [Pocket V133](versoes/v133-pocket-fluida/README.md) aproxima pilhas e eletrôn
 A [Pocket V132 em PETG](versoes/v132-pocket-integrada/README.md#bandeja-em-petg) foi fatiada com suportes normais em 3 h 40 min 04 s e 118,74 g estimados. O G-code enviado seleciona o slot físico 2. A impressão foi iniciada na Q2; conclusão e montagem física pendentes. A bandeja conjunta V131/V132 foi cancelada antes da extrusão.
 
 A [Pocket V135](versoes/v135-pocket-quatro-sondas/README.md) prevê quatro saídas de Ø10 mm em dois pares de centros a 39 mm e numera de 1 a 4 na tampa. O CAD confirmou corpo e tampa fechados e os trechos de referência dos quatro cabos livres do corpo e das pilhas. Envelope de 174 × 98,4 × 22,81 mm. QIDI Q2 em PLA a 0,28 mm estima 117,24 g e 3 h 48 min 37 s. Os termômetros reais, as conexões completas e a montagem física aguardam validação.
+
+A [Pocket V136](versoes/v136-pocket-encaixes/README.md) corrige os triângulos com película da V132, usa inserts com chaves distintas e saída junto ao ESP32, quatro saídas numeradas na tampa e linguetas com rebaixos para retirada. Adapta altura, guias e fixação da Flat V138. QIDI Q2 em PETG a 0,28 mm estima 138,84 g e 4 h 30 min 17 s. Furos reais do ESP32, chicote completo e montagem física pendentes.
+
+A [Flat V139](versoes/v139-flat-encaixes/README.md) aplica as mesmas correções à geometria estreita da V138, que também tinha película em triângulos laterais amostrados. QIDI Q2 em PETG a 0,28 mm estima 131,24 g e 4 h 12 min 51 s. Furos reais do ESP32, chicote completo e montagem física pendentes.
