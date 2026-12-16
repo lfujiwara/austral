@@ -18,4 +18,4 @@ A retirada da tampa foi amostrada em 11 posições entre 0 e 20 mm com flexão i
 
 QIDI Q2, PETG, bico de 0,4 mm. Bandeja principal: camada de 0,28 mm, três paredes, grade de 10%, suportes normais automáticos, paredes externa e interna a 100 e 160 mm/s e limite volumétrico de 15 mm³/s. A tampa está com o relevo voltado para baixo; o acabamento apoiado em suporte precisa de teste físico. Buchas: camada de 0,16 mm, quatro paredes, sem suporte, paredes externa e interna a 45 e 100 mm/s. As prévias mostram as peças posicionadas nas bandejas fatiadas, sem exibir os suportes.
 
-Publicação da revisão: pendente de confirmação na `main`.
+Primeira publicação dos artefatos: commit `33d1956e6feb08d5c6626e5b6acafc8d54d55a33`, branch `main`. Confirmação observada em 2026-12-16 23:44:26 UTC. O horário exato da publicação não foi medido.
