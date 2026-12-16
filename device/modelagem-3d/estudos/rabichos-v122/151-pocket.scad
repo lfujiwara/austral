@@ -73,6 +73,24 @@ module pilot_holes() {
     attachment_points([5.1, 168.9], 1.78, rim_z-6.3, rim_z+0.1);
 }
 
+// Restore the old contact seats and mirror them so the leads leave at the electronics end.
+module adapted_cartridge() {
+    difference() {
+        union() {
+            pocket_cartridge();
+            intersection() {
+                contact_cuts(18.5);
+                outline(3.15,170.85,39.1,3.35,18.5,1.3);
+                union() {
+                    box(3.15,8.5,-19.55,19.55,3.35,18.5);
+                    box(163.3,170.85,-19.55,19.55,3.35,18.5);
+                }
+            }
+        }
+        translate([171.8,0,0]) mirror([1,0,0]) contact_cuts(18.5);
+    }
+}
+
 module side_tray() {
     translate([0, battery_y, 0]) difference() {
         union() {
@@ -80,7 +98,7 @@ module side_tray() {
                 outline(0, case_length, case_width, 0, 2.15);
                 box(9.2, 162.84, -19, 19, -0.1, 2.2);
             }
-            tray_transform() pocket_cartridge();
+            tray_transform() adapted_cartridge();
             rim(2.0, 1.85);
         }
         translate([0, -battery_y, 0]) seam_slot();
@@ -379,6 +397,8 @@ if (piece == 5) lateral_wires();
 if (piece == 6) electronics();
 if (piece == 7) translate([0, battery_y, lid_z]) rotate([180, 0, 0]) lid();
 if (piece == 9) probe_cables();
+if (piece == 12) adapted_cartridge();
+if (piece == 13) translate([171.8,0,0]) mirror([1,0,0]) contacts();
 if (piece == 10) keeper(false);
 if (piece == 11) keeper(true);
 if (piece == 8) {
