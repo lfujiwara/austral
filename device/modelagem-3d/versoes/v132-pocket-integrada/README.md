@@ -16,3 +16,9 @@ O CAD confirmou o corpo e a tampa como sólidos fechados. A tampa, os fios e a e
 - [Números dos termômetros](numeros.jpg)
 - [Fundo](inferior.jpg)
 - [Bandeja fatiada](bandeja-q2-pla.3mf) e [prévia da mesa](mesa-q2.jpg)
+
+## Bandeja em PETG
+
+O QIDI Studio comparou a mesma disposição com suportes orgânicos e normais. Os suportes orgânicos estimam 3 h 52 min 05 s e 123,14 g. Os suportes normais estimam 3 h 40 min 04 s e 118,74 g. O segundo fatiamento mantém as peças e usa camada de 0,28 mm, bico de 0,4 mm e PETG.
+
+O [3MF fatiado](bandeja-q2-petg.3mf) contém a bandeja com suportes normais. O [G-code enviado à Q2](Austral-V132-PETG-S2.gcode) acrescenta a seleção do slot físico 2. Usa bico a 250 °C e mesa a 80 °C. A conclusão da impressão e os encaixes físicos ainda não foram verificados.
