@@ -8,7 +8,7 @@ Revisão da Pocket V151 com sedes e tampinhas de rabicho da família V122, adapt
 
 As quatro malhas são fechadas e cada peça tem um componente. O CAD não encontrou interseção volumétrica entre carcaça e tampa assentada, tampinhas assentadas, seis pilhas de referência com garras flexionadas, fios e contatos de referência ou eletrônica de referência. O corpo da bucha sem nervuras e o gabarito de cabo de Ø3,5 mm não apresentaram interseção no encaixe; as nervuras de pressão foram excluídas dessa comparação. A retirada da tampa foi amostrada em 11 posições entre 0 e 20 mm com flexão imposta de 0,75 mm. A tampinha de saída foi amostrada a cada 0,5 mm por 10 mm com linguetas flexionadas. Isso não mede força nem comprova montagem física.
 
-A posição real do ESP32, os conectores, o percurso completo das sondas até a eletrônica, o encaixe e a retenção física das travas e buchas continuam pendentes. Os números da revisão foram conferidos na fonte, no STL e na vista externa. As quatro saídas ficam na parede; a tampa tem os números correspondentes.
+A posição real do ESP32, os conectores, o percurso completo das sondas até a eletrônica, o encaixe e a retenção física das travas e buchas continuam pendentes. Os números da revisão foram conferidos na fonte, no STL e na vista externa. A marca da tampa ficou rebaixada e não atende à exigência de alto-relevo. As quatro saídas ficam na parede; a tampa tem os números correspondentes.
 
 ## Fatiamento
 
