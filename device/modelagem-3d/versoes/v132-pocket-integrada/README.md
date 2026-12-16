@@ -1,5 +1,7 @@
 # Pocket V132
 
+A V132 tem somente duas saídas de sonda. Ela não atende ao requisito de quatro termômetros. Os caminhos completos até o ESP32 não foram modelados.
+
 A bandeja 6S e a eletrônica compartilham um corpo impresso, com a maior parte da divisória central aberta. Uma nervura baixa e as extremidades mantêm a união. A tampa única usa oito linguetas de encaixe. A malha de triângulos pequenos e passantes cobre as superfícies disponíveis.
 
 As duas saídas circulares de Ø10 mm para os termômetros recebem os números 1 e 2 em relevo na face externa. As guias dos fios passam entre as pilhas e a eletrônica. As paredes foram aliviadas junto à placa e às sondas para acomodar os componentes de referência.
