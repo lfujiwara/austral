@@ -237,7 +237,9 @@ module lateral_wires() {
          [cable_x,guide_y,level],
          [cable_x,guide_y,6.0],
          [cable_x,guide_y-3,5.0],
-         [cable_x,guide_y-3,2.8],
+         [cable_x,guide_y-3,3.1],
+         [cable_x,19.2,3.1],
+         [cable_x,18.0,2.8],
          [cable_x,11,2.8],
          [cable_x,8,2.8]],wire_diameter);
 }
@@ -322,7 +324,7 @@ module combined_body() {
             [for (x=[36.55,87.25,137.95], side=[-1,1]) [x-7,x+7,battery_y+side*16.5-3.3,battery_y+side*16.5+3.3]],
             [for (side=[-1,1]) [8,166,battery_y+side*18.7-1.4,battery_y+side*18.7+1.4]],
             [[8,166,battery_y-1.2,battery_y+1.2]],
-            [[3,171,23,30]],
+            [[3,171,20,30]],
             [for (x=[59.5,64.5]) [x-2.4,x+2.4,8.9,13.1]],
             [for (x=[35,140]) [x-2.8,x+2.8,20.4,25.3]],
             [for (x=[24.55,48.55,75.25,99.25,125.95,149.95]) [x-3.2,x+3.2,33,74]],
@@ -349,7 +351,7 @@ module main_body() {
             integrated_tray();
             side_housing();
             box(3, 171, 26.3, 27.1, 0, 2.15);
-            box(3, 171, 23, 30, 0, 2.15);
+            box(3, 171, 20, 30, 0, 2.15);
             for (x = [0,171.5]) box(x,x+2.5,24.0,29.4,0,rim_z);
         }
         // Open the central wall while keeping low structural ribs and end connections.
@@ -374,7 +376,7 @@ module main_body() {
             [for (x=[36.55,87.25,137.95], side=[-1,1]) [x-7,x+7,battery_y+side*16.5-3.3,battery_y+side*16.5+3.3]],
             [for (side=[-1,1]) [8,166,battery_y+side*18.7-1.4,battery_y+side*18.7+1.4]],
             [[8,166,battery_y-1.2,battery_y+1.2]],
-            [[3,171,23,30]],
+            [[3,171,20,30]],
             [for (x=[59.5,64.5]) [x-2.4,x+2.4,8.9,13.1]],
             [for (x=[35,140]) [x-2.8,x+2.8,20.4,25.3]],
             [for (x=[24.55,48.55,75.25,99.25,125.95,149.95]) [x-3.2,x+3.2,33,74]],
