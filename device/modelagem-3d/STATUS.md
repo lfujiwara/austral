@@ -169,3 +169,6 @@ A [v128](versoes/v128-trava-gaveta/README.md) acrescenta dois ganchos laterais n
 A [v129 Comprida](versoes/v129-comprida/README.md) acrescenta 50 mm à área de eletrônica da v128. A gaveta e as travas mantêm posição. O CAD conferiu envelopes e curso com abertura imposta. Um 3MF contém as dez peças em duas bandejas Q2. PETG a 0,28 mm com suportes, 3 h 36 min 24 s e 143,04 g estimados. Roteamento físico dos fios, encaixes e pressão de contato aguardam teste.
 
 A [v130](versoes/v130-malha-integral/README.md) estende os triângulos passantes às laterais superiores da eletrônica, ao fundo livre e à prateleira da v129. Carcaça conectada e percurso do cartucho conferidos no CAD. Um 3MF contém as dez peças em duas bandejas. PETG, 0,28 mm, com suportes, 3 h 46 min 42 s e 140,83 g estimados. Resistência da malha e roteamento físico aguardam ensaio.
+
+
+A Pocket v134 está reservada e em estudo. A base v132 mantém as seis AA em berços fixos, portanto não satisfaz a troca rápida solicitada. A proposta em andamento identifica as sondas, prevê buchas e elimina interferência nominal em seis pilhas, mas a integração do cartucho removível e da base joint ainda não foi feita. Não há bandeja final aprovada.
