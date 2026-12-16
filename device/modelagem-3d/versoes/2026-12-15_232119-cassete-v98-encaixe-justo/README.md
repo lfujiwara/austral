@@ -15,3 +15,5 @@ As pernas vão deitadas nos dois arquivos, com espessura de 5,10 mm na vertical.
 O perfil com três paredes estimou 47 min 36 s na bandeja completa e reduziu a extrusão nas pernas. O perfil entregue conserva as quatro paredes. A conferência das trajetórias na camada superior dos gabaritos encontrou extrusão entre as quatro voltas. Os dois arquivos foram salvos na QIDI e conferidos por SHA-256. A partida segue pendente.
 
 [Prévia só das pernas](somente-pernas.jpg) · [3MF só das pernas](Pernas-v98-ABCD-Somente-PLA-S4.gcode.3mf) · [3MF rápido com gabaritos](Pernas-v98-ABCD-Gabaritos-v18-PLA-Rapido-S4.gcode.3mf)
+
+A QIDI aceitou a partida da bandeja das oito pernas em PLA branco no slot 4. A conclusão e o encaixe físico aguardam verificação.
