@@ -4,6 +4,10 @@
 
 Encaixe as camas costas com costas usando as duas presilhas. Coloque as pilhas pelos aros fechados e pressione a tampa até os dois ganchos engatarem. Para retirar a tampa, pressione as duas linguetas das extremidades para dentro e puxe. As camas v123 têm os alojamentos das travas. O conjunto usa as presilhas anteriores e a [mesma base joint](../v115-cartucho-6aa/base.stl). A troca rápida retira o cartucho inteiro da base com a tampa fechada.
 
+![Presilhas de união das camas abertas e encaixadas](uniao-das-camas.png)
+
+São duas [presilhas idênticas](presilha.stl) de 9,2 mm. Com as camas vazias e alinhadas costas com costas, pressione uma presilha em cada lateral até pegar nas duas camas.
+
 ![Entradas laterais dos rabichos preservadas](boca.png)
 
 A tampa leva os rabichos com entrada lateral da [v122](../v122-rabichos-laterais/README.md). As seis AA entram axialmente pelos aros fechados. A ligação 6S se completa pelas duas pontes da base. Para o ensaio, monte as camas e confirme que os dois ganchos engataram antes de carregar o cartucho.
