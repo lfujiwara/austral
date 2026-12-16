@@ -20,3 +20,9 @@ A mesa de 14 peças usa o perfil de PLA da v104 na QIDI Q2 com bico de 0,4 mm, p
 | v105 | 85,86 g | 3 h 55 min 27 s |
 
 ![Mesa com as 14 peças](mesa.jpg)
+
+## Perfil de 0,28 mm
+
+O perfil de 0,28 mm usa primeira camada de 0,16 mm e mantém as mesmas 14 peças, posições e suportes. O QIDI Studio estima **84,48 g de PLA e 3 h 39 min 06 s**, uma economia de 16 min 21 s frente ao perfil de 0,24 mm da v105.
+
+O G-code deixou livres os centros dos 2.273 furos horizontais. Na primeira camada, houve extrusão nos 1.061 pontos amostrados entre os furos. O acabamento das curvas e a resistência aguardam teste físico. [Prévia da mesa a 0,28 mm](mesa-028.jpg)
