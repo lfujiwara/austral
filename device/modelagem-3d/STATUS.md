@@ -115,3 +115,5 @@ A [Compacta v98](versoes/v98-tampa-aberta/README.md) usa uma grelha aberta de 1,
 A Compacta v98 traz V98 na carcaça, em alto relevo na face interna da tampa e em rebaixo na face inferior da bandeja. A variante integrada do TopOpt usa a mesma marca na tampa. A bandeja marcada conserva o envelope de 57,6 × 101 × 18,15 mm, incluindo ganchos ocultos. O 3MF atualizado tem 14 peças e estima 78,69 g e 2 h 58 min 55 s em PLA na Q2. CAD, G-code e prévias conferidos.
 
 A [Compacta v99](versoes/v99-cantos/README.md) parte da v98 em `e55f9ac`. Os triângulos da carcaça e da bandeja têm raio de 0,65 mm, inclusive os dois recortes altos da lateral direita. O CAD confirmou três sólidos fechados e encaixes sem interseção na posição montada. As 14 peças em PLA na Q2 a 0,32 mm estimam 79,44 g e 2 h 59 min 58 s. Montagem física e limpeza pendentes.
+
+A [Compacta v100](versoes/v100-triangulos/README.md) reduz em 30% a largura e a altura dos triângulos da v99 em `1f3a75c`. Mantém o passo e usa raio de 0,455 mm. Seções dos STL e encaixes montados conferidos no CAD. As 14 peças em PLA na Q2 a 0,32 mm estimam 81,56 g e 3 h 01 min 21 s. Montagem física e limpeza pendentes.
