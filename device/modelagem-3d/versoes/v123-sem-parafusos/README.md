@@ -1,6 +1,6 @@
 # v123 | Cartucho 6S todo por encaixe
 
-![Tampa com duas travas de pressão](travas.png)
+![Montagem completa, aberta e encaixada](montagem-completa.png)
 
 Encaixe as camas costas com costas usando as duas presilhas. Coloque as pilhas pelos aros fechados e pressione a tampa até os dois ganchos engatarem. Para retirar a tampa, pressione as duas linguetas das extremidades para dentro e puxe. As camas v123 têm os alojamentos das travas. O conjunto usa as presilhas anteriores e a [mesma base joint](../v115-cartucho-6aa/base.stl). A troca rápida retira o cartucho inteiro da base com a tampa fechada.
 
