@@ -1,5 +1,7 @@
 # Pernas v98 com encaixe mais justo
 
+**Reprovado em bancada.** Sob tração, a ponta fendida se fecha e o poste sai na vertical. Os quatro comprimentos usam essa ponta. A [v101](../v101-cassete-trava-t/README.md) requer base e tampa próprias.
+
 Cada ponta ganhou 0,10 mm por lado no rabo de andorinha e no ressalto de retenção. A seção nominal mais larga passou de 8,18 para 8,38 mm. Os quatro pares mantêm 49,04, 47,04, 45,04 e 43,04 mm. As pernas usam a base e a tampa já impressas da v98.
 
 O CAD verificou as quatro malhas, o curso de inserção com flexão prescrita, o assentamento e o bloqueio pelos batentes nas duas pontas. A força de montagem e a retenção precisam de teste físico. Para os dois gabaritos v18, o fatiamento rápido conserva as trajetórias entre as voltas nos pontos amostrados.
@@ -16,4 +18,4 @@ O perfil com três paredes estimou 47 min 36 s na bandeja completa e reduziu a e
 
 [Prévia só das pernas](somente-pernas.jpg) · [3MF só das pernas](Pernas-v98-ABCD-Somente-PLA-S4.gcode.3mf) · [3MF rápido com gabaritos](Pernas-v98-ABCD-Gabaritos-v18-PLA-Rapido-S4.gcode.3mf)
 
-A QIDI aceitou a partida da bandeja das oito pernas em PLA branco no slot 4. A conclusão e o encaixe físico aguardam verificação.
+A QIDI aceitou a partida da bandeja das oito pernas em PLA branco no slot 4. O teste físico revelou perda de retenção vertical.
