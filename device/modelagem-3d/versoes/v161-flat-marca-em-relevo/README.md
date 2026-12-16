@@ -16,4 +16,4 @@ O alto-relevo da tampa mede 0,6 mm no STL. A revisão foi conferida no CAD, no S
 
 QIDI Q2, PETG, bico de 0,4 mm. Bandeja principal: camada de 0,28 mm, três paredes, grade de 10%, suportes normais automáticos, paredes externa e interna a 100 e 160 mm/s e limite volumétrico de 15 mm³/s. A tampa está com o relevo voltado para baixo; o acabamento apoiado em suporte precisa de teste físico. A alternativa com a tampa voltada para cima estimou 146,17 g e 6 h 35 min 59 s na mesma bandeja. Buchas: camada de 0,16 mm, quatro paredes, sem suporte, paredes externa e interna a 45 e 100 mm/s. As prévias mostram as peças posicionadas nas bandejas fatiadas, sem exibir os suportes.
 
-Publicação da revisão: pendente de confirmação na `main`.
+Primeira publicação dos artefatos: commit `80d791b0b4a63bb3f3e82fe3737e08548c4def94`, branch `main`. Confirmação observada em 2026-12-16 23:15:00 UTC. O horário exato da publicação não foi medido.
