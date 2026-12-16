@@ -1,0 +1,7 @@
+# Compacta v118 com apoios curtos para as pilhas
+
+O estudo parte da [v117](../v117-regioes-interligadas/README.md) em `a2507b0` e da prova da guia integrada em `97d3e5c`. Retira a armação contínua da guia. Dois berços transversais para as pilhas superiores e apoios curtos para as inferiores ficam presos à carcaça. O [SCAD](compacta.scad) exporta a carcaça no modo 0 usando os [apoios derivados da guia original](apoios-aa.stl). A carcaça mede 57,6 × 101 × 40 mm.
+
+O piso no centro do compartimento AA é fechado. Duas fendas dianteiras de 12,2 × 2,4 mm e duas traseiras de 4,1 × 2,8 mm passam para a bandeja. As traseiras ficam ao lado da placa de contatos. As oito fendas sob o ESP32 e as 24 do fundo da bandeja foram mantidas. A amostragem da montagem em CAD confirmou a comunicação pela bandeja pela frente e pela traseira, testadas separadamente. O CAD confirmou um sólido fechado, o canal inferior livre para o gabarito de Ø2 mm e ausência de novos contatos com as pilhas, os cabos de referência, a placa e a portinhola.
+
+Na QIDI Q2, a mesa de 13 peças com oito meias-buchas avulsas estimou 2 h 15 min 37 s e 73,15 g em PLA, com bico de 0,4 mm, camada de 0,28 mm e vazão de 20 mm³/s. São 11 min 33 s a menos que a guia integrada inteira no mesmo perfil. O fatiamento terminou sem avisos. O G-code deixou livres os centros das 36 fendas. Testes físicos de retenção, montagem dos rabichos e ventilação pendentes. Render e 3MF locais em `outputs/estudo-impressoes-rapidas/apoios-sem-guia/`.
