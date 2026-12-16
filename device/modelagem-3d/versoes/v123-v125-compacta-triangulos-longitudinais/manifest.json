@@ -1,0 +1,29 @@
+{
+  "123": {
+    "title": "Trama fina",
+    "desc": "Triângulos pequenos e arredondados em duas faixas.",
+    "mass": 114.12,
+    "seconds": 11710,
+    "warnings": [
+      "bed_temperature_too_high_than_filament"
+    ]
+  },
+  "124": {
+    "title": "Três painéis",
+    "desc": "Triângulos maiores separados por faixas sólidas.",
+    "mass": 107.89,
+    "seconds": 11428,
+    "warnings": [
+      "bed_temperature_too_high_than_filament"
+    ]
+  },
+  "125": {
+    "title": "Rosetas triangulares",
+    "desc": "Seis triângulos em volta de cada centro hexagonal.",
+    "mass": 114.8,
+    "seconds": 11986,
+    "warnings": [
+      "bed_temperature_too_high_than_filament"
+    ]
+  }
+}

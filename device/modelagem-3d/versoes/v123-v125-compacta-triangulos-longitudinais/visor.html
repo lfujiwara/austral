@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austral · Compacta triangular longitudinal</title>
+<style>
+:root{color-scheme:light;--ink:#183138;--line:#cbdadd;--base:#eef3f3;--accent:#196564}
+*{box-sizing:border-box}body{margin:0;background:var(--base);font:15px system-ui,sans-serif;color:var(--ink)}main{max-width:1280px;margin:auto;padding:clamp(14px,3vw,35px)}small{color:var(--accent);text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:.07em}header{padding-bottom:18px}h1{font-size:clamp(27px,4vw,45px);letter-spacing:-.055em;margin:3px 0 0;line-height:1.04}p{margin:0}section{border:1px solid var(--line);background:white;overflow:hidden;border-radius:12px}.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}.variants,.angles,.downloads{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;border:1px solid var(--line);padding:8px 10px;background:white;color:var(--ink);border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#dcece9;color:#114e50;border-color:#99b8b5}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent);font-weight:650}#scene{height:clamp(360px,65vh,680px);border-block:1px solid var(--line);position:relative}canvas{display:block;width:100%;height:100%;touch-action:none}#state{position:absolute;inset:0;display:grid;place-content:center;background:#e7edef}#state[hidden]{display:none}#detail{font-weight:600}#stats{font:13px ui-monospace,monospace;color:#49646c;padding-top:3px}.downloads a{padding:5px 8px}@media(max-width:770px){footer,.bar{align-items:flex-start;flex-direction:column}.downloads a{padding-left:0}#scene{height:52vh}}
+</style>
+</head>
+<body>
+<main>
+<header><small>Austral</small><h1>Compacta triangular de seis pilhas</h1></header>
+<section aria-label="Alternativas da Compacta">
+<div class="bar">
+<div class="variants" aria-label="Alternativas">
+<button type="button" data-variant="123" aria-pressed="true">Trama fina</button>
+<button type="button" data-variant="124" aria-pressed="false">Três painéis</button>
+<button type="button" data-variant="125" aria-pressed="false">Rosetas</button>
+</div>
+<div class="angles" aria-label="Vistas">
+<button type="button" data-view="orbit" aria-pressed="true">Perspectiva</button>
+<button type="button" data-view="top" aria-pressed="false">Topo</button>
+<button type="button" data-view="side" aria-pressed="false">Lateral</button>
+</div>
+</div>
+<div id="scene"><p id="state" role="status">Carregando STLs…</p></div>
+<footer>
+<div><p id="detail"></p><p id="stats"></p></div>
+<div class="downloads" aria-label="Baixar as peças de cada alternativa">
+<a id="corpo" download>STL do corpo</a>
+<a id="tampa-eletronica" download>STL da tampa</a>
+<a id="tampa-pilhas" download>STL da base</a>
+</div>
+</footer>
+</section>
+</main>
+<!-- austral-runtime -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="./visor.js"></script>
+</body>
+</html>
