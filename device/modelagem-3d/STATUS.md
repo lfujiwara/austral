@@ -19,3 +19,5 @@ Na sede experimental, o gabarito dos dois fios de Ø1,35 mm intersectava 1,267 m
 O estudo removeu os três recortes de chave dos inserts antigos, que atingiam a região das travas da sede. As verificações no corpo completo precisam ser refeitas após essa alteração.
 
 O gabarito dos fios também intersectava a tampinha. Foram abertos dois canais de Ø1,55 mm na tampinha experimental; a comparação localizada com fios de Ø1,35 mm ficou vazia. Resistência e retenção da peça modificada ainda não foram verificadas.
+
+As fontes das bases V151 e V152 passam duas áreas de proteção da trama como listas planas, causando avisos de parâmetros indefinidos no OpenSCAD. Os rascunhos das duas variantes foram corrigidos para agrupar cada área. As bases já publicadas foram preservadas. A geometria e as verificações completas devem ser refeitas sem esses avisos.
