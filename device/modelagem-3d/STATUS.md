@@ -15,3 +15,5 @@ O estudo foi alterado para inverter as sedes dos contatos. A renderização e a 
 O OpenSCAD gerou o berço experimental invertido e uma tampinha isolada. As malhas amostradas não têm arestas abertas; dimensões externas do berço 167,7 × 39,1 × 15,15 mm e da tampinha 3,45 × 30,08 × 8,07 mm. Isso não valida encaixe nem fiação. A comparação de interseção entre contatos e berço está pendente.
 
 Na sede experimental, o gabarito dos dois fios de Ø1,35 mm intersectava 1,267 mm³ do berço. Os canais foram ampliados para Ø1,55 mm e a interseção local ficou vazia no CAD. A interseção da tampinha assentada com o berço também ficou vazia. Isso não valida o restante do trajeto, a inserção nem a retenção física. A verificação dos fios nos corpos completos segue pendente.
+
+O estudo removeu os três recortes de chave dos inserts antigos, que atingiam a região das travas da sede. As verificações no corpo completo precisam ser refeitas após essa alteração.
