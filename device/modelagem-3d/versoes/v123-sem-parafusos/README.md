@@ -16,9 +16,6 @@ O CAD verificou o bloqueio da retirada reta e a saída com flexão imposta de 1,
 
 ![Bandeja com as seis peças](kit-tray.png)
 
-| Bandeja | PETG estimado | Tempo estimado |
-|---|---:|---:|
-| [Cartucho com tampa e presilhas](cartucho-q2-petg.3mf) | 14,58 g | 31 min 58 s |
-| [Kit completo com base joint](kit-q2-petg.3mf) | 23,12 g | 48 min 02 s |
+O [3MF completo](kit-q2-petg.3mf) reúne seis objetos nomeados. A bandeja tem duas camas, duas presilhas, uma tampa e uma base joint. O fatiador estima 48 min 02 s e 23,12 g de PETG com todas as peças.
 
 Cartucho montado de 33,10 × 57,30 × 60,30 mm. QIDI Q2, PETG, bico de 0,4 mm, camada de 0,28 mm, dois perímetros e sem suportes. O fatiamento preservou os doze sinais de polaridade.

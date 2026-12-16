@@ -1,5 +1,7 @@
 # Estado da modelagem 3D
 
+Entregue um único 3MF com todas as peças essenciais de cada revisão. Anderson escolhe quais objetos imprimir.
+
 Prioridade atual da caixa Austral. Desenvolver e testar o design Compacta.
 
 O checkout do Austral em `~/github/austral` está na branch `anderson`. O repositório mecânico local `case-termometro/` preserva 27 commits da pasta pessoal até `ea5bceb`, incluindo as revisões v07 a v23. Ele tem histórico próprio e fica fora do Git público do Austral.
@@ -152,4 +154,4 @@ A [v121](versoes/v121-aros-fechados/README.md) usa dois aros fechados de 360° p
 
 A [v122](versoes/v122-rabichos-laterais/README.md) abre as duas bordas da tampa v121 para inserir os rabichos lateralmente nas canaletas. Calibre virtual de 1,25 mm e encaixes CAD conferidos. Camas com aros fechados, presilhas e base joint permanecem compatíveis. Tampa isolada em PETG a 0,28 mm sem suporte estima 6 min 40 s e 2,80 g. Montagem física e retenção dos rabichos aguardam ensaio.
 
-A [v123](versoes/v123-sem-parafusos/README.md) elimina os M2 com duas travas flexíveis na tampa e novos alojamentos nas camas. Presilhas, aros fechados, entradas laterais dos rabichos e base joint preservados. CAD conferiu bloqueio e liberação com flexão imposta de 1,3 mm. Q2 PETG 0,28 mm sem suportes. Cartucho em 31 min 58 s e 14,58 g estimados. Encaixe por mão e fadiga das linguetas aguardam ensaio.
+A [v123](versoes/v123-sem-parafusos/README.md) elimina os M2 com duas travas flexíveis na tampa e novos alojamentos nas camas. Presilhas, aros fechados, entradas laterais dos rabichos e base joint preservados. CAD conferiu bloqueio e liberação com flexão imposta de 1,3 mm. Q2 PETG 0,28 mm sem suportes. Bandeja única com seis objetos nomeados, 48 min 02 s e 23,12 g estimados. Encaixe por mão e fadiga das linguetas aguardam ensaio.
