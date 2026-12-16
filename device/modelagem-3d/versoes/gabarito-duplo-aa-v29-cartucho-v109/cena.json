@@ -1,0 +1,174 @@
+{
+  "resolution": [
+    1100,
+    760
+  ],
+  "samples": 20,
+  "floor_color": "#e5ebef",
+  "parts": [
+    {
+      "name": "AC",
+      "file": "gabarito-ac.stl",
+      "color": "#4b7779"
+    },
+    {
+      "name": "DB",
+      "file": "gabarito-db.stl",
+      "color": "#5a7c8d",
+      "position": [
+        0,
+        21,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "position": [
+        -35,
+        -22,
+        55
+      ],
+      "target": [
+        0,
+        12,
+        0
+      ],
+      "power": 19000,
+      "size": 25
+    },
+    {
+      "position": [
+        22,
+        48,
+        35
+      ],
+      "target": [
+        0,
+        12,
+        0
+      ],
+      "power": 12000,
+      "size": 28
+    }
+  ],
+  "views": [
+    {
+      "name": "gabaritos",
+      "position": [
+        17,
+        -45,
+        108
+      ],
+      "target": [
+        0,
+        10,
+        1.5
+      ],
+      "scale": 67,
+      "labels": [
+        {
+          "text": "Gabarito v29 para cartucho v109",
+          "at": [
+            29,
+            24
+          ],
+          "width": 418,
+          "size": 23
+        },
+        {
+          "text": "DB • dois pontos",
+          "at": [
+            820,
+            108
+          ],
+          "width": 242,
+          "size": 22,
+          "leader": [
+            [
+              820,
+              130
+            ],
+            [
+              768,
+              130
+            ],
+            [
+              629,
+              158
+            ]
+          ]
+        },
+        {
+          "text": "AC • um ponto",
+          "at": [
+            820,
+            481
+          ],
+          "width": 223,
+          "size": 22,
+          "leader": [
+            [
+              820,
+              506
+            ],
+            [
+              754,
+              506
+            ],
+            [
+              507,
+              434
+            ]
+          ]
+        },
+        {
+          "text": "Cone da mola",
+          "at": [
+            36,
+            563
+          ],
+          "width": 197,
+          "size": 22,
+          "leader": [
+            [
+              233,
+              585
+            ],
+            [
+              300,
+              585
+            ],
+            [
+              366,
+              464
+            ]
+          ]
+        },
+        {
+          "text": "Espiral plana",
+          "at": [
+            762,
+            654
+          ],
+          "width": 205,
+          "size": 22,
+          "leader": [
+            [
+              762,
+              677
+            ],
+            [
+              694,
+              677
+            ],
+            [
+              626,
+              543
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
