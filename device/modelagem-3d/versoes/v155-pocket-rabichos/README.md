@@ -1,6 +1,6 @@
 # Pocket V155
 
-Revisão da Pocket V151 com sedes e tampinhas de rabicho da família V122, adaptadas para a saída junto à eletrônica. As tampinhas são removíveis. Os canais dos fios têm Ø1,55 mm e os fios de referência têm Ø1,35 mm. O berço usa quatro saídas individuais de Ø10 mm, com números 1 a 4 na tampa. Cada saída recebe duas metades da bucha A V63. Envelope montado: **174 × 99,5 × 32,2 mm**.
+Revisão da Pocket V151 com sedes e tampinhas de rabicho da família V122, adaptadas para a saída junto à eletrônica. As tampinhas são removíveis. Os canais dos fios têm Ø1,55 mm e os fios de referência têm Ø1,35 mm. O berço usa quatro saídas individuais de Ø10 mm, com números 1 a 4 na tampa. Cada saída recebe duas metades da bucha A V63. Envelope montado: **174 × 103,7 × 32,2 mm com buchas, ou 174 × 99,5 × 32,2 mm sem buchas**.
 
 [CAD](conjunto.scad) · [Carcaça](corpo.stl) · [Tampa](tampa.stl) · [Tampinha de saída](tampinha-saida.stl) · [Tampinha de ponte](tampinha-ponte.stl) · [Meia bucha A](../v63-compacta-buchas-press-fit/meia-bucha-A.stl) · [Vista montada](montada.png) · [Bandejas](bandejas.png)
 
@@ -16,4 +16,4 @@ A posição real do ESP32, os conectores, o percurso completo das sondas até a 
 
 QIDI Q2, PETG, bico de 0,4 mm. Bandeja principal: camada de 0,28 mm, três paredes, grade de 10%, suportes normais automáticos, paredes externa e interna a 100 e 160 mm/s e limite volumétrico de 15 mm³/s. Buchas: camada de 0,16 mm, quatro paredes, sem suporte, paredes externa e interna a 45 e 100 mm/s. As prévias mostram as peças posicionadas nas bandejas fatiadas, sem exibir os suportes.
 
-Publicação da revisão: pendente de confirmação na `main`.
+Primeira publicação dos artefatos: commit `73d0fd38c7a09f36652e495b283fcf58acbbe3ab`, branch `main`. Confirmação observada em 2026-12-16 23:05:34 UTC. O horário exato da publicação não foi medido.
