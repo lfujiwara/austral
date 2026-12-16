@@ -1,0 +1,11 @@
+# Cassete com setas gravadas no fundo
+
+A revisão parte da v92, commit `125ada2`, para remover a seta em relevo adicionada na v93. Uma seta rebaixada de 4,4 × 6,4 mm e 0,56 mm de profundidade foi cortada na face externa inferior da base e na face externa inferior da placa superior, isto é, nas faces voltadas para a mesa quando as peças são impressas. Os sentidos locais são espelhados para apontar à mesma lateral quando as extremidades estão montadas. A marca não indica polaridade das pilhas.
+
+O CAD gerou as duas malhas conectadas. Cada seta remove 6,003 mm³; não há material acrescentado e nenhum volume das peças de origem, antes dos 2 mm de reforço externo, foi removido. Calibres de 2,2 mm passaram pelos dois canais da base e pelas quatro saídas laterais da placa nas regiões examinadas. As peças não intersectaram os postes nem as pilhas de referência na posição montada. Na orientação horizontal da v92, as extremidades, os postes e os cilindros de referência percorreram a abertura da carcaça em passos de 0,5 mm sem interseção. O teste não inclui fios, tampas, buchas, deformação, contatos reais ou retenção física.
+
+A bandeja agora contém apenas quatro peças: base, placa superior e dois postes. O gabarito não está incluído. O QIDI Studio fatiou em ABS genérico na Q2, bico 0,4 mm e camada 0,28 mm, com brim externo e sem suportes. Estima 10,42 g e 23 min 13 s. O G-code contém contornos na região das duas setas na primeira camada, 17 seções identificadas como ponte e nenhuma trajetória de suporte. A definição das setas e o acabamento das pontes precisam de verificação física. A integridade do 3MF e a quantidade de objetos foram verificadas.
+
+O cassete mede 33,25 × 41,8 × 64,98 mm no CAD. As velocidades máximas de extrusão observadas no G-code são 168,7 mm/s na parede externa e 132 mm/s na interna. A carcaça não mudou em relação à v92; seu fatiamento separado com suportes estima 22,95 g e 1 h 27 min 11 s. O total das duas bandejas é 33,37 g e 1 h 50 min 24 s, sem tampas, buchas, pilhas, fios, contatos ou fixadores. A ligação 4S e a trava na caixa ainda não estão concluídas. Nada foi enviado à impressora.
+
+[Renders do cassete montado](cassete-montado.png) e [vista explodida](cassete-explodido.png). As pilhas são cilindros de referência; os contatos elétricos não estão representados.
