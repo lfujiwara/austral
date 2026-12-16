@@ -31,3 +31,5 @@ As revisões [Pocket V155](versoes/v155-pocket-rabichos/README.md) e [Flat V156]
 Os volumes de referência dos pinos do ESP intersectavam os apoios nas duas variantes. Foram abertos alívios de 0,1 mm ao redor dos pinos modelados. A interseção volumétrica com a eletrônica de referência ficou vazia; as medidas reais da placa e os conectores continuam pendentes.
 
 Na conferência após a publicação, a marca de revisão nas tampas V155 e V156 está rebaixada, em vez do alto-relevo exigido. Os artefatos publicados foram preservados. A correção requer novas revisões numeradas e fatiamentos correspondentes.
+
+As revisões corretivas [Pocket V160](versoes/v160-pocket-marca-em-relevo/README.md) e [Flat V161](versoes/v161-flat-marca-em-relevo/README.md) preservam os rabichos e substituem a marca rebaixada por alto-relevo de 0,6 mm nas tampas. Carcaças e tampas são malhas fechadas e conectadas; CAD conferiu as referências de fios, pilhas, eletrônica e saídas. As duas bandejas em PETG estimam 125,28 g e 6 h 21 min 36 s para a Pocket e 121,30 g e 6 h 02 min 45 s para a Flat. Retenção, acabamento, componentes reais e montagem física pendentes. Publicação pendente.
