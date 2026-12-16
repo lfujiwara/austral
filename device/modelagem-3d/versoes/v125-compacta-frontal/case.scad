@@ -1,0 +1,134 @@
+// Compacta v73 layout with the v123 six-cell cassette and a transverse service bay.
+modo=0;
+$fn=36;
+length=116;
+width=65;
+wall=2.1;
+floor=2.4;
+roof=47.7;
+bay=74.8;
+pcb=[78.1,5.8,6.8];
+deck_z=21.2;
+module outline(l,w,r){
+ hull() for(x=[r,l-r],y=[r,w-r]) translate([x,y]) circle(r=r);
+}
+module dock_rails(){
+ for(y=[5,58]){
+  translate([68.15,y,19]) cube([.55,1.45,14]);
+  outside=y<10?3.4:59.55;
+  translate([67.55,outside,floor-.01]) cube([1.1,1.55,20.65]);
+  translate([67.55,y<10?4.8:58.6,20.4]) cube([1.1,1.55,2.6]);
+  translate([73.05,y,floor-.01]) cube([1.45,1.45,42.1]);
+  translate([68.15,y,floor-.01]) cube([6.35,1.45,5.57]);
+ }
+}
+module pcb_rails(){
+ for(side=[0,1]) translate([pcb[0]+side*28.2,10,0]) scale([1-2*side,1,1]){
+  translate([-.8,0,floor]) cube([1.75,43,pcb[2]-floor]);
+  for(y=[6,34]) translate([0,y+4,0]) rotate([90,0,0]) linear_extrude(4)
+   polygon([[-1.35,floor],[-.12,floor],[-.12,8.7],[.60,8.7],[.60,9.1],[-.12,9.8],[-1.35,9.8]]);
+ }
+ translate([pcb[0]-.5,57.8,floor]) cube([29.2,1.4,6.4]);
+}
+module shell(){
+ difference(){
+  union(){
+   linear_extrude(floor) outline(length,width,3.4);
+   difference(){
+    linear_extrude(roof) outline(length,width,3.4);
+    translate([wall,wall,-.1]) linear_extrude(roof+.2) outline(length-2*wall,width-2*wall,1.3);
+   }
+   dock_rails();
+   pcb_rails();
+   for(x=[bay,112.65],y=[6,35])
+    translate([x,y,floor-.02]) cube([1.25,14,deck_z-floor+.02]);
+   translate([bay,wall,floor]) cube([1.45,width-2*wall,roof-floor-2.1]);
+   for(x=[96,106.5]) translate([x,width+.9,32]) rotate([90,0,0]) cylinder(d=8.5,h=3.5);
+  }
+  // Front drawer mouth, bottom latch access and protected battery-wire passage.
+  translate([-1,3,2.72]) cube([5,59,roof]);
+  hull() for(x=[40.4,59.5],y=[19,30]) translate([x,y,-.1]) cylinder(r=4,h=floor+.25);
+  translate([bay-.2,18.0,9]) cube([2,18,10]);
+  // USB access opposite the two numbered probe outlets.
+  translate([86,-.2,7.1]) cube([12.4,2.6,6.4]);
+  for(x=[96,106.5]){
+   translate([x,width+1.2,32]) rotate([90,0,0]) cylinder(d=4.3,h=4);
+   translate([x-2.15,width-wall-.2,32]) cube([4.3,3.7,roof-32+.2]);
+  }
+  for(x=[12,56,94],y=[-.08,width-wall-.13]) translate([x,y,42.5]) cube([6,2.4,3.2]);
+  for(x=[74.65,113.7],y=[9,39]) translate([x,y,19.9]) cube([2.35,5,3.6]);
+ }
+}
+module triangle_cell(w,h){
+ for(turn=[0,180]) translate([w/2,h/2]) rotate(turn) translate([-w/2,-h/2])
+  offset(r=.65) polygon([[1.4,1.4],[w-3.3,1.4],[1.4,h-3.3]]);
+}
+module roof_plate(){
+ difference(){
+  union(){
+   translate([0,0,roof]) linear_extrude(2) outline(length,width,3.4);
+   for(y=[5,58]) translate([71.55,y,43.1]) cube([1.23,1.45,4.65]);
+   for(side=[0,1],x=[12.5,56.5,94.5])
+    translate([x,side?width-wall:wall,0]) scale([1,side?-1:1,1])
+     rotate([90,0,90]) linear_extrude(5)
+      polygon([[0,roof+.02],[1.1,roof+.02],[1.1,43.15],[-.55,43.15],[-.55,44.75],[0,45.25]]);
+  }
+  for(x=[8,21,34,78,91,104],y=[9,24,39,53]) if(x!=34 || y!=24)
+   translate([x,y,roof-.12]) linear_extrude(2.3) triangle_cell(11,9);
+  hull() for(x=[40.4,59.5],y=[19,30]) translate([x,y,roof-.12]) cylinder(r=4,h=2.3);
+ }
+}
+module deck(){
+ difference(){
+  union(){
+   translate([76.4,5.6,deck_z]) cube([37.2,46.5,1.8]);
+   for(x=[75.2,113.4],y=[9.5,39.5]) translate([x,y,deck_z]) cube([1.3,3.7,1.65]);
+   for(x=[78.5,101.6],y=[9,43]) translate([x,y,deck_z+1.75]) cube([1.25,5,2]);
+  }
+  for(x=[78,102.3,112.1],y=[10,19,32,45])
+   translate([x,y,deck_z-.1]) cube([1.35,2.9,2.1]);
+ }
+}
+module drawer_face(){
+ difference(){
+  union(){
+   translate([-3.2,3.3,3.2]) cube([1.82,58.4,43.2]);
+   for(side=[0,1]) translate([0,side?64.5:0,14]) scale([1,1-2*side,1])
+    linear_extrude(8.5) polygon([[-1.4,8.03],[4.85,8.03],[5.75,8.9],[5.75,9.55],
+       [4.87,9.95],[4.87,9.22],[-1.4,9.22]]);
+  }
+  translate([-3.32,21,18]) cube([1.3,23,12]);
+ }
+}
+module pcb(){translate(pcb) cube([28.2,51.8,1.6]);}
+module lm(){translate([80.1,8,deck_z+1.8]) cube([21,43,14]);}
+module terminals(){translate([102.3,9,deck_z+1.8]) cube([10.5,29,8]);}
+module pcb_details(){
+ translate([87.5,2.0,8.4]) cube([9.4,8,3.25]);
+ translate([83,39,8.4]) cube([18,15,3.7]);
+ for(x=[79.05,104.2]) translate([x,11,8.4]) cube([1.35,44,3.6]);
+}
+module lm_details(){
+ for(y=[14,44]) translate([84.2,y,deck_z+12]) cylinder(d=6.8,h=3.8);
+ translate([92.7,36,deck_z+12]) cube([5.7,8,3.8]);
+ translate([91,25,deck_z+12]) cylinder(d=8.8,h=3.8);
+}
+module probes(){
+ for(x=[96,106.5]) translate([x,width,32]) rotate([-90,0,0]){
+  cylinder(d=3.5,h=17);
+  translate([0,0,3.5]) cylinder(d=5.8,h=13.5);
+ }
+}
+if(modo==0)shell();
+if(modo==1)translate([0,width,roof+2])rotate([180,0,0])roof_plate();
+if(modo==2)translate([0,0,-deck_z])deck();
+if(modo==3)roof_plate();
+if(modo==4)deck();
+if(modo==5)pcb();
+if(modo==6)lm();
+if(modo==7)terminals();
+if(modo==8)pcb_details();
+if(modo==9)lm_details();
+if(modo==10)probes();
+if(modo==11)translate([46.4,0,3.2]) rotate([0,-90,0]) drawer_face();
+if(modo==12)drawer_face();
