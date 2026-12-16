@@ -11,3 +11,5 @@ A variante antes chamada Cartucho se chama Bulky. Cartucho de pilhas continua se
 A comparação das sedes identificou que a saída elétrica da família V122 fica na extremidade oposta à saída modelada nas V151 e V152. O rascunho ainda não conecta as saídas aos fios existentes. A adaptação da sede, o trajeto completo dos condutores e a verificação de interferências seguem pendentes.
 
 O estudo foi alterado para inverter as sedes dos contatos. A renderização e a conferência dos encaixes estão pendentes; a ligação completa dos rabichos permanece sem solução validada.
+
+O OpenSCAD gerou o berço experimental invertido e uma tampinha isolada. As malhas amostradas não têm arestas abertas; dimensões externas do berço 167,7 × 39,1 × 15,15 mm e da tampinha 3,45 × 30,08 × 8,07 mm. Isso não valida encaixe nem fiação. A comparação de interseção entre contatos e berço está pendente.
