@@ -163,3 +163,5 @@ A [v125](versoes/v125-compacta-frontal/README.md) retoma a carcaça contínua e 
 A [v126](versoes/v126-compacta-triangulos/README.md) amplia a traseira em 16 mm e acrescenta grade passante triangular arredondada. O CAD verificou o curso do cartucho e os envelopes dos módulos. Bandeja única PETG, 10 peças, suporte automático, 2 h 32 min 53 s e 93,48 g estimados. Folga real de fios e conectores e resistência das paredes aguardam ensaio físico.
 
 A [v127](versoes/v127-espaco-cabos/README.md) amplia a traseira em 44 mm em relação à v125 e reserva 26 × 34 × 18 mm para bornes e fios. A caixa ganha 10 mm de altura, V127 na tampa e números 1 e 2 nas saídas de sonda. CAD e bandeja única com dez peças conferidos. Q2 PETG a 0,28 mm com suportes, 2 h 59 min 24 s e 116,45 g estimados. Montagem física e folgas de fios pendentes.
+
+A [v128](versoes/v128-trava-gaveta/README.md) acrescenta dois ganchos laterais na frente da gaveta e ombros na carcaça. O CAD verificou bloqueio após cerca de 0,3 mm e liberação com flexão imposta de 1,4 mm. A pressão e a continuidade da base precisam de ensaio físico. Bandeja única PETG a 0,28 mm com suporte, 3 h 01 min 34 s e 116,73 g estimados.
