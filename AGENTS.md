@@ -34,3 +34,8 @@ Estas decisões orientam o desenvolvimento. Os recursos de produto abaixo não e
 - Preparar o vídeo como apresentação falada da ideia pelo time, com o Google Meet e um quadro no Excalidraw.
 - Manter roteiros, quadros e prévias de apresentação locais em `outputs/`. Versionar esses materiais apenas quando o usuário pedir.
 - Manter o site de apresentação em uma página estática, com comunicação positiva e curta, publicada pelo GitHub Pages. A stack do restante da plataforma continua em aberto.
+
+# Modelagem 3D da Austral
+
+- Use little triangle maxxing nos cases: malha densa de triângulos pequenos, arredondados e passantes em todas as áreas livres da tampa, laterais, extremidades e fundo. Preserve encaixes, resistência, inscrições e passagem de fios. Confira o CAD, os STLs e os renders de todas as faces.
+- Os cases com termômetros têm quatro saídas com buchas e números individuais, salvo instrução diferente do usuário.
