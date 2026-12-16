@@ -230,8 +230,9 @@ module lateral_wires() {
  for (lane=[-1,1])
   let(x0=13+lane*2.1, cable_x=62+lane*2.5, level=16+lane*2.2)
    continuous_cable([[5.98,battery_y+lane*8.3,10],
-         [5.98,battery_y+lane*8.3,level],
-         [x0,battery_y+lane*8.3-1.9,level],
+         [5.98,battery_y+lane*8.3,20.4],
+         [x0,battery_y+lane*8.3-1.9,20.4],
+         [x0,guide_y,20.4],
          [x0,guide_y,level],
          [cable_x,guide_y,level],
          [cable_x,guide_y,6.0],
