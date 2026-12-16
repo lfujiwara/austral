@@ -17,3 +17,5 @@ O OpenSCAD gerou o berço experimental invertido e uma tampinha isolada. As malh
 Na sede experimental, o gabarito dos dois fios de Ø1,35 mm intersectava 1,267 mm³ do berço. Os canais foram ampliados para Ø1,55 mm e a interseção local ficou vazia no CAD. A interseção da tampinha assentada com o berço também ficou vazia. Isso não valida o restante do trajeto, a inserção nem a retenção física. A verificação dos fios nos corpos completos segue pendente.
 
 O estudo removeu os três recortes de chave dos inserts antigos, que atingiam a região das travas da sede. As verificações no corpo completo precisam ser refeitas após essa alteração.
+
+O gabarito dos fios também intersectava a tampinha. Foram abertos dois canais de Ø1,55 mm na tampinha experimental; a comparação localizada com fios de Ø1,35 mm ficou vazia. Resistência e retenção da peça modificada ainda não foram verificadas.

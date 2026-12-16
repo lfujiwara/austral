@@ -228,6 +228,14 @@ module keyed_insert(output) {
     }
 }
 
+module wire_keeper() {
+    difference() {
+        keeper(false);
+        for (y=[-8.3,8.3])
+            translate([5.98,y,2.0]) cylinder(d=1.55,h=16.6,$fn=32);
+    }
+}
+
 module contact_modules() {
     translate([8.5,0,1.45]) keyed_insert(true);
     translate([163.3,0,1.45]) mirror([1,0,0]) keyed_insert(false);
@@ -391,7 +399,7 @@ module main_body() {
 if (piece == 0) combined_body();
 if (piece == 1) side_housing();
 if (piece == 2) lid();
-if (piece == 3) translate([0, battery_y, 0]) tray_transform() { keeper(false); keeper(true); }
+if (piece == 3) translate([0, battery_y, 0]) tray_transform() { wire_keeper(); keeper(true); }
 if (piece == 4) translate([0, battery_y, 0]) tray_transform() batteries();
 if (piece == 5) lateral_wires();
 if (piece == 6) electronics();
@@ -399,7 +407,7 @@ if (piece == 7) translate([0, battery_y, lid_z]) rotate([180, 0, 0]) lid();
 if (piece == 9) probe_cables();
 if (piece == 12) adapted_cartridge();
 if (piece == 13) translate([171.8,0,0]) mirror([1,0,0]) contacts();
-if (piece == 10) keeper(false);
+if (piece == 10) wire_keeper();
 if (piece == 11) keeper(true);
 if (piece == 8) {
     combined_body();
