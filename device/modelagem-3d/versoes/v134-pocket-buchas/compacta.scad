@@ -10,6 +10,14 @@ roof=57.7;
 bay=74.8;
 pcb=[92.1,5.8,6.8];
 deck_z=21.2;
+module pen(a,b,w=.65){ hull(){ translate(a) circle(d=w,$fn=12); translate(b) circle(d=w,$fn=12); } }
+module digit(n){
+ if(n==1){pen([-.6,1.2],[0,1.8]); pen([0,1.8],[0,-1.8]); pen([-.7,-1.8],[.7,-1.8]);}
+ if(n==2){pen([-1,1.3],[-.5,1.8]);pen([-.5,1.8],[.7,1.8]);pen([.7,1.8],[1,1]);pen([1,1],[-1,-1.5]);pen([-1,-1.5],[1,-1.5]);}
+ if(n==3){pen([-1,1.5],[.8,1.5]);pen([.8,1.5],[1,.5]);pen([1,.5],[0,0]);pen([0,0],[1,-.5]);pen([1,-.5],[.8,-1.5]);pen([.8,-1.5],[-1,-1.5]);}
+ if(n==4){pen([-.8,1.7],[-.8,0]);pen([-.8,0],[1,0]);pen([.6,1.7],[.6,-1.7]);}
+}
+module mark(){pen([-5,1.8],[-4,-1.8]);pen([-4,-1.8],[-3,1.8]); for(i=[1:3]) translate([-2+i*2.7,0]) digit(i==1?1:i==2?3:4);}
 module outline(l,w,r){
  hull() for(x=[r,l-r],y=[r,w-r]) translate([x,y]) circle(r=r);
 }
@@ -70,7 +78,7 @@ module shell(){
    translate([x,y,-.15]) linear_extrude(floor+.3) triangle_cell(7.4,7.4);
   // Perforate the upper side walls and free wiring bay, keeping the rim intact.
   for(side=[0,1],x=[80:9:197],z=[7:9:46])
-   if(!(side==1 && x>138 && z>20) && !(side==0 && x>=98 && x<=111 && z<16))
+   if(!(side==1 && x>138 && z>20) && !(side==0 && x>=98 && x<=111 && z<16) && !(side==0 && x>=107 && x<=134 && z>=20 && z<=38))
     translate([x,side?width+.15:wall+.15,z]) rotate([90,0,0])
      linear_extrude(2.5) triangle_cell(7.4,7.4);
   // Rounded triangular through openings on the rear end.
@@ -80,9 +88,11 @@ module shell(){
    translate([x,y,-.15]) linear_extrude(floor+.3) triangle_cell(7.4,7.4);
   // Clearance for the cassette joining clip along the full extraction path.
   translate([3.8,3.3,23.5]) cube([6.5,1.3,6]);
+  // Open stencil of the revision on the exterior side.
+  translate([121,wall+.1,29]) rotate([90,0,0]) linear_extrude(2.5) mark();
   // Probe numbers engraved next to the cable outlets.
   for(i=[0:3]) translate([149+17*i,width+1.1,45]) rotate([90,0,0])
-   linear_extrude(2.2) text(str(i+1),size=5,halign="center",valign="center");
+   linear_extrude(2.2) mirror([1,0,0]) digit(i+1);
   // USB access opposite the two numbered probe outlets.
   translate([100,-.2,7.1]) cube([12.4,2.6,6.4]);
   for(x=[149,166,183,200]){
@@ -101,7 +111,8 @@ module roof_plate(){
  difference(){
   union(){
    translate([0,0,roof]) linear_extrude(2) outline(length,width,3.4);
-   translate([110,6,roof+2]) linear_extrude(.6) text("V134",size=4);
+   translate([110,7,roof+2]) linear_extrude(.6) mark();
+   for(i=[0:3]) translate([149+17*i,61,roof+2]) linear_extrude(.6) digit(i+1);
    for(y=[5,58]) translate([71.55,y,53.1]) cube([1.23,1.45,4.65]);
    for(side=[0,1],x=[12.5,56.5,188.5])
     translate([x,side?width-wall:wall,0]) scale([1,side?-1:1,1])
@@ -109,19 +120,19 @@ module roof_plate(){
       polygon([[0,roof+.02],[1.1,roof+.02],[1.1,53.15],[-.55,53.15],[-.55,54.75],[0,55.25]]);
   }
   
-  for(x=[7:9:201],y=[7:9:57]) if((x!=34 || y!=24) && (x<106 || y>16))
+  for(x=[7:9:201],y=[7:9:57]) if((x!=34 || y!=24) && (x<106 || y>16) && !(x>140 && y>53))
    translate([x,y,roof-.12]) linear_extrude(2.3) triangle_cell(7.4,7.4);
-  hull() for(x=[40.4,59.5],y=[19,30]) translate([x,y,roof-.12]) cylinder(r=4,h=2.3);
  }
 }
 module deck(){
  difference(){
   union(){
    translate([76.4,5.6,deck_z]) cube([131.2,46.5,1.8]);
+   translate([193,13,deck_z+1.8]) linear_extrude(.6) mark();
    for(x=[75.2,207.4],y=[9.5,39.5]) translate([x,y,deck_z]) cube([1.3,3.7,1.65]);
    for(x=[83.5,112.6],y=[9,43]) translate([x,y,deck_z+1.75]) cube([1.25,5,2]);
   }
-  for(x=[136:9:199],y=[9:9:45])
+  for(x=[136:9:199],y=[9:9:45]) if(!(x>180 && y<18))
    translate([x,y,deck_z-.1]) linear_extrude(2.2) triangle_cell(7.4,7.4);
   for(x=[83,113.3,206.1],y=[10,19,32,45])
    translate([x,y,deck_z-.1]) cube([1.35,2.9,2.1]);
@@ -140,7 +151,8 @@ module drawer_face(){
 
   }
   translate([-3.32,21,18]) cube([1.3,23,12]);
-  for(y=[7:9:52],z=[8:9:52]) if(!(y>=16 && y<=45 && z>=12 && z<=33))
+  translate([-3.3,32,43]) rotate([90,0,90]) linear_extrude(2.1) mirror([1,0,0]) mark();
+  for(y=[7:9:52],z=[8:9:52]) if(!(y>=16 && y<=45 && z>=12 && z<=50))
    translate([-3.3,y,z]) rotate([90,0,90]) linear_extrude(2.1) triangle_cell(7.4,7.4);
  }
 }

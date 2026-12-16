@@ -38,4 +38,4 @@ Estas decisões orientam o desenvolvimento. Os recursos de produto abaixo não e
 # Modelagem 3D da Austral
 
 - Use little triangle maxxing nos cases: malha densa de triângulos pequenos, arredondados e passantes em todas as áreas livres da tampa, laterais, extremidades e fundo. Preserve encaixes, resistência, inscrições e passagem de fios. Confira o CAD, os STLs e os renders de todas as faces.
-- Os cases com termômetros têm quatro saídas com buchas e números individuais, salvo instrução diferente do usuário.
+- Os cases têm quatro saídas de termômetros com buchas e números de 1 a 4 na tampa junto às respectivas saídas. Marque a revisão em cada peça grande, incluindo tampa, carcaça e bandeja inferior.
