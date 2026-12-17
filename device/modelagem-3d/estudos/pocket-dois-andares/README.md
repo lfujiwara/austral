@@ -10,6 +10,8 @@ O primeiro estudo hexagonal abaixo usou por engano a carcaça Compacta/Bulky V13
 
 Vistas da carcaça experimental da Pocket V134, sem tampa, cartucho ou eletrônica: [frente](pocket-v134-frente.png), [traseira](pocket-v134-tras.png), [interior](pocket-v134-interior.png) e [fundo](pocket-v134-fundo.png).
 
+[Vista interna da tampa experimental](pocket-v134-tampa-interna.png), sem buchas. Ela mostra a trama e as linguetas; pertence ao estudo V134, não à V164 concluída.
+
 As imagens são prévias do estudo da carcaça; não mostram as pilhas, os fios ou os demais componentes. O CAD inicial revelou faces degeneradas na malha da carcaça e apoios internos parcialmente expostos nas aberturas. A comparação de padrões, a verificação completa das travas, a rota dos fios e das sondas e a montagem da eletrônica e do cartucho continuam pendentes. Não há fatiamento nem teste físico da V164. Não use o estudo para fabricação.
 
 A referência V134 mede aproximadamente 213,2 × 70,1 × 60,3 mm com buchas. Seu fatiamento histórico estima 148,25 g e 4 h 22 min 34 s em PETG; esses valores não se aplicam à V164.

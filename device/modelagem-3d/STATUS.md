@@ -49,3 +49,5 @@ Anderson confirmou seis pilhas, três por andar. A V164 foi reservada no remoto 
 
 O histórico também identifica a [Pocket V134 experimental](versoes/v134-pocket-buchas/integrado.scad), que combina a seção eletrônica Pocket com a gaveta para o cartucho V123. É a referência Pocket de dois andares mais recente identificada; a integração da base e a fiação completa permaneciam pendentes. As vistas da carcaça, sem cartucho, tampa ou eletrônica, estão no [estudo](estudos/pocket-dois-andares/README.md). A V164 ainda precisa ser aplicada a essa geometria e verificada.
 
+A [vista interna da tampa V134](estudos/pocket-dois-andares/pocket-v134-tampa-interna.png) foi gerada do CAD histórico e omite buchas. Ela não altera o estado de verificação da V164.
+
