@@ -1,5 +1,7 @@
 # Estado da modelagem 3D
 
+Estudo [Flat V165 dividida](versoes/v165-flat-dividida/README.md): base, dois painéis e tampa, derivada da V163. Na mesma configuração PETG, bandejas principais da V163 e V165 estimam 115,95 g / 3 h 34 min 26 s e 124,82 g / 3 h 57 min 50 s; as oito meias buchas acrescentam 3,19 g / 27 min 19 s a ambas. CAD confirmou peças fechadas e conectadas e posições de retirada amostradas sem interseção. Pilhas sem flexão intersectam a base em 86,494 mm³, mesmo valor da V163. Malha de 1,2 mm uniforme, marcações, conectores, retenção e teste físico pendentes. V165 é estudo, não está liberada para impressão.
+
 Estudo polygon maxxing da Flat: V157 círculos, V158 triângulos e V159 hexágonos, derivados da V152. CAD exportado; corpos e tampas são sólidos fechados e conectados, sem interseção da tampa assentada. [Comparação PETG e visor](versoes/polygon-visor/README.md): V152 97,59 g e 3 h 08 min 45 s; V157 94,08 g e 2 h 58 min 37 s; V158 97,63 g e 3 h 08 min 32 s; V159 99,02 g e 3 h 07 min 57 s. Estimativas na mesma bandeja e perfil. Amostras no STL confirmam 1,2 mm em pontos afinados; as tampas V157 e V159 também têm 2,6 mm entre aberturas. A uniformidade da V158 não foi comprovada. Correção e novo fatiamento pendentes. Verificação completa de interfaces, marcações e montagem e teste físico pendentes. A V154 está em trabalho paralelo e não foi usada como referência concluída.
 
 Prioridade atual da caixa Austral. Desenvolver e testar o design Compacta.
