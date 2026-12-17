@@ -14,4 +14,4 @@ A [bandeja das oito meias buchas](buchas-referencia.3mf) acrescenta 3,19 g e 27 
 
 [CAD](conjunto.scad) · [Prévia da tampa](tampa-exterior.png) · [Prévia da bandeja](bandejas.png)
 
-Publicação dos artefatos: pendente.
+Primeira publicação dos artefatos confirmada até 2026-12-17 21:21:55 UTC, branch `codex/flat-polygon`, commit `043af13`. O horário exato da publicação não foi verificado.
