@@ -12,6 +12,19 @@ Vistas da carcaça experimental da Pocket V134, sem tampa, cartucho ou eletrôni
 
 [Vista interna da tampa experimental](pocket-v134-tampa-interna.png), sem buchas. Ela mostra a trama e as linguetas; pertence ao estudo V134, não à V164 concluída.
 
+## Comparativo de polygon maxxing na tampa
+
+Após a correção de Anderson, o padrão anterior de triângulos não é a referência escolhida. O [estudo paramétrico](polygon-tampa-estudo.scad) compara [círculos](tampa-circles.png), [triângulos](tampa-triangles.png) e [hexágonos](tampa-hexagons.png), na mesma tampa e orientação, com passo de 5,65 mm e afastamento nominal mínimo de 1,2 mm entre círculos vizinhos. Não são modelos finais nem incluem as demais peças.
+
+| Tampa isolada | PETG estimado | Tempo total estimado |
+|---|---:|---:|
+| Referência V134 anterior | 58,90 g | 2 h 48 min 45 s |
+| Círculos | 46,20 g | 3 h 12 min 02 s |
+| Triângulos | 62,45 g | 3 h 12 min 51 s |
+| Hexágonos | 50,92 g | 3 h 14 min 51 s |
+
+QIDI Q2, bico 0,4 mm, PETG, camada de 0,28 mm, três paredes, preenchimento de 10%, suportes automáticos, paredes externa e interna a 100 e 160 mm/s, limite de 15 mm³/s. As três malhas alternativas ficaram fechadas e com um componente cada; o fatiamento terminou. A referência anterior foi mais rápida, mas seu padrão foi rejeitado. Entre as três novas, círculos tiveram menor tempo e massa estimados. Encaixe, interfaces e resistência ainda precisam de verificação, e não houve teste físico. Os valores não incluem carcaça, cartucho, tampa dos rabichos nem demais peças.
+
 As imagens são prévias do estudo da carcaça; não mostram as pilhas, os fios ou os demais componentes. O CAD inicial revelou faces degeneradas na malha da carcaça e apoios internos parcialmente expostos nas aberturas. A comparação de padrões, a verificação completa das travas, a rota dos fios e das sondas e a montagem da eletrônica e do cartucho continuam pendentes. Não há fatiamento nem teste físico da V164. Não use o estudo para fabricação.
 
 A referência V134 mede aproximadamente 213,2 × 70,1 × 60,3 mm com buchas. Seu fatiamento histórico estima 148,25 g e 4 h 22 min 34 s em PETG; esses valores não se aplicam à V164.

@@ -51,3 +51,5 @@ O histórico também identifica a [Pocket V134 experimental](versoes/v134-pocket
 
 A [vista interna da tampa V134](estudos/pocket-dois-andares/pocket-v134-tampa-interna.png) foi gerada do CAD histórico e omite buchas. Ela não altera o estado de verificação da V164.
 
+Anderson corrigiu a referência para `polygon-maxxing`. A [comparação da tampa isolada](estudos/pocket-dois-andares/README.md#comparativo-de-polygon-maxxing-na-tampa) fatiou círculos, triângulos e hexágonos nas mesmas condições. Círculos ficaram em 46,20 g e 3 h 12 min 02 s, a menor estimativa entre as três alternativas; a referência anterior ficou em 58,90 g e 2 h 48 min 45 s. As alternativas são estudos fechados, não uma revisão entregue. Verificação de encaixe e resistência, demais faces, rabichos e teste físico seguem pendentes para a V164.
+
