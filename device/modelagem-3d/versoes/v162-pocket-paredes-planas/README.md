@@ -1,5 +1,7 @@
 # Pocket V162
 
+**Correção de identificação:** esta revisão tem as pilhas em um único nível. Ela não corresponde à Pocket de dois andares definida por Anderson. O nome e os artefatos publicados foram preservados.
+
 Revisão da Pocket V160 com faces externas planas e aberturas hexagonais passantes nas áreas livres. Os cortes rasos ao redor das aberturas foram removidos. A trama usa passo de 5,65 mm e nervuras mínimas nominais de 1,2 mm. Bordas, buchas, travas, apoios, fiação e inscrições mantêm áreas de proteção. A tampa tem a revisão em alto-relevo de 0,6 mm; a carcaça tem recorte em estêncil.
 
 Preserva as sedes e tampinhas removíveis de rabicho, as quatro saídas individuais de Ø10 mm e os números de 1 a 4 na tampa. Cada saída recebe duas metades da bucha A V63. Envelope montado: **174 × 103,7 × 32,8 mm com buchas**, ou **174 × 99,5 × 32,8 mm sem buchas**.

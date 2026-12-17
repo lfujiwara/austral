@@ -1,5 +1,7 @@
 # Pocket V155
 
+**Correção de identificação:** esta revisão tem as pilhas em um único nível. Ela não corresponde à Pocket de dois andares definida por Anderson. O nome e os artefatos publicados foram preservados.
+
 Revisão da Pocket V151 com sedes e tampinhas de rabicho da família V122, adaptadas para a saída junto à eletrônica. As tampinhas são removíveis. Os canais dos fios têm Ø1,55 mm e os fios de referência têm Ø1,35 mm. O berço usa quatro saídas individuais de Ø10 mm, com números 1 a 4 na tampa. Cada saída recebe duas metades da bucha A V63. Envelope montado: **174 × 103,7 × 32,2 mm com buchas, ou 174 × 99,5 × 32,2 mm sem buchas**.
 
 [CAD](conjunto.scad) · [Carcaça](corpo.stl) · [Tampa](tampa.stl) · [Tampinha de saída](tampinha-saida.stl) · [Tampinha de ponte](tampinha-ponte.stl) · [Meia bucha A](../v63-compacta-buchas-press-fit/meia-bucha-A.stl) · [Vista montada](montada.png) · [Bandejas](bandejas.png)
