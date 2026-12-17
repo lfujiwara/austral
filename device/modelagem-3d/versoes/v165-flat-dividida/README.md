@@ -23,4 +23,4 @@ Base, painéis e tampa foram exportados como sólidos fechados e conectados. A t
 
 A V163 usa paredes sólidas nominais de 2 mm e tampa de 2,6 mm; este estudo ainda não corrigiu a malha para 1,2 mm uniformes. A capacidade de retenção dos pinos, os contatos, o trajeto completo de fios e sondas, os conectores e o ESP32 reais, as marcações em todas as vistas e a resistência física seguem pendentes. A retirada só foi amostrada e não substitui o ensaio físico. O modelo e as bandejas são estudos, não estão liberados para impressão.
 
-Publicação dos artefatos: pendente.
+Primeira publicação dos artefatos confirmada até 2026-12-17 03:34:24 UTC, branch `codex/flat-polygon`, commit `c2c133d`. O horário exato da publicação não foi verificado.
