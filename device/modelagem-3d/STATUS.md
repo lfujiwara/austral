@@ -45,3 +45,5 @@ As vistas estáticas da Pocket V162 e da Flat V163 mostram frente, traseira, ext
 
 Anderson definiu a Pocket como a variante com pilhas em dois andares. As V155, V160 e V162 publicadas como Pocket têm pilhas em um único nível e foram identificadas incorretamente. Os artefatos existentes foram preservados. A base correta e suas modificações estão em investigação.
 
+Anderson confirmou seis pilhas, três por andar. A V164 foi reservada no remoto para essa Pocket. O conjunto V134 e o cartucho V123 foram integrados à `main` como referências de geometria e encaixe; o conjunto V134 também foi chamado Compacta e não representa por si só uma Pocket V164 concluída. CAD, fatiamento e montagem física da V164 pendentes.
+
