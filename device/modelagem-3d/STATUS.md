@@ -55,3 +55,5 @@ Anderson corrigiu a referência para `polygon-maxxing`. A [comparação da tampa
 
 Anderson corrigiu a geometria dos triângulos: a malha agora alterna aberturas encaixadas para cima e para baixo. A tampa isolada corrigida é uma malha fechada e conectada; o fatiamento estima 51,81 g e 4 h 03 min 15 s. A comparação anterior dos triângulos usava outra geometria e foi substituída. A V164 continua pendente.
 
+Na referência V123, as três pontes e seis contatos de arame nominal de 0,30 mm foram gerados pelo código histórico. O CAD não encontrou volume de interseção das pontes com a tampa de rabichos nem dos contatos com a base. Na posição nominal, as interseções entre camas, tampa e base, e entre corpo e tampa da Pocket V134, tiveram volume zero; contatos coplanares não validam folgas ou movimentos. Foi integrada a dependência necessária para reproduzir os arames. A base ainda não foi integrada ao corpo Pocket e o chicote completo, os quatro termômetros, as travas em movimento e os ensaios físicos seguem pendentes. A V164 ainda não foi concluída.
+
