@@ -25,6 +25,12 @@ Após a correção de Anderson, o padrão anterior de triângulos não é a refe
 
 Os triângulos foram corrigidos para uma malha encaixada, com aberturas alternadas para cima e para baixo e nervura nominal de 1,2 mm. O valor anterior da malha triangular isolada não se aplica à geometria corrigida.
 
+## Ensaio de posição do cartucho
+
+O [estudo de encaixe](encaixe-v123-estudo.scad) posiciona as camas, a tampa dos rabichos, a base e seis cilindros AA de referência na carcaça experimental. Na primeira posição testada, a base intersectou duas guias. Com o conjunto deslocado 3 mm para fora, a interseção estática com a carcaça ficou vazia. As camas, a tampa e as pilhas foram deslocadas em nove posições entre 0 e 75 mm para fora e não intersectaram a carcaça nessas amostras. A base permaneceu fixa nessa verificação.
+
+Durante a retirada, foram encontradas interseções das camas com a base fixa nas posições de 2 e 4 mm. É necessário verificar se a flexão das travas elimina essas interseções e confirmar como a base fica presa na nova posição. O ensaio não representa os fios completos, as presilhas de união ou a frente da gaveta. Não demonstra montagem funcional. Para os modos com arames, gere os arquivos locais em `contatos/` usando `versoes/v123-sem-parafusos/contacts.py`.
+
 QIDI Q2, bico 0,4 mm, PETG, camada de 0,28 mm, três paredes, preenchimento de 10%, suportes automáticos, paredes externa e interna a 100 e 160 mm/s, limite de 15 mm³/s. As três malhas alternativas ficaram fechadas e com um componente cada; o fatiamento terminou. A referência anterior foi mais rápida, mas seu padrão foi rejeitado. Entre as três novas, círculos tiveram menor tempo e massa estimados. Encaixe, interfaces e resistência ainda precisam de verificação, e não houve teste físico. Os valores não incluem carcaça, cartucho, tampa dos rabichos nem demais peças.
 
 As imagens são prévias do estudo da carcaça; não mostram as pilhas, os fios ou os demais componentes. O CAD inicial revelou faces degeneradas na malha da carcaça e apoios internos parcialmente expostos nas aberturas. A comparação de padrões, a verificação completa das travas, a rota dos fios e das sondas e a montagem da eletrônica e do cartucho continuam pendentes. Não há fatiamento nem teste físico da V164. Não use o estudo para fabricação.
