@@ -27,4 +27,4 @@ Na camada de 0,20 mm, os 1,2 mm nominais correspondem a seis alturas de camada; 
 
 [Bandeja V172 a 0,28 mm](bandeja-028.3mf) · [Prévia das duas bandejas a 0,28 mm](bandejas-028.png) · [Bandeja V172 a 0,20 mm](bandeja-020.3mf) · [V166 a 0,20 mm para comparação](comparacao-v166-020.3mf) · [Bandeja de buchas](buchas-referencia.3mf).
 
-Publicação dos artefatos: pendente.
+Primeira publicação dos artefatos confirmada até 2026-12-18 15:55:48 UTC, branch `codex/flat-polygon`, commit `510f2c5`. O horário exato da publicação não foi verificado.
