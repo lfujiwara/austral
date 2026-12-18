@@ -21,3 +21,12 @@ module aa(){for(x=[8.5,24.8],y=[8.55,24.85,41.15]) translate([x,y,7]) cylinder(d
 module move_pack(){beds();cap();aa();}
 if(mode==11) intersection(){extended();translate([travel,0,0]) installed()move_pack();}
 if(mode==12) intersection(){installed()dock();translate([travel,0,0]) installed()move_pack();}
+flex=1.5;
+module opened_dock(){
+ union(){
+  difference(){dock();latch();translate([33.3,0,0])mirror([1,0,0])latch();}
+  translate([-flex,0,0])latch();
+  translate([33.3+flex,0,0])mirror([1,0,0])latch();
+ }
+}
+if(mode==13) intersection(){installed()opened_dock();translate([travel,0,0]) installed()move_pack();}

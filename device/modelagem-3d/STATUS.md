@@ -59,3 +59,5 @@ Na referência V123, as três pontes e seis contatos de arame nominal de 0,30 mm
 
 O [ensaio de posição do cartucho](estudos/pocket-dois-andares/README.md#ensaio-de-posição-do-cartucho) encontrou interseção da base com duas guias na posição inicial. Um deslocamento de 3 mm eliminou a sobreposição estática com a carcaça. Em nove posições amostradas até 75 mm de retirada, as camas, a tampa dos rabichos e os cilindros AA não intersectaram a carcaça; a base permaneceu fixa. Houve interseção das camas com a base em duas posições iniciais da retirada, ainda sem flexão das travas. A fixação da base e a liberação das travas permanecem pendentes. Não houve teste físico.
 
+Com as travas deslocadas rigidamente 1,5 mm para fora no CAD, as posições amostradas de 0 a 6 mm de retirada não apresentaram volume de interseção com camas, tampa ou pilhas de referência. A aproximação não simula deformação nem comprova a liberação física. A fixação da base e o restante da V164 seguem pendentes.
+
