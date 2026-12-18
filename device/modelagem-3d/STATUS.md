@@ -53,3 +53,5 @@ A [vista interna da tampa V134](estudos/pocket-dois-andares/pocket-v134-tampa-in
 
 Anderson corrigiu a referência para `polygon-maxxing`. A [comparação da tampa isolada](estudos/pocket-dois-andares/README.md#comparativo-de-polygon-maxxing-na-tampa) fatiou círculos, triângulos e hexágonos nas mesmas condições. Círculos ficaram em 46,20 g e 3 h 12 min 02 s, a menor estimativa entre as três alternativas; a referência anterior ficou em 58,90 g e 2 h 48 min 45 s. As alternativas são estudos fechados, não uma revisão entregue. Verificação de encaixe e resistência, demais faces, rabichos e teste físico seguem pendentes para a V164.
 
+Anderson corrigiu a geometria dos triângulos: a malha agora alterna aberturas encaixadas para cima e para baixo. A tampa isolada corrigida é uma malha fechada e conectada; o fatiamento estima 51,81 g e 4 h 03 min 15 s. A comparação anterior dos triângulos usava outra geometria e foi substituída. A V164 continua pendente.
+

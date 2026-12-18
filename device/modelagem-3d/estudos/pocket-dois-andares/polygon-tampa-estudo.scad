@@ -52,11 +52,22 @@ module roof(){
     translate([x+.5,side?ymax-T:ymin+T,0]) scale([1,side?-1:1,1]) rotate([90,0,90]) linear_extrude(5)
      polygon([[0,H+.02],[1.1,H+.02],[1.1,53.15],[-.55,53.15],[-.55,54.75],[0,55.25]]);
   }
-  for(row=[0:18],col=[0:37]) let(x=6+col*5.65,y=ymin+6+row*5.65,r=2.225)
-   if(x+r<219 && y+r<ymax-5 && !(x+r>95 && x-r<125 && y+r>20 && y-r<35) &&
-      !((y-r<ymin+6 || y+r>ymax-6) && (abs(x-28)<6 || abs(x-68)<6 || abs(x-148)<6 || abs(x-208)<6)))
-    translate([x,y,H-.1]) linear_extrude(2.2)
-     rotate([0,0,pattern=="triangles" && (row+col)%2?180:0]) circle(r=r,$fn=pattern=="triangles"?3:pattern=="hexagons"?6:36);
+  if(pattern=="triangles") {
+   pitch=5.65; rise=pitch*sqrt(3)/2;
+   for(row=[0:22],col=[0:38],down=[0,1])
+    let(x=6+col*pitch+(row%2)*pitch/2,y=ymin+6+row*rise,
+        xa=x+(down?pitch/2:0), xb=x+(down?1.5*pitch:pitch), yt=y+rise)
+    if(xa>=5 && xb<=219 && y>=ymin+5 && yt<=ymax-5 &&
+       !(xb>95 && xa<125 && yt>20 && y<35) &&
+       !((y<ymin+6 || yt>ymax-6) && (abs(x-28)<8 || abs(x-68)<8 || abs(x-148)<8 || abs(x-208)<8)))
+     translate([0,0,H-.1]) linear_extrude(2.2) offset(delta=-.6)
+      polygon(down?[[x+pitch,y],[x+1.5*pitch,yt],[x+pitch/2,yt]]:[[x,y],[x+pitch,y],[x+pitch/2,yt]]);
+  } else {
+   for(row=[0:18],col=[0:37]) let(x=6+col*5.65,y=ymin+6+row*5.65,r=2.225)
+    if(x+r<219 && y+r<ymax-5 && !(x+r>95 && x-r<125 && y+r>20 && y-r<35) &&
+       !((y-r<ymin+6 || y+r>ymax-6) && (abs(x-28)<6 || abs(x-68)<6 || abs(x-148)<6 || abs(x-208)<6)))
+     translate([x,y,H-.1]) linear_extrude(2.2) circle(r=r,$fn=pattern=="hexagons"?6:36);
+  }
  }
  translate([110,27,H+2]) linear_extrude(.55) version_stamp(6);
 }

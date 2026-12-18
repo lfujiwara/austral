@@ -20,8 +20,10 @@ Após a correção de Anderson, o padrão anterior de triângulos não é a refe
 |---|---:|---:|
 | Referência V134 anterior | 58,90 g | 2 h 48 min 45 s |
 | Círculos | 46,20 g | 3 h 12 min 02 s |
-| Triângulos | 62,45 g | 3 h 12 min 51 s |
+| Triângulos alternados | 51,81 g | 4 h 03 min 15 s |
 | Hexágonos | 50,92 g | 3 h 14 min 51 s |
+
+Os triângulos foram corrigidos para uma malha encaixada, com aberturas alternadas para cima e para baixo e nervura nominal de 1,2 mm. O valor anterior da malha triangular isolada não se aplica à geometria corrigida.
 
 QIDI Q2, bico 0,4 mm, PETG, camada de 0,28 mm, três paredes, preenchimento de 10%, suportes automáticos, paredes externa e interna a 100 e 160 mm/s, limite de 15 mm³/s. As três malhas alternativas ficaram fechadas e com um componente cada; o fatiamento terminou. A referência anterior foi mais rápida, mas seu padrão foi rejeitado. Entre as três novas, círculos tiveram menor tempo e massa estimados. Encaixe, interfaces e resistência ainda precisam de verificação, e não houve teste físico. Os valores não incluem carcaça, cartucho, tampa dos rabichos nem demais peças.
 
