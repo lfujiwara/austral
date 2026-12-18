@@ -30,3 +30,9 @@ module opened_dock(){
  }
 }
 if(mode==13) intersection(){installed()opened_dock();translate([travel,0,0]) installed()move_pack();}
+if(mode==21){
+ color([0.25,0.62,0.65,1]) installed() render() beds();
+ color([0.38,0.78,0.73,1]) installed() render() cap();
+ color([0.20,0.48,0.56,1]) installed() render() dock();
+ color([0.95,0.79,0.39,1]) installed() aa();
+}

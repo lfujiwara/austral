@@ -61,3 +61,5 @@ O [ensaio de posição do cartucho](estudos/pocket-dois-andares/README.md#ensaio
 
 Com as travas deslocadas rigidamente 1,5 mm para fora no CAD, as posições amostradas de 0 a 6 mm de retirada não apresentaram volume de interseção com camas, tampa ou pilhas de referência. A aproximação não simula deformação nem comprova a liberação física. A fixação da base e o restante da V164 seguem pendentes.
 
+As [vistas do cartucho de referência](estudos/pocket-dois-andares/README.md#ensaio-de-posição-do-cartucho) mostram as seis AA em dois andares, sem arames ou presilhas. Não são vistas de uma V164 concluída.
+

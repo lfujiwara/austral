@@ -33,6 +33,8 @@ Durante a retirada, foram encontradas interseções das camas com a base fixa na
 
 Em um segundo ensaio, as duas travas foram deslocadas rigidamente 1,5 mm para fora como aproximação da abertura, sem simular deformação. Nas posições amostradas de 0 a 6 mm de retirada, não houve volume de interseção com as camas, a tampa ou os cilindros AA. Isso não comprova que as travas reais alcancem a posição ou resistam à flexão.
 
+As vistas do cartucho de referência mostram a base, a tampa de rabichos, as camas e seis cilindros AA em dois andares: [frente](cartucho-frente.png), [traseira](cartucho-tras.png) e [lateral](cartucho-lado.png). Elas não mostram arames, presilhas ou carcaça e não representam a V164 concluída.
+
 QIDI Q2, bico 0,4 mm, PETG, camada de 0,28 mm, três paredes, preenchimento de 10%, suportes automáticos, paredes externa e interna a 100 e 160 mm/s, limite de 15 mm³/s. As três malhas alternativas ficaram fechadas e com um componente cada; o fatiamento terminou. A referência anterior foi mais rápida, mas seu padrão foi rejeitado. Entre as três novas, círculos tiveram menor tempo e massa estimados. Encaixe, interfaces e resistência ainda precisam de verificação, e não houve teste físico. Os valores não incluem carcaça, cartucho, tampa dos rabichos nem demais peças.
 
 As imagens são prévias do estudo da carcaça; não mostram as pilhas, os fios ou os demais componentes. O CAD inicial revelou faces degeneradas na malha da carcaça e apoios internos parcialmente expostos nas aberturas. A comparação de padrões, a verificação completa das travas, a rota dos fios e das sondas e a montagem da eletrônica e do cartucho continuam pendentes. Não há fatiamento nem teste físico da V164. Não use o estudo para fabricação.
