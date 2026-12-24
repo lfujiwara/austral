@@ -45,10 +45,12 @@ module compact_base() {
                 // Close the obsolete USB and battery-contact openings in the V172 shell.
                 box(-0.1,2.7,-5.8,5.8,6.5,13.1);
                 box(2.6,3.15,-14.25,14.25,6.5,11.65);
+                // Close the abandoned cable pass-through in the rear wall.
+                box(8,20.5,24.5,26.55,11.4,rim_z);
                 // Replace the old V172 mark on the front wall.
                 box(79,95,-26.6,-23.2,7,14);
             }
-            // Wide top access lets the pre-wired jack drop into place without soldering in the case.
+            // Square top access lets the pre-wired jack drop vertically into place.
             box(151.5,171.5,-10,10,4,30);
             translate([174,0,15]) rotate([0,90,0]) cylinder(d=8.4,h=5,center=true,$fn=48);
             // Rear lid catches.

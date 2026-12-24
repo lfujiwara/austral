@@ -1,16 +1,16 @@
 # Austral V174: jack com solda livre
 
-Revisão da Flat V173 para montar o DC-005 sem soldar dentro da carcaça. A área aberta por cima mede 20 × 20 mm. Solde os fios no jack fora da peça e baixe o conjunto pré-soldado pela abertura. Guias na base alinham o jack ao furo P4; a tampa pressiona e retém o corpo. A marca V174 atravessa a lateral e a extremidade da carcaça; os números 1 a 4 das sondas atravessam a tampa. O desenho do 3 foi corrigido para leitura normal.
+Revisão da Flat V173 para montar o DC-005 sem soldar dentro da carcaça. A abertura quadrada superior mede 20 × 20 mm e recebe o jack na vertical, de cima para baixo. O passacabo antigo na parede oposta foi fechado. Solde os fios no jack fora da peça e baixe o conjunto pré-soldado pela abertura; o furo P4 circular na extremidade alinha o conector. A tampa pressiona e retém o corpo. A marca V174 atravessa a lateral e a extremidade da carcaça; os números 1 a 4 das sondas atravessam a tampa. O desenho do 3 foi corrigido para leitura normal.
 
-O envelope montado permanece em **174,1 × 53,1 × 32,2 mm**. A V173 media 174,1 × 53,1 × 32,2 mm.
+O envelope da carcaça com tampa permanece em **174,1 × 53,2 × 32,2 mm**. A V173 media 174,1 × 53,1 × 32,2 mm.
 
 [Vista 3D interativa](visor.html) · [CAD](conjunto.scad) · [Base](base.stl) · [Tampa com retenção](tampa.stl) · [Jack de referência](jack-referencia.stl).
 
 ## Montagem do jack
 
 1. Solde os fios de alimentação nos terminais do jack ainda fora da carcaça.
-2. Abaixe o jack pré-soldado pela abertura superior, mantendo os fios no canal livre sob os terminais.
-3. Deslize o corpo até encostar nos guias, alinhando o conector P4 ao furo da parede de extremidade.
+2. Abaixe o jack pré-soldado verticalmente pela abertura quadrada superior, mantendo os fios no canal livre sob os terminais.
+3. Deslize o corpo até encostar nos guias, alinhando o conector P4 ao furo circular da parede de extremidade.
 4. Feche a tampa. Os dois dedos internos pressionam o corpo do jack.
 
 O jack foi representado pelo envelope nominal de 14,2 × 9 × 15,1 mm, com encaixe P4 de 5,5 × 2,1 mm. A abertura superior deixa cerca de 2,9 mm de folga em X e 5,5 mm em Y em relação ao corpo nominal. Medir a peça real e testar o assentamento continua pendente.
@@ -31,9 +31,10 @@ Também encontrei o [PartScope](https://github.com/mgd1984/partscope), publicado
 
 - CAD gerou base, tampa, jack de referência e conjunto como malhas manifold. Os recortes V174 da lateral e da extremidade cruzam a parede; os números 1 a 4 cruzam toda a tampa. O 3 está orientado para leitura normal.
 - A interseção entre jack e base ficou vazia. A tampa tem 0,2 mm de interferência virtual nos dois pontos de pressão.
-- A base mede 174,1 × 53,1 × 29,6 mm; a tampa mede 174 × 53 × 9,85 mm.
-- Massa geométrica estimada da base e tampa: **81,8 g em PETG a 1,27 g/cm³**. Não inclui jack, fios ou suportes.
+- A base mede 174,1 × 53,2 × 29,6 mm; a tampa mede 174 × 53 × 9,85 mm.
+- O CAD fecha o passacabo da parede oposta e mantém a abertura superior quadrada de 20 × 20 mm e o furo P4 na extremidade. A base e o conjunto com tampa são malhas manifold.
+- Massa geométrica estimada da base e tampa: **82,3 g em PETG a 1,27 g/cm³**. Não inclui jack, fios ou suportes.
 - Tempo de impressão: **não disponível**; a revisão não foi fatiada.
 - Medidas do jack real, carga e retenção física ainda precisam de teste.
 
-Publicação: pendente.
+Artefatos publicados no remoto em 2026-12-24 19:46 UTC, branch `codex/jack-solder-access`, commit `e653b09`. O PR [#7](https://github.com/lfujiwara/austral/pull/7) está aberto contra `codex/flat-polygon`; auto-merge está desativado nas configurações do repositório.
