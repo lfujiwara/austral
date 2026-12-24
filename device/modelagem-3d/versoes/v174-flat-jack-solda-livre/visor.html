@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Austral V174 · montagem do jack</title>
+<style>
+:root{font:14px system-ui;color:#18312e;background:#edf1f0}*{box-sizing:border-box}body{margin:0}header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#fff;border-bottom:1px solid #d8e1de}h1{font-size:16px;margin:0 8px 0 0}label{display:flex;align-items:center;gap:7px;min-height:32px}input[type=checkbox]{width:17px;height:17px;accent-color:#26786f}input[type=range]{accent-color:#26786f;min-width:150px}#status{padding:7px 18px;color:#526763;font-size:12px}canvas{display:block}aside{padding:8px 18px;background:#f7f8f7;color:#526763;font-size:12px}details{padding:5px 18px;background:#fff;border-bottom:1px solid #d8e1de}#parts{display:flex;gap:12px 20px;flex-wrap:wrap}summary{cursor:pointer;font-weight:600}#view{height:calc(100vh - 150px);min-height:360px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+<h1>Austral V174 · montagem do jack</h1>
+<label>Vista explodida <input id="explode" type="range" min="0" max="100" value="0"><output id="explode-value">0%</output></label>
+</header>
+<details open><summary>Peças visíveis</summary><div id="parts">
+<label><input type="checkbox" data-part="base" checked>Carcaça</label>
+<label><input type="checkbox" data-part="lid" checked>Tampa e retenção</label>
+<label><input type="checkbox" data-part="jack" checked>Jack DC-005</label>
+<label><input type="checkbox" data-part="probe-1" checked>Sonda 1</label>
+<label><input type="checkbox" data-part="probe-2" checked>Sonda 2</label>
+<label><input type="checkbox" data-part="probe-3" checked>Sonda 3</label>
+<label><input type="checkbox" data-part="probe-4" checked>Sonda 4</label>
+<label><input type="checkbox" data-part="cable-1">Cabo 1</label>
+<label><input type="checkbox" data-part="cable-2">Cabo 2</label>
+<label><input type="checkbox" data-part="cable-3">Cabo 3</label>
+<label><input type="checkbox" data-part="cable-4">Cabo 4</label>
+</div></details>
+<div id="status">Carregando CAD…</div>
+<aside>Solde os fios no jack fora da carcaça. Depois, baixe o conjunto pré-soldado pela abertura superior; a tampa pressiona e retém o jack no assento.</aside>
+<main id="view"></main>
+<script type="module" src="visor.js"></script>
+</body>
+</html>
