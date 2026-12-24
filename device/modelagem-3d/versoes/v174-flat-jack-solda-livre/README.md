@@ -37,4 +37,4 @@ Também encontrei o [PartScope](https://github.com/mgd1984/partscope), publicado
 - Tempo de impressão: **não disponível**; a revisão não foi fatiada.
 - Medidas do jack real, carga e retenção física ainda precisam de teste.
 
-Artefatos publicados no remoto em 2026-12-24 19:46 UTC, branch `codex/jack-solder-access`, commit `e653b09`. O PR [#7](https://github.com/lfujiwara/austral/pull/7) está aberto contra `codex/flat-polygon`; auto-merge está desativado nas configurações do repositório.
+Artefatos publicados no remoto em 2026-12-24 19:46 UTC, branch `codex/jack-solder-access`, commit `e653b09`. A correção do passacabo foi publicada e confirmada em 2026-12-24 19:53 UTC, commit `f1a64c7`. O PR [#7](https://github.com/lfujiwara/austral/pull/7) está aberto contra `codex/flat-polygon`; auto-merge está desativado nas configurações do repositório.
