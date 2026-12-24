@@ -29,4 +29,4 @@ Fontes: [datasheet DS18B20 da Analog Devices](https://www.analog.com/media/en/te
 - Massa estimada dos STLs impressos: **81,3 g em PETG a 1,27 g/cm³**, calculada pelo volume geométrico da base e da tampa. Não inclui suportes nem o jack comprado.
 - Tempo de impressão: **não disponível**; a revisão ainda não foi fatiada.
 
-Publicação pendente. A V173 está reservada no remoto para esta revisão.
+Publicada no remoto em `codex/flat-polygon`, commit `6238ac4`. O horário exato de confirmação do push não foi registrado.
